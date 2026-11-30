@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -39,7 +39,7 @@
             transform: translateX(-50%);
             width: 360px;
             height: 160px;
-            background: radial-gradient(ellipse, rgba(255,20,56,0.18) 0%, transparent 70%);
+            background: radial-gradient(ellipse, rgba(255, 90, 0,0.18) 0%, transparent 70%);
             pointer-events: none;
         }
 
@@ -47,8 +47,8 @@
             width: 80px;
             height: 80px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255,20,56,0.2), rgba(255,20,56,0.05));
-            border: 1.5px solid rgba(255,20,56,0.35);
+            background: radial-gradient(circle, rgba(255, 90, 0,0.2), rgba(255, 90, 0,0.05));
+            border: 1.5px solid rgba(255, 90, 0,0.35);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -99,13 +99,13 @@
 
         .otp-digit:focus {
             border-color: var(--color-red);
-            background: rgba(255,20,56,0.08);
-            box-shadow: 0 0 0 3px rgba(255,20,56,0.18);
+            background: rgba(255, 90, 0,0.08);
+            box-shadow: 0 0 0 3px rgba(255, 90, 0,0.18);
         }
 
         .otp-digit.filled {
-            border-color: rgba(212,175,55,0.6);
-            color: var(--color-gold, #d4af37);
+            border-color: rgba(255, 90, 0,0.6);
+            color: var(--color-gold, #ff5a00);
         }
 
         .otp-digit.shake {
@@ -202,15 +202,15 @@
 
         .checkpoint-node.done .checkpoint-bubble {
             border-color: var(--color-red);
-            background: rgba(255,20,56,0.15);
+            background: rgba(255, 90, 0,0.15);
             color: var(--color-red);
         }
 
         .checkpoint-node.active .checkpoint-bubble {
-            border-color: var(--color-gold, #d4af37);
-            background: rgba(212,175,55,0.12);
-            color: var(--color-gold, #d4af37);
-            box-shadow: 0 0 10px rgba(212,175,55,0.3);
+            border-color: var(--color-gold, #ff5a00);
+            background: rgba(255, 90, 0,0.12);
+            color: var(--color-gold, #ff5a00);
+            box-shadow: 0 0 10px rgba(255, 90, 0,0.3);
         }
 
         .checkpoint-label {
@@ -263,12 +263,12 @@
         }
 
         .milestone-slot.unlocked {
-            border-color: var(--color-gold, #d4af37);
-            background: rgba(212,175,55,0.07);
+            border-color: var(--color-gold, #ff5a00);
+            background: rgba(255, 90, 0,0.07);
         }
 
         .slot-icon { font-size: 1.3rem; margin-bottom: 6px; color: var(--color-muted); }
-        .milestone-slot.unlocked .slot-icon { color: var(--color-gold, #d4af37); }
+        .milestone-slot.unlocked .slot-icon { color: var(--color-gold, #ff5a00); }
         .slot-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-muted); }
 
         /* Chest grid */
@@ -288,7 +288,7 @@
         }
 
         .chest-card:hover { transform: translateY(-4px); }
-        .chest-card.legendary { border-color: rgba(212,175,55,0.4); }
+        .chest-card.legendary { border-color: rgba(255, 90, 0,0.4); }
         .chest-card.epic      { border-color: rgba(168,85,247,0.4); }
         .chest-card.rare      { border-color: rgba(6,182,212,0.4); }
 
@@ -296,8 +296,8 @@
             width: 64px;
             height: 64px;
             border-radius: 50%;
-            background: rgba(255,20,56,0.1);
-            border: 1px solid rgba(255,20,56,0.2);
+            background: rgba(255, 90, 0,0.1);
+            border: 1px solid rgba(255, 90, 0,0.2);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -306,7 +306,7 @@
             margin: 0 auto 16px;
         }
 
-        .chest-card.legendary .chest-icon-wrapper { background: rgba(212,175,55,0.1); border-color: rgba(212,175,55,0.3); color: var(--color-gold, #d4af37); }
+        .chest-card.legendary .chest-icon-wrapper { background: rgba(255, 90, 0,0.1); border-color: rgba(255, 90, 0,0.3); color: var(--color-gold, #ff5a00); }
         .chest-card.epic      .chest-icon-wrapper { background: rgba(168,85,247,0.1); border-color: rgba(168,85,247,0.3); color: #a855f7; }
         .chest-card.rare      .chest-icon-wrapper { background: rgba(6,182,212,0.1);  border-color: rgba(6,182,212,0.3);  color: #06b6d4; }
 
@@ -342,16 +342,10 @@
                     <li><a href="index.html#experience" class="nav-link">Black Lizard</a></li>
                     <li><a href="index.html#shop" class="nav-link">Collection</a></li>
                     <li><a href="mystery-box.html" class="nav-link active">Mystery Box</a></li>
-                    <li><a href="owner.html" class="nav-link">Owner Hub</a></li>
-                    <li><a href="drop-item.html" class="nav-link">Drop Item</a></li>
                     <li><a href="about.html" class="nav-link">About</a></li>
-                    <li><a href="contact.html" class="nav-link">Contact</a></li>
                 </ul>
             </nav>
             <div class="header-actions">
-                <button class="owner-btn-header" id="ownerActionBtn" onclick="openOwnerModal()" title="Owner Product Listing Portal">
-                    <i class="fa-solid fa-plus-circle"></i> <span>List Product</span>
-                </button>
                 <button class="account-btn-header" id="accountActionBtn" onclick="window.location.href='auth.html'">
                     <i class="fa-solid fa-user"></i> <span id="accountActionText">Login</span>
                 </button>
@@ -562,7 +556,7 @@
             </div>
 
             <div class="rewards-carousel">
-                <div class="reward-item-card" style="border-color: rgba(212,175,55,0.4);">
+                <div class="reward-item-card" style="border-color: rgba(255, 90, 0,0.4);">
                     <div class="reward-badge" style="background: var(--color-gold); color: #000;">Legendary</div>
                     <div class="reward-icon" style="color: var(--color-gold);"><i class="fa-solid fa-crown"></i></div>
                     <h3>Heavyweight Hoodies &amp; ₹2,000</h3>
@@ -584,7 +578,7 @@
 
             <!-- Test unbox -->
             <div class="glass-panel" style="padding: 40px 32px; text-align: center; max-width: 680px; margin: 60px auto 0;">
-                <img src="assets/mystery_box.png" alt="Black Stone 3D Mystery Chest" style="width: 160px; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 0 22px rgba(212,175,55,0.4)); animation: float 3.5s ease-in-out infinite; margin-bottom: 20px;">
+                <img src="assets/mystery_box.png" alt="Black Stone 3D Mystery Chest" style="width: 160px; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 0 22px rgba(255, 90, 0,0.4)); animation: float 3.5s ease-in-out infinite; margin-bottom: 20px;">
                 <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 8px;">Try the Vault Demo</h3>
                 <p style="color: var(--color-muted); font-size: 0.95rem; margin-bottom: 24px;">
                     No code yet? Test the live unboxing experience with a demo chest right now.
@@ -602,11 +596,11 @@
     <footer class="main-footer">
         <div class="container footer-bottom text-center">
             <p style="margin-bottom: 8px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-                <a href="https://www.instagram.com/blackstone2k26?dlrf=MTh5OWppcThoNW05Yw==" target="_blank" rel="noopener noreferrer" style="color: var(--color-red); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                <a href="https://www.instagram.com/blackstone2k26?dmpr=MTh5OWppcThoNW05Yw==" target="_blank" rel="noopener noreferrer" style="color: var(--color-red); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
                     <i class="fa-brands fa-instagram"></i> Follow @blackstone2k26 on Instagram
                 </a>
-                <a href="http://www.youtube.com/@BSfashionstudio-h7z" target="_blank" rel="noopener noreferrer" style="color: #ff4d4d; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
-                    <i class="fa-brands fa-youtube"></i> Subscribe @BSfashionstudio-h7z
+                <a href="https://youtube.com/@blackkstonefashion?si=yePHMYCn4QUxltOV" target="_blank" rel="noopener noreferrer" style="color: var(--color-red); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="fa-brands fa-youtube"></i> Subscribe @blackkstonefashion
                 </a>
             </p>
             <p>&copy; 2026 Black Stone Inc. <a href="index.html#shop" class="gold-text">Shop the collection</a></p>
@@ -868,3 +862,5 @@
     </script>
 </body>
 </html>
+
+

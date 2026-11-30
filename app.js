@@ -157,7 +157,7 @@ class ConfettiEngine {
 
     burst(count = 80) {
         // Vibrant Black & Red Theme Colors (Crimson, Ruby, White, Blood Red)
-        const colors = ['#ff1438', '#ff2e50', '#ffffff', '#8b0000', '#ff0033', '#ffa3b1'];
+        const colors = ['#ff5a00', '#ff7a29', '#ffffff', '#ea580c', '#ff9248', '#ffd4b8'];
         const centerX = window.innerWidth / 2;
         const centerY = window.innerHeight / 2;
 
@@ -237,7 +237,7 @@ function migrateLegacyPricesToINR() {
     const migrationKey = 'blackstone_currency_inr_migrated_v1';
     if (localStorage.getItem(migrationKey)) return;
 
-    // Existing browser-saved catalog/cart prices were in USD; convert them once at ~₹95/USD.
+    // Existing browser-saved catalog/cart prices were in USD; convert them once at ~â‚¹95/USD.
     ['blackstone_custom_products_v1', 'blackstone_cart_v1', 'blackstone_cart'].forEach(key => {
         try {
             const stored = localStorage.getItem(key);
@@ -664,7 +664,7 @@ function checkoutCart() {
             code: code,
             rarity: rarity,
             title: `${rarity.toUpperCase()} VIP Mystery Garment Reward`,
-            prize: rarity === 'legendary' ? '₹2,000 Voucher + Custom Leather Tag' : (rarity === 'epic' ? '35% OFF + Sterling Silver Ring' : '25% OFF Next Drop Code'),
+            prize: rarity === 'legendary' ? 'â‚¹2,000 Voucher + Custom Leather Tag' : (rarity === 'epic' ? '35% OFF + Sterling Silver Ring' : '25% OFF Next Drop Code'),
             desc: `Generated from order ${randomOrderId}. Verified authentic garment tag.`
         };
 
@@ -970,292 +970,6 @@ function closeSizeChartModal() {
 }
 
 // ==========================================
-// 8. Owner Product Listing System (Owner Hub)
-// ==========================================
-let ownerSelectedSizes = new Set(['S', 'M', 'L', 'XL']);
-let ownerSelectedColors = new Set(['black', 'red']);
-let ownerUploadedImageSrc = 'assets/sig_tee.png';
-
-function openOwnerModal() {
-    let modal = document.getElementById('ownerModal');
-    if (!modal) {
-        modal = document.createElement('div');
-        modal.id = 'ownerModal';
-        modal.className = 'modal-backdrop';
-        modal.innerHTML = `
-            <div class="modal-content owner-modal-content">
-                <button class="close-btn modal-close" onclick="closeOwnerModal()"><i class="fa-solid fa-xmark"></i></button>
-                <div style="margin-bottom: 24px;">
-                    <span class="section-tag"><i class="fa-solid fa-shield-halved me-1"></i> Store Manager</span>
-                    <h2 style="font-family: var(--font-heading); font-size: 2rem;">List New Streetwear Product</h2>
-                    <p style="color: var(--color-muted); font-size: 0.95rem;">
-                        Add garments directly to your live Black Stone catalog with price, sizes, GSM quality, colors, size chart, and photos.
-                    </p>
-                </div>
-
-                <form id="ownerListingForm" onsubmit="handleOwnerProductSubmit(event)">
-                    <div class="owner-form-grid">
-                        
-                        <!-- Left Column -->
-                        <div>
-                            <!-- Product Title -->
-                            <div class="form-group">
-                                <label class="form-label">Product Title / Name *</label>
-                                <input type="text" id="ownerTitle" class="form-control-custom" placeholder="e.g. Crimson Crest Heavy Tee" required>
-                            </div>
-
-                            <!-- Category & Badge -->
-                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                                <div class="form-group">
-                                    <label class="form-label">Collection Category</label>
-                                    <select id="ownerCategory" class="form-control-custom" style="cursor: pointer;">
-                                        <option value="signature">Signature</option>
-                                        <option value="graphic">Graphic</option>
-                                        <option value="minimalist">Minimalist</option>
-                                        <option value="hoodies">Hoodies</option>
-                                        <option value="limited">Limited Drop</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Drop Badge Tag</label>
-                                    <input type="text" id="ownerBadge" class="form-control-custom" placeholder="e.g. HOT DROP, CORE">
-                                </div>
-                            </div>
-
-                            <!-- Price & Original Price -->
-                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                                <div class="form-group">
-                                    <label class="form-label">Selling Price (₹) *</label>
-                                    <input type="number" id="ownerPrice" class="form-control-custom" step="1" min="1" placeholder="4,655" required>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Compare Price (₹)</label>
-                                    <input type="number" id="ownerOrigPrice" class="form-control-custom" step="1" placeholder="6,175">
-                                </div>
-                            </div>
-
-                            <!-- Quality / Fabric Grade -->
-                            <div class="form-group">
-                                <label class="form-label">Fabric Quality & GSM *</label>
-                                <div class="chips-selector" style="margin-bottom: 8px;">
-                                    <button type="button" class="chip-select-btn active" onclick="selectOwnerQuality(this, '260 GSM Heavyweight Organic Cotton')">260 GSM</button>
-                                    <button type="button" class="chip-select-btn" onclick="selectOwnerQuality(this, '280 GSM Mineral-Washed Dense Jersey')">280 GSM</button>
-                                    <button type="button" class="chip-select-btn" onclick="selectOwnerQuality(this, '290 GSM Ultra-Heavy French Terry')">290 GSM</button>
-                                    <button type="button" class="chip-select-btn" onclick="selectOwnerQuality(this, '240 GSM Compact Ringspun Cotton')">240 GSM</button>
-                                </div>
-                                <input type="text" id="ownerQualityInput" class="form-control-custom" value="260 GSM Heavyweight Organic Cotton" placeholder="e.g. 260 GSM 100% Combed Japanese Cotton" required>
-                            </div>
-
-                            <!-- Option of Size Chart -->
-                            <div class="form-group" style="background: rgba(255,20,56,0.06); padding: 14px; border: 1px solid rgba(255,20,56,0.25); border-radius: var(--border-radius-sm);">
-                                <label style="display:flex; align-items:center; gap: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600;">
-                                    <input type="checkbox" id="ownerHasSizeChart" checked style="width: 18px; height: 18px; accent-color: var(--color-red);">
-                                    <span>Enable Interactive Size Chart for this product</span>
-                                </label>
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 8px;">
-                                    <span style="font-size: 0.78rem; color: var(--color-muted);">Includes S to 3XL Chest/Length measurements</span>
-                                    <button type="button" class="btn btn-outline btn-sm" onclick="openSizeChartModal()" style="padding: 2px 8px; font-size: 0.72rem;">Preview Chart</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right Column -->
-                        <div>
-                            <!-- Available Sizes -->
-                            <div class="form-group">
-                                <label class="form-label">Available Sizes (Click to toggle)</label>
-                                <div class="chips-selector" id="ownerSizeChips">
-                                    <button type="button" class="chip-select-btn" onclick="toggleOwnerSize(this, 'XS')">XS</button>
-                                    <button type="button" class="chip-select-btn active" onclick="toggleOwnerSize(this, 'S')">S</button>
-                                    <button type="button" class="chip-select-btn active" onclick="toggleOwnerSize(this, 'M')">M</button>
-                                    <button type="button" class="chip-select-btn active" onclick="toggleOwnerSize(this, 'L')">L</button>
-                                    <button type="button" class="chip-select-btn active" onclick="toggleOwnerSize(this, 'XL')">XL</button>
-                                    <button type="button" class="chip-select-btn" onclick="toggleOwnerSize(this, 'XXL')">XXL</button>
-                                    <button type="button" class="chip-select-btn" onclick="toggleOwnerSize(this, '3XL')">3XL</button>
-                                </div>
-                            </div>
-
-                            <!-- Available Colours -->
-                            <div class="form-group">
-                                <label class="form-label">Colours Available (Click to toggle)</label>
-                                <div class="swatch-picker-row" id="ownerColorSwatches">
-                                    <div class="color-swatch-item active" onclick="toggleOwnerColor(this, 'black')">
-                                        <span class="swatch-circle" style="background: #000;"></span> Obsidian Black
-                                    </div>
-                                    <div class="color-swatch-item active" onclick="toggleOwnerColor(this, 'red')">
-                                        <span class="swatch-circle" style="background: #ff1438;"></span> Crimson Red
-                                    </div>
-                                    <div class="color-swatch-item" onclick="toggleOwnerColor(this, 'grey')">
-                                        <span class="swatch-circle" style="background: #4a4a55;"></span> Charcoal Grey
-                                    </div>
-                                    <div class="color-swatch-item" onclick="toggleOwnerColor(this, 'white')">
-                                        <span class="swatch-circle" style="background: #ffffff;"></span> Bone White
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Upload Images -->
-                            <div class="form-group">
-                                <label class="form-label">Upload Product Image *</label>
-                                <div class="upload-dropzone" id="ownerDropzone" onclick="document.getElementById('ownerImgInput').click()">
-                                    <i class="fa-solid fa-cloud-arrow-up" style="font-size: 2rem; color: var(--color-red); margin-bottom: 8px;"></i>
-                                    <div style="font-weight: 600; font-size: 0.9rem;">Click or Drag & Drop Image Here</div>
-                                    <span style="font-size: 0.75rem; color: var(--color-muted);">PNG, JPG, WEBP accepted (Instant client preview)</span>
-                                    <input type="file" id="ownerImgInput" accept="image/*" style="display:none;" onchange="handleOwnerImageFile(this)">
-                                </div>
-                                
-                                <div class="upload-preview-box" id="uploadPreviewBox">
-                                    <img src="assets/sig_tee.png" id="uploadPreviewImg" alt="Preview">
-                                </div>
-                            </div>
-
-                            <!-- Write Description -->
-                            <div class="form-group">
-                                <label class="form-label">Product Description & Tailoring Notes</label>
-                                <textarea id="ownerDescription" class="form-control-custom" rows="3" placeholder="Describe the cut, silhouette, collar ribbing, and streetwear energy..."></textarea>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- Submit Actions -->
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 24px; border-top: 1px solid var(--color-border); padding-top: 20px;">
-                        <div style="display:flex; gap: 8px; flex-wrap: wrap;">
-                            <a href="drop-item.html" class="btn btn-red btn-sm">
-                                <i class="fa-solid fa-cloud-arrow-up me-1"></i> Drop Item Studio (MS Word)
-                            </a>
-                            <a href="owner.html" class="btn btn-secondary btn-sm" target="_blank">
-                                <i class="fa-solid fa-table-list me-1"></i> Full Hub
-                            </a>
-                        </div>
-                        <div style="display:flex; gap: 12px;">
-                            <button type="button" class="btn btn-outline" onclick="closeOwnerModal()">Cancel</button>
-                            <button type="submit" class="btn btn-red px-4 py-3" style="font-size: 1rem; font-weight:700;">
-                                <i class="fa-solid fa-plus-circle me-2"></i> Publish To Store
-                            </button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        `;
-        document.body.appendChild(modal);
-    }
-
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    bsAudio.playClick();
-}
-
-function closeOwnerModal() {
-    const modal = document.getElementById('ownerModal');
-    if (modal) {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-        bsAudio.playClick();
-    }
-}
-
-function toggleOwnerSize(btn, size) {
-    if (ownerSelectedSizes.has(size)) {
-        if (ownerSelectedSizes.size > 1) {
-            ownerSelectedSizes.delete(size);
-            btn.classList.remove('active');
-        }
-    } else {
-        ownerSelectedSizes.add(size);
-        btn.classList.add('active');
-    }
-    bsAudio.playClick();
-}
-
-function toggleOwnerColor(item, color) {
-    if (ownerSelectedColors.has(color)) {
-        if (ownerSelectedColors.size > 1) {
-            ownerSelectedColors.delete(color);
-            item.classList.remove('active');
-        }
-    } else {
-        ownerSelectedColors.add(color);
-        item.classList.add('active');
-    }
-    bsAudio.playClick();
-}
-
-function selectOwnerQuality(chip, qualityText) {
-    const chips = chip.parentElement.querySelectorAll('.chip-select-btn');
-    chips.forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
-    const input = document.getElementById('ownerQualityInput');
-    if (input) input.value = qualityText;
-    bsAudio.playClick();
-}
-
-function handleOwnerImageFile(input) {
-    const file = input.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        ownerUploadedImageSrc = e.target.result;
-        const previewBox = document.getElementById('uploadPreviewBox');
-        const previewImg = document.getElementById('uploadPreviewImg');
-        if (previewBox && previewImg) {
-            previewImg.src = ownerUploadedImageSrc;
-            previewBox.style.display = 'block';
-        }
-        bsAudio.playSuccess();
-    };
-    reader.readAsDataURL(file);
-}
-
-function handleOwnerProductSubmit(e) {
-    e.preventDefault();
-
-    const title = document.getElementById('ownerTitle').value.trim();
-    const category = document.getElementById('ownerCategory').value;
-    const badge = document.getElementById('ownerBadge').value.trim() || 'NEW DROP';
-    const price = parseFloat(document.getElementById('ownerPrice').value) || 49.00;
-    const origPriceVal = document.getElementById('ownerOrigPrice').value;
-    const origPrice = origPriceVal ? parseFloat(origPriceVal) : Math.round(price * 1.3);
-    const quality = document.getElementById('ownerQualityInput').value.trim();
-    const hasSizeChart = document.getElementById('ownerHasSizeChart').checked;
-    const description = document.getElementById('ownerDescription').value.trim() || 'Exclusive streetwear release designed with heavy density organic cotton and pre-shrunk anti-twist silhouette.';
-
-    const gsmMatch = quality.match(/\d+\s*GSM/i);
-    const gsm = gsmMatch ? gsmMatch[0].toUpperCase() : '260 GSM';
-
-    const newProduct = {
-        id: 'owner-item-' + Date.now(),
-        name: title,
-        category: category,
-        price: price,
-        originalPrice: origPrice,
-        badge: badge,
-        rating: 5.0,
-        reviews: 1,
-        gsm: gsm,
-        quality: quality,
-        fabric: quality,
-        hasSizeChart: hasSizeChart,
-        image: ownerUploadedImageSrc || 'assets/sig_tee.png',
-        description: description,
-        colors: Array.from(ownerSelectedColors),
-        sizes: Array.from(ownerSelectedSizes),
-        isCustom: true,
-        createdAt: new Date().toLocaleDateString()
-    };
-
-    saveCustomProduct(newProduct);
-    closeOwnerModal();
-
-    bsAudio.playSuccess();
-    if (confettiEngine) confettiEngine.burst(80);
-
-    alert(`🎉 Success! "${title}" has been published and is now live on the store!`);
-    scrollToSection('shop');
-}
-
-// ==========================================
 // 9. Products Grid Rendering & Filter
 // ==========================================
 function renderProducts(filter = 'all') {
@@ -1283,7 +997,7 @@ function renderProducts(filter = 'all') {
                     ` : ''}
                 </div>
                 <h3 class="product-title" onclick="openProductModal('${p.id}')" style="cursor:pointer;">${p.name}</h3>
-                <div style="font-size:0.75rem; color:var(--color-muted); margin-bottom: 6px;">Sizes: ${(p.sizes || []).join(' · ')}</div>
+                <div style="font-size:0.75rem; color:var(--color-muted); margin-bottom: 6px;">Sizes: ${(p.sizes || []).join(' Â· ')}</div>
                 <div class="product-bottom-row">
                     <div class="product-price">${formatINR(p.price)}</div>
                     <button class="add-cart-btn-icon" title="Add to Bag" onclick="quickAddToCart('${p.id}', event)">
@@ -1331,7 +1045,7 @@ const DEFAULT_DEMO_CODES = {
         code: 'BLACKSTONE-DEMO1',
         rarity: 'legendary',
         title: 'Legendary Black Stone Chest',
-        prize: '₹1,000 Voucher + Signature Hoodie',
+        prize: 'â‚¹1,000 Voucher + Signature Hoodie',
         desc: 'Valid on next luxury drop. Unlocked via VIP label verification.'
     },
     'BLACKSTONE-DEMO2': {
@@ -1427,7 +1141,7 @@ function initCodeZonePage() {
                     code: codeVal,
                     rarity: selectedRarity,
                     title: `${selectedRarity.toUpperCase()} T-Shirt Reward Chest`,
-                    prize: selectedRarity === 'legendary' ? '₹1,500 Gift Voucher' : (selectedRarity === 'epic' ? '40% OFF Coupon' : '20% OFF Code'),
+                    prize: selectedRarity === 'legendary' ? 'â‚¹1,500 Gift Voucher' : (selectedRarity === 'epic' ? '40% OFF Coupon' : '20% OFF Code'),
                     desc: 'Verified garment tag reward.'
                 };
             } else {
@@ -1456,7 +1170,7 @@ function initCodeZonePage() {
                 id: 'grand-' + Date.now(),
                 title: 'GRAND VAULT MASTER CHEST',
                 rarity: 'legendary',
-                prize: 'Heavyweight Signature Hoodie + ₹2,000 Voucher',
+                prize: 'Heavyweight Signature Hoodie + â‚¹2,000 Voucher',
                 desc: 'Unlocked by collecting 5 verified Black Stone T-Shirts!'
             };
             state.unopenedBoxes.unshift(grandChest);
@@ -1467,7 +1181,7 @@ function initCodeZonePage() {
         codeInput.value = '';
 
         if (milestoneAwarded) {
-            showCodeAlert('🎉 Code redeemed! PLUS you completed 5 T-shirts & unlocked the GRAND VAULT MASTER CHEST!', 'success');
+            showCodeAlert('ðŸŽ‰ Code redeemed! PLUS you completed 5 T-shirts & unlocked the GRAND VAULT MASTER CHEST!', 'success');
         } else {
             showCodeAlert(`Code verified! Added 1 ${prizeData.rarity.toUpperCase()} Chest to your lounge.`, 'success');
         }
@@ -1496,7 +1210,7 @@ function showCodeAlert(msg, type) {
     alertBox.className = `auth-message show ${type === 'success' ? 'success' : 'error'}`;
     if (type === 'success') {
         alertBox.style.color = 'var(--color-red)';
-        alertBox.style.borderColor = 'rgba(255, 20, 56, 0.4)';
+        alertBox.style.borderColor = 'rgba(255, 90, 0, 0.4)';
     } else {
         alertBox.style.color = '#f87171';
         alertBox.style.borderColor = 'rgba(248, 113, 113, 0.4)';
@@ -1783,11 +1497,90 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape') {
             closeProductModal();
             closeUnboxModal();
-            closeOwnerModal();
             closeSizeChartModal();
             toggleCart(false);
             const checkoutModal = document.getElementById('checkoutModal');
             if (checkoutModal) checkoutModal.classList.remove('active');
+        }
+    });
+});
+
+
+// ==========================================
+// Header & Footer Slideshows (2s) & "Know Your Need" Marquee
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    const modelImages = [
+        'assets/footer-model-1.jpg',
+        'assets/footer-model-2.jpg',
+        'assets/footer-model-3.jpg'
+    ];
+
+    const headerBannerImages = [
+        'assets/header-models-1.jpg',
+        'assets/header-models-2.jpg',
+        'assets/header-models-3.jpg'
+    ];
+
+    const headers = document.querySelectorAll('.main-header');
+    headers.forEach(header => {
+        if (!header.querySelector('.header-bg-slideshow')) {
+            const slideshow = document.createElement('div');
+            slideshow.className = 'header-bg-slideshow';
+            slideshow.innerHTML = headerBannerImages.map((src, idx) =>
+                `<div class="header-bg-slide ${idx === 0 ? 'active' : ''}" style="background-image: url('${src}');"></div>`
+            ).join('');
+
+            const overlay = document.createElement('div');
+            overlay.className = 'header-bg-overlay';
+
+            header.prepend(overlay);
+            header.prepend(slideshow);
+
+            const slides = slideshow.querySelectorAll('.header-bg-slide');
+            let currentHeaderSlide = 0;
+            setInterval(() => {
+                slides[currentHeaderSlide].classList.remove('active');
+                currentHeaderSlide = (currentHeaderSlide + 1) % slides.length;
+                slides[currentHeaderSlide].classList.add('active');
+            }, 2000);
+        }
+    });
+
+    const footers = document.querySelectorAll('.main-footer');
+    if (!footers.length) return;
+
+    const footerImages = modelImages;
+
+    footers.forEach(footer => {
+        if (!footer.querySelector('.footer-bg-slideshow')) {
+            const slideshow = document.createElement('div');
+            slideshow.className = 'footer-bg-slideshow';
+            slideshow.innerHTML = footerImages.map((src, idx) =>
+                `<div class="footer-bg-slide ${idx === 0 ? 'active' : ''}" style="background-image: url('${src}');"></div>`
+            ).join('');
+
+            const overlay = document.createElement('div');
+            overlay.className = 'footer-bg-overlay';
+
+            footer.prepend(overlay);
+            footer.prepend(slideshow);
+
+            const slides = slideshow.querySelectorAll('.footer-bg-slide');
+            let currentSlide = 0;
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 2000);
+        }
+
+        if (!footer.querySelector('.footer-slogan-marquee')) {
+            const marquee = document.createElement('div');
+            marquee.className = 'footer-slogan-marquee';
+            const phrase = `<span class="footer-slogan-item"><i class="fa-solid fa-fire"></i> KNOW YOUR NEED</span>`;
+            marquee.innerHTML = `<div class="footer-slogan-track">${phrase.repeat(12)}</div>`;
+            footer.insertBefore(marquee, footer.querySelector('.container'));
         }
     });
 });

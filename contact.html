@@ -34,7 +34,7 @@
         }
         .form-control-custom {
             width: 100%;
-            background: rgba(14, 14, 20, 0.8);
+            background: #ffffff;
             border: 1px solid var(--color-border);
             border-radius: var(--border-radius-sm);
             padding: 14px 18px;
@@ -44,8 +44,8 @@
         }
         .form-control-custom:focus {
             border-color: var(--color-gold);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
-            background: rgba(20, 20, 28, 0.95);
+            box-shadow: 0 0 15px rgba(255, 90, 0, 0.2);
+            background: #ffffff;
         }
         .faq-item {
             background: var(--color-bg-card-solid);
@@ -56,7 +56,7 @@
             transition: var(--transition-smooth);
         }
         .faq-item:hover {
-            border-color: rgba(212, 175, 55, 0.4);
+            border-color: rgba(255, 90, 0, 0.45);
         }
         .faq-question {
             padding: 20px 24px;
@@ -112,16 +112,11 @@
                     <li><a href="index.html#experience" class="nav-link">Black Lizard</a></li>
                     <li><a href="index.html#shop" class="nav-link">Collection</a></li>
                     <li><a href="mystery-box.html" class="nav-link">Mystery Box</a></li>
-                    <li><a href="owner.html" class="nav-link">Owner Hub</a></li>
                     <li><a href="about.html" class="nav-link">About</a></li>
-                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
                 </ul>
             </nav>
 
             <div class="header-actions">
-                <button class="owner-btn-header" id="ownerActionBtn" onclick="openOwnerModal()" title="Owner Product Listing Portal">
-                    <i class="fa-solid fa-plus-circle"></i> <span>List Product</span>
-                </button>
                 <button class="account-btn-header" id="accountActionBtn" onclick="window.location.href='auth.html'">
                     <i class="fa-solid fa-user"></i> <span id="accountActionText">Login</span>
                 </button>
@@ -195,7 +190,7 @@
     <!-- Page Hero Banner -->
     <section class="page-hero-section" style="padding: 160px 0 60px;">
         <div class="container text-center">
-            <span class="section-tag">Direct Assistance</span>
+            <span class="section-tag">Know Your Need — Direct Assistance</span>
             <h1 class="hero-title" style="font-size: 3.2rem; margin-bottom: 16px;">
                 Client Concierge & Support
             </h1>
@@ -208,133 +203,70 @@
     <!-- Main Content Grid -->
     <section style="padding: 40px 0 100px;">
         <div class="container">
-            <div class="contact-grid">
-                
-                <!-- Contact Message Form -->
-                <div class="glass-panel" style="padding: 40px;">
-                    <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 8px;">
-                        Send a Direct Message
-                    </h2>
-                    <p style="color: var(--color-muted); font-size: 0.95rem; margin-bottom: 28px;">
-                        Replies dispatched within 12 hours. Priority given to verified code holders.
-                    </p>
-
-                    <div id="contactFormAlert" class="auth-message" style="display: none; margin-bottom: 20px;"></div>
-
-                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                            <div class="form-group">
-                                <label class="form-label">Full Name</label>
-                                <input type="text" id="contactName" class="form-control-custom" placeholder="e.g. Alex Hunter" required>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">Email Address</label>
-                                <input type="email" id="contactEmail" class="form-control-custom" placeholder="alex@domain.com" required>
-                            </div>
-                        </div>
-
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                            <div class="form-group">
-                                <label class="form-label">Inquiry Subject</label>
-                                <select id="contactSubject" class="form-control-custom" style="cursor: pointer;">
-                                    <option value="code_help">Mystery Box Label Code Issue</option>
-                                    <option value="order_status">Order Status & Tracking</option>
-                                    <option value="sizing_fabric">Fabric / GSM / Sizing Advice</option>
-                                    <option value="press_collab">Press & Collaboration</option>
-                                    <option value="other">General Concierge</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">Order # (Optional)</label>
-                                <input type="text" id="contactOrderNum" class="form-control-custom" placeholder="#BS-90210">
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label">Message</label>
-                            <textarea id="contactMessage" class="form-control-custom" rows="5" placeholder="Detail your question or label serial number..." required></textarea>
-                        </div>
-
-                        <button type="submit" class="btn btn-gold w-100 py-3" style="font-size: 1.05rem;">
-                            <i class="fa-solid fa-paper-plane me-2"></i> Transmit Message
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Info Cards & Live Order Lookup -->
-                <div>
-                    <!-- Order Status Quick Checker -->
-                    <div class="contact-info-card">
-                        <h3 style="font-family: var(--font-heading); font-size: 1.25rem; margin-bottom: 8px;">
-                            <i class="fa-solid fa-truck-fast gold-text me-2"></i> Fast Order Tracker
-                        </h3>
-                        <p style="color: var(--color-muted); font-size: 0.9rem; margin-bottom: 16px;">
-                            Enter your Black Stone order reference to check fulfillment & label code allocation:
-                        </p>
-                        <div style="display: flex; gap: 8px;">
-                            <input type="text" id="orderTrackInput" class="form-control-custom" placeholder="#BS-90210" style="padding: 10px 14px;">
-                            <button class="btn btn-secondary" onclick="checkOrderStatus()" style="white-space: nowrap; padding: 10px 18px;">
-                                Track
-                            </button>
-                        </div>
-                        <div id="orderTrackResult" style="display:none; margin-top: 14px; padding: 14px; background: rgba(212, 175, 55, 0.08); border: 1px solid var(--color-gold); border-radius: 6px; font-size: 0.88rem;"></div>
-                    </div>
-
-                    <!-- Direct Concierge Details -->
-                    <div class="contact-info-card">
+            <div style="max-width: 620px; margin: 40px auto 0;">
+                <!-- Direct Concierge Details -->
+                <div class="contact-info-card">
                         <h3 style="font-family: var(--font-heading); font-size: 1.25rem; margin-bottom: 16px;">
-                            <i class="fa-solid fa-headset gold-text me-2"></i> VIP Concierge Channels
+                            <i class="fa-solid fa-headset gold-text me-2"></i> Contact Details
                         </h3>
                         <div style="display: flex; flex-direction: column; gap: 14px;">
                             <div style="display: flex; align-items: center; gap: 14px;">
-                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
+                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 90, 0, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase;">Contact Number</div>
+                                    <div><a href="tel:+919939836046" style="font-weight: 600; font-size: 0.95rem; color: var(--color-white); text-decoration: none;">9939836046</a></div>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 14px;">
+                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 90, 0, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
                                     <i class="fa-solid fa-envelope"></i>
                                 </div>
                                 <div>
-                                    <div style="font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase;">Direct Dispatch</div>
-                                    <div style="font-weight: 600; font-size: 0.95rem;">concierge@blackstone-streetwear.com</div>
+                                    <div style="font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase;">Email ID</div>
+                                    <div><a href="mailto:blackstonefashions.com" style="font-weight: 600; font-size: 0.95rem; color: var(--color-white); text-decoration: none;">blackstonefashions.com</a></div>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 14px;">
-                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,20,56,0.1); display: flex; align-items: center; justify-content: center; color: var(--color-red);">
+                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 90, 0, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-red);">
                                     <i class="fa-brands fa-instagram"></i>
                                 </div>
                                 <div>
-                                    <div style="font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase;">Official Instagram</div>
-                                    <div><a href="https://www.instagram.com/blackstone2k26?dlrf=MTh5OWppcThoNW05Yw==" target="_blank" rel="noopener noreferrer" style="font-weight: 600; font-size: 0.95rem; color: var(--color-red); text-decoration: none;">@blackstone2k26</a></div>
+                                    <div style="font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase;">Instagram</div>
+                                    <div><a href="https://www.instagram.com/blackstone2k26?dmpr=MTh5OWppcThoNW05Yw==" target="_blank" rel="noopener noreferrer" style="font-weight: 600; font-size: 0.95rem; color: var(--color-red); text-decoration: none;">@blackstone2k26</a></div>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 14px;">
-                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,0,0,0.12); display: flex; align-items: center; justify-content: center; color: #ff0000;">
+                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 90, 0, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-red);">
                                     <i class="fa-brands fa-youtube"></i>
                                 </div>
                                 <div>
                                     <div style="font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase;">YouTube Channel</div>
-                                    <div><a href="http://www.youtube.com/@BSfashionstudio-h7z" target="_blank" rel="noopener noreferrer" style="font-weight: 600; font-size: 0.95rem; color: #ff4d4d; text-decoration: none;">@BSfashionstudio-h7z</a></div>
+                                    <div><a href="https://youtube.com/@blackkstonefashion?si=yePHMYCn4QUxltOV" target="_blank" rel="noopener noreferrer" style="font-weight: 600; font-size: 0.95rem; color: var(--color-red); text-decoration: none;">@blackkstonefashion</a></div>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 14px;">
-                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
-                                    <i class="fa-brands fa-telegram"></i>
+                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 90, 0, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
+                                    <i class="fa-solid fa-location-dot"></i>
                                 </div>
                                 <div>
-                                    <div style="font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase;">VIP Drops Channel</div>
-                                    <div style="font-weight: 600; font-size: 0.95rem;">@BlackStoneVIPDropDesk</div>
+                                    <div style="font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase;">Address &amp; Location</div>
+                                    <div style="font-weight: 600; font-size: 0.95rem;">Rudra Tattva Clothing</div>
+                                    <div style="font-size: 0.88rem; color: var(--color-muted);">Makhdumpur, Jehanabad, Bihar - 804422</div>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 14px;">
-                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
-                                    <i class="fa-solid fa-clock"></i>
+                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 90, 0, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
+                                    <i class="fa-solid fa-file-invoice"></i>
                                 </div>
                                 <div>
-                                    <div style="font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase;">Concierge Hours</div>
-                                    <div style="font-weight: 600; font-size: 0.95rem;">Mon — Sat, 10:00 AM – 8:00 PM IST</div>
+                                    <div style="font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase;">GST No.</div>
+                                    <div style="font-weight: 600; font-size: 0.95rem;">&nbsp;</div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-
             </div>
 
             <!-- FAQ Section -->
@@ -409,12 +341,12 @@
                     <span class="logo-icon"><i class="fa-solid fa-gem"></i></span>
                     <span class="logo-text">BLACK <span class="gold-text">STONE</span></span>
                 </a>
-                <p class="footer-about-text">Premium heavyweight streetwear with hidden codes, limited drops, and Mystery Box rewards.</p>
+                <p class="footer-about-text"><strong>Know Your Need</strong> — Premium heavyweight streetwear with hidden codes, limited drops, and Mystery Box rewards.</p>
                 <div class="footer-socials">
-                    <a href="https://www.instagram.com/blackstone2k26?dlrf=MTh5OWppcThoNW05Yw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram @blackstone2k26"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.instagram.com/blackstone2k26?dmpr=MTh5OWppcThoNW05Yw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram @blackstone2k26"><i class="fa-brands fa-instagram"></i></a>
                     <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
                     <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="http://www.youtube.com/@BSfashionstudio-h7z" target="_blank" rel="noopener noreferrer" aria-label="YouTube @BSfashionstudio-h7z"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://youtube.com/@blackkstonefashion?si=yePHMYCn4QUxltOV" target="_blank" rel="noopener noreferrer" aria-label="YouTube @blackkstonefashion"><i class="fa-brands fa-youtube"></i></a>
                 </div>
             </div>
             <div class="footer-links">
@@ -463,8 +395,8 @@
             const name = document.getElementById('contactName').value;
             alertBox.style.display = 'block';
             alertBox.className = 'auth-message show success';
-            alertBox.style.color = '#ffd700';
-            alertBox.style.borderColor = 'rgba(212, 175, 55, 0.4)';
+            alertBox.style.color = '#ff5a00';
+            alertBox.style.borderColor = 'rgba(255, 90, 0, 0.4)';
             alertBox.innerHTML = `<strong>Inquiry Received!</strong> Thank you ${name}. Your ticket has been assigned to a VIP concierge specialist. Response dispatching shortly.`;
             document.getElementById('contactForm').reset();
             if (window.bsAudio) bsAudio.playSuccess();
@@ -491,3 +423,5 @@
     </script>
 </body>
 </html>
+
+

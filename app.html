@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -23,14 +23,14 @@
             background: #000;
             border: 10px solid #282832;
             border-radius: 46px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(212, 175, 55, 0.2);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(255, 90, 0, 0.2);
             overflow: hidden;
             position: relative;
             display: flex;
             flex-direction: column;
         }
         .phone-screen {
-            background: #0a0a0e;
+            background: #ffffff;
             height: 100%;
             display: flex;
             flex-direction: column;
@@ -61,7 +61,7 @@
             align-items: center;
             justify-content: center;
             position: relative;
-            background: rgba(212, 175, 55, 0.04);
+            background: rgba(255, 90, 0, 0.04);
             overflow: hidden;
         }
         .scanner-beam {
@@ -94,7 +94,7 @@
         }
         .app-store-badge:hover {
             border-color: var(--color-gold);
-            background: rgba(212, 175, 55, 0.1);
+            background: rgba(255, 90, 0, 0.1);
             transform: translateY(-2px);
         }
     </style>
@@ -114,16 +114,11 @@
                     <li><a href="index.html#experience" class="nav-link">Black Lizard</a></li>
                     <li><a href="index.html#shop" class="nav-link">Collection</a></li>
                     <li><a href="mystery-box.html" class="nav-link">Mystery Box</a></li>
-                    <li><a href="owner.html" class="nav-link">Owner Hub</a></li>
                     <li><a href="about.html" class="nav-link">About</a></li>
-                    <li><a href="contact.html" class="nav-link">Contact</a></li>
                 </ul>
             </nav>
 
             <div class="header-actions">
-                <button class="owner-btn-header" id="ownerActionBtn" onclick="openOwnerModal()" title="Owner Product Listing Portal">
-                    <i class="fa-solid fa-plus-circle"></i> <span>List Product</span>
-                </button>
                 <button class="account-btn-header" id="accountActionBtn" onclick="window.location.href='auth.html'">
                     <i class="fa-solid fa-user"></i> <span id="accountActionText">Login</span>
                 </button>
@@ -218,7 +213,7 @@
                         <div class="phone-screen">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; margin-bottom: 16px;">
                                 <span style="font-family: var(--font-heading); font-weight: 700; font-size: 0.95rem;">BLACK <span class="gold-text">STONE</span></span>
-                                <span style="font-size: 0.75rem; background: rgba(212,175,55,0.2); color: var(--color-gold); padding: 2px 8px; border-radius: 10px;">APP V2.4</span>
+                                <span style="font-size: 0.75rem; background: rgba(255, 90, 0,0.2); color: var(--color-gold); padding: 2px 8px; border-radius: 10px;">APP V2.4</span>
                             </div>
 
                             <div style="text-align: center; margin-top: 8px;">
@@ -239,7 +234,7 @@
                                 <i class="fa-solid fa-barcode me-1"></i> Simulate Collar Scan
                             </button>
 
-                            <div id="scanResultCard" style="display: none; margin-top: 12px; background: rgba(212,175,55,0.1); border: 1px solid var(--color-gold); border-radius: 8px; padding: 10px; text-align: center;">
+                            <div id="scanResultCard" style="display: none; margin-top: 12px; background: rgba(255, 90, 0,0.1); border: 1px solid var(--color-gold); border-radius: 8px; padding: 10px; text-align: center;">
                                 <div style="font-size: 0.72rem; color: #4ade80; font-weight: 700;">AUTHENTIC CODE RECOGNIZED</div>
                                 <div id="scannedCodeVal" style="font-family: monospace; font-size: 0.95rem; font-weight: 700; color: #fff; margin: 2px 0;">BLACKSTONE-DEMO1</div>
                                 <button class="btn btn-gold btn-sm w-100 mt-2" onclick="openScannedCodeInZone()" style="padding: 4px 8px; font-size: 0.75rem;">
@@ -298,12 +293,12 @@
                     <span class="logo-icon"><i class="fa-solid fa-gem"></i></span>
                     <span class="logo-text">BLACK <span class="gold-text">STONE</span></span>
                 </a>
-                <p class="footer-about-text">Premium heavyweight streetwear with hidden codes, limited drops, and Mystery Box rewards.</p>
+                <p class="footer-about-text"><strong>Know Your Need</strong> — Premium heavyweight streetwear with hidden codes, limited drops, and Mystery Box rewards.</p>
                 <div class="footer-socials">
-                    <a href="https://www.instagram.com/blackstone2k26?dlrf=MTh5OWppcThoNW05Yw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram @blackstone2k26"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.instagram.com/blackstone2k26?dmpr=MTh5OWppcThoNW05Yw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram @blackstone2k26"><i class="fa-brands fa-instagram"></i></a>
                     <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
                     <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="http://www.youtube.com/@BSfashionstudio-h7z" target="_blank" rel="noopener noreferrer" aria-label="YouTube @BSfashionstudio-h7z"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://youtube.com/@blackkstonefashion?si=yePHMYCn4QUxltOV" target="_blank" rel="noopener noreferrer" aria-label="YouTube @blackkstonefashion"><i class="fa-brands fa-youtube"></i></a>
                 </div>
             </div>
             <div class="footer-links">
@@ -378,3 +373,5 @@
     </script>
 </body>
 </html>
+
+

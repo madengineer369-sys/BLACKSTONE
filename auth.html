@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -59,7 +59,7 @@
         }
         .form-control-custom {
             width: 100%;
-            background: rgba(14, 14, 20, 0.8);
+            background: #ffffff;
             border: 1px solid var(--color-border);
             border-radius: var(--border-radius-sm);
             padding: 14px 18px;
@@ -69,8 +69,8 @@
         }
         .form-control-custom:focus {
             border-color: var(--color-gold);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
-            background: rgba(20, 20, 28, 0.95);
+            box-shadow: 0 0 15px rgba(255, 90, 0, 0.2);
+            background: #ffffff;
         }
         .otp-inputs {
             display: flex;
@@ -83,7 +83,7 @@
             height: 54px;
             font-size: 1.5rem;
             text-align: center;
-            background: rgba(10, 10, 14, 0.9);
+            background: #ffffff;
             border: 1.5px solid var(--color-border);
             border-radius: var(--border-radius-sm);
             color: var(--color-gold);
@@ -93,7 +93,7 @@
         }
         .otp-box:focus {
             border-color: var(--color-gold);
-            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 0 12px rgba(255, 90, 0, 0.3);
             background: rgba(18, 18, 24, 0.95);
         }
         .profile-stat-box {
@@ -120,16 +120,11 @@
                     <li><a href="index.html#experience" class="nav-link">Black Lizard</a></li>
                     <li><a href="index.html#shop" class="nav-link">Collection</a></li>
                     <li><a href="mystery-box.html" class="nav-link">Mystery Box</a></li>
-                    <li><a href="owner.html" class="nav-link">Owner Hub</a></li>
                     <li><a href="about.html" class="nav-link">About</a></li>
-                    <li><a href="contact.html" class="nav-link">Contact</a></li>
                 </ul>
             </nav>
 
             <div class="header-actions">
-                <button class="owner-btn-header" id="ownerActionBtn" onclick="openOwnerModal()" title="Owner Product Listing Portal">
-                    <i class="fa-solid fa-plus-circle"></i> <span>List Product</span>
-                </button>
                 <button class="account-btn-header logged-in" id="accountActionBtn" onclick="window.location.href='auth.html'">
                     <i class="fa-solid fa-user"></i> <span id="accountActionText">Account</span>
                 </button>
@@ -181,7 +176,7 @@
         <!-- State 1: User Profile View (If Logged In) -->
         <div id="profileView" class="auth-card text-center" style="display: none;">
             <div class="badge-premium mb-3"><i class="fa-solid fa-crown"></i> Black Stone VIP Collective</div>
-            <div style="width: 80px; height: 80px; margin: 0 auto 16px; border-radius: 50%; border: 2px solid var(--color-gold); background: rgba(212,175,55,0.15); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: var(--color-gold);">
+            <div style="width: 80px; height: 80px; margin: 0 auto 16px; border-radius: 50%; border: 2px solid var(--color-gold); background: rgba(255, 90, 0,0.15); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: var(--color-gold);">
                 <i class="fa-solid fa-user-astronaut"></i>
             </div>
             <h2 id="profileName" style="font-family: var(--font-heading); margin-bottom: 4px;">VIP Member</h2>
@@ -420,3 +415,6 @@
     </script>
 </body>
 </html>
+
+
+

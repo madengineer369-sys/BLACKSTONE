@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -26,16 +26,11 @@
                     <li><a href="index.html#experience" class="nav-link special-glow">Black Lizard</a></li>
                     <li><a href="index.html#shop" class="nav-link">Collection</a></li>
                     <li><a href="mystery-box.html" class="nav-link">Mystery Box</a></li>
-                    <li><a href="owner.html" class="nav-link">Owner Hub</a></li>
                     <li><a href="about.html" class="nav-link">About</a></li>
-                    <li><a href="contact.html" class="nav-link">Contact</a></li>
                 </ul>
             </nav>
 
             <div class="header-actions">
-                <button class="owner-btn-header" id="ownerActionBtn" onclick="openOwnerModal()" title="Owner Product Listing Portal">
-                    <i class="fa-solid fa-plus-circle"></i> <span>List Product</span>
-                </button>
                 <button class="account-btn-header logged-in" id="accountActionBtn" onclick="window.location.href='profile.html'">
                     <i class="fa-solid fa-id-badge"></i> <span id="accountActionText">ID Card</span>
                 </button>
@@ -76,7 +71,7 @@
                 <!-- Alert Message -->
                 <div id="otpAlert" class="simulated-otp-banner" style="display: none;">
                     <div style="display: flex; align-items: center; gap: 10px;">
-                        <i class="fa-solid fa-bell" style="color: #ff3355; font-size: 1.2rem;"></i>
+                        <i class="fa-solid fa-bell" style="color: #ff6b1a; font-size: 1.2rem;"></i>
                         <div>
                             <div style="font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: rgba(255,255,255,0.7);">Demo SMS Code Generated</div>
                             <div style="font-size: 1.05rem; font-weight: 800; letter-spacing: 2px; color: #ffffff;">
@@ -118,7 +113,7 @@
                     <div class="text-center" style="margin-bottom: 14px;">
                         <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--color-muted);">
                             Code sent to <span id="displayTargetPhone" style="color: #ffffff; font-weight: 800;">+91 98765 43210</span>
-                            <a href="#" onclick="resetToPhoneStep(event)" style="color: #ff3355; margin-left: 8px; text-decoration: underline; font-size: 0.75rem;">Change</a>
+                            <a href="#" onclick="resetToPhoneStep(event)" style="color: #ff6b1a; margin-left: 8px; text-decoration: underline; font-size: 0.75rem;">Change</a>
                         </span>
                     </div>
 
@@ -131,7 +126,7 @@
 
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 0.78rem; color: var(--color-muted);">
                         <span>Didn't receive code?</span>
-                        <button type="button" id="resendOtpBtn" onclick="resendOtp()" style="color: #ff3355; font-weight: 700; background: none; border: none; cursor: pointer;">
+                        <button type="button" id="resendOtpBtn" onclick="resendOtp()" style="color: #ff6b1a; font-weight: 700; background: none; border: none; cursor: pointer;">
                             Resend OTP in <span id="resendTimer">30</span>s
                         </button>
                     </div>
@@ -143,7 +138,7 @@
 
                 <div class="text-center" style="margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08);">
                     <small style="color: var(--color-muted); font-size: 0.78rem;">
-                        <i class="fa-solid fa-lock" style="color: #ff3355; margin-right: 4px;"></i> Encrypted session token granted for Black Stone Garment Collection.
+                        <i class="fa-solid fa-lock" style="color: #ff6b1a; margin-right: 4px;"></i> Encrypted session token granted for Black Stone Garment Collection.
                     </small>
                 </div>
             </div>
@@ -252,7 +247,7 @@
                                     Height *
                                 </label>
                                 <div style="display: flex; gap: 4px; font-size: 0.7rem;">
-                                    <span id="unitCmBtn" onclick="toggleHeightUnit('cm')" style="cursor: pointer; color: #ff3355; font-weight: 800;">CM</span> | 
+                                    <span id="unitCmBtn" onclick="toggleHeightUnit('cm')" style="cursor: pointer; color: #ff6b1a; font-weight: 800;">CM</span> | 
                                     <span id="unitFtBtn" onclick="toggleHeightUnit('ft')" style="cursor: pointer; color: var(--color-muted);">FT/IN</span>
                                 </div>
                             </div>
@@ -266,7 +261,7 @@
                                     Weight *
                                 </label>
                                 <div style="display: flex; gap: 4px; font-size: 0.7rem;">
-                                    <span id="unitKgBtn" onclick="toggleWeightUnit('kg')" style="cursor: pointer; color: #ff3355; font-weight: 800;">KG</span> | 
+                                    <span id="unitKgBtn" onclick="toggleWeightUnit('kg')" style="cursor: pointer; color: #ff6b1a; font-weight: 800;">KG</span> | 
                                     <span id="unitLbsBtn" onclick="toggleWeightUnit('lbs')" style="cursor: pointer; color: var(--color-muted);">LBS</span>
                                 </div>
                             </div>
@@ -275,7 +270,7 @@
                     </div>
 
                     <!-- Verified Phone (Readonly Display) -->
-                    <div style="margin-bottom: 28px; background: rgba(255,20,56,0.08); border: 1px solid rgba(255,20,56,0.3); border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;">
+                    <div style="margin-bottom: 28px; background: rgba(255, 90, 0,0.08); border: 1px solid rgba(255, 90, 0,0.3); border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;">
                         <div>
                             <span style="font-size: 0.68rem; text-transform: uppercase; color: var(--color-muted); display: block; letter-spacing: 1px; font-weight: 700;">Verified Contact Mobile</span>
                             <strong id="displayConfirmedPhone" style="font-family: var(--font-heading); color: #ffffff; letter-spacing: 1.5px;">+91 98765 43210</strong>
@@ -458,7 +453,7 @@
                                         PROPERTY OF BLACK STONE STREETWEAR INC.<br>
                                         RETURN IF FOUND: VIP@BLACKSTONE.LUXURY
                                     </div>
-                                    <div style="font-size: 1.5rem; color: #ff1438;">
+                                    <div style="font-size: 1.5rem; color: #ff5a00;">
                                         <i class="fa-solid fa-qrcode"></i>
                                     </div>
                                 </div>
@@ -772,9 +767,9 @@
             activeHeightUnit = unit;
             const input = document.getElementById('fieldHeight');
             document.getElementById('unitCmBtn').style.fontWeight = unit === 'cm' ? '800' : '400';
-            document.getElementById('unitCmBtn').style.color = unit === 'cm' ? '#ff3355' : 'var(--color-muted)';
+            document.getElementById('unitCmBtn').style.color = unit === 'cm' ? '#ff6b1a' : 'var(--color-muted)';
             document.getElementById('unitFtBtn').style.fontWeight = unit === 'ft' ? '800' : '400';
-            document.getElementById('unitFtBtn').style.color = unit === 'ft' ? '#ff3355' : 'var(--color-muted)';
+            document.getElementById('unitFtBtn').style.color = unit === 'ft' ? '#ff6b1a' : 'var(--color-muted)';
 
             if (unit === 'cm' && !input.value.includes('CM')) {
                 input.placeholder = '178 CM';
@@ -787,9 +782,9 @@
             activeWeightUnit = unit;
             const input = document.getElementById('fieldWeight');
             document.getElementById('unitKgBtn').style.fontWeight = unit === 'kg' ? '800' : '400';
-            document.getElementById('unitKgBtn').style.color = unit === 'kg' ? '#ff3355' : 'var(--color-muted)';
+            document.getElementById('unitKgBtn').style.color = unit === 'kg' ? '#ff6b1a' : 'var(--color-muted)';
             document.getElementById('unitLbsBtn').style.fontWeight = unit === 'lbs' ? '800' : '400';
-            document.getElementById('unitLbsBtn').style.color = unit === 'lbs' ? '#ff3355' : 'var(--color-muted)';
+            document.getElementById('unitLbsBtn').style.color = unit === 'lbs' ? '#ff6b1a' : 'var(--color-muted)';
 
             if (unit === 'kg') {
                 input.placeholder = '72 KG';
@@ -914,7 +909,7 @@
                 if (glare) {
                     const percentX = (x / rect.width) * 100;
                     const percentY = (y / rect.height) * 100;
-                    glare.style.background = `radial-gradient(circle at ${percentX}% ${percentY}%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 20, 56, 0.1) 40%, transparent 70%)`;
+                    glare.style.background = `radial-gradient(circle at ${percentX}% ${percentY}%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 90, 0, 0.1) 40%, transparent 70%)`;
                 }
             });
 
@@ -927,3 +922,5 @@
     </script>
 </body>
 </html>
+
+
