@@ -1,0 +1,25 @@
+{
+  "name": "Black Stone — Know Your Need",
+  "short_name": "Black Stone",
+  "description": "Know Your Need — Heavyweight luxury streetwear tees, hidden codes, and Mystery Box rewards.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#ff5a00",
+  "icons": [
+    {
+      "src": "assets/sig_tee.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/mystery_box.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

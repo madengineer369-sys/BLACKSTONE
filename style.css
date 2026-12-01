@@ -3415,12 +3415,12 @@ input, textarea, button {
         width: 100%;
         height: 0;
         overflow: hidden;
-        background: radial-gradient(ellipse at 50% 0%, rgba(28, 8, 14, 0.98) 0%, rgba(6, 4, 7, 0.99) 80%);
+        background: #ffffff !important;
         backdrop-filter: blur(24px);
         -webkit-backdrop-filter: blur(24px);
         border-bottom: 2px solid rgba(255, 90, 0, 0.4);
         border-radius: 0 0 32px 32px;
-        box-shadow: 0 20px 50px rgba(255, 255, 255, 0.96), 0 0 35px rgba(255, 90, 0, 0.25);
+        box-shadow: 0 20px 50px rgba(255, 90, 0, 0.14);
         opacity: 0;
         pointer-events: none;
         transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -6059,4 +6059,129 @@ a:hover,
 @keyframes footerMarqueeRun {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
+}
+
+
+/* ==========================================================================
+   PC & ANDROID RESPONSIVE + TOUCH OPTIMIZATIONS
+   ========================================================================== */
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+    -webkit-tap-highlight-color: rgba(139, 0, 0, 0.14);
+}
+
+button,
+a.btn,
+.nav-link,
+.filter-btn,
+.cart-trigger,
+.account-btn-header,
+.app-btn-header,
+.mobile-menu-toggle {
+    touch-action: manipulation;
+}
+
+/* Android / Mobile Tap Feedback */
+.btn:active,
+.btn-gold:active,
+.btn-outline:active,
+.btn-secondary:active,
+.filter-btn:active,
+.main-header .nav-link:active,
+.main-header .account-btn-header:active,
+.main-header .app-btn-header:active,
+.main-header .cart-trigger:active,
+.main-header .mobile-menu-toggle:active {
+    background: linear-gradient(135deg, #8b0000 0%, #b30000 100%) !important;
+    color: #ffffff !important;
+    border-color: #8b0000 !important;
+    transform: scale(0.97);
+}
+
+@media (max-width: 991px) {
+    .main-header {
+        overflow: visible !important;
+    }
+
+    .header-container {
+        min-height: 70px !important;
+        padding: 8px 14px !important;
+        gap: 8px !important;
+    }
+
+    .main-header .logo {
+        font-size: 1.05rem !important;
+        gap: 6px !important;
+    }
+
+    .main-header .header-actions {
+        gap: 8px !important;
+    }
+
+    .main-header .account-btn-header,
+    .main-header .cart-trigger,
+    .main-header .mobile-menu-toggle {
+        min-height: 42px;
+        min-width: 42px;
+        padding: 7px 12px !important;
+        font-size: 0.72rem !important;
+    }
+
+    .main-header .main-nav {
+        top: 72px !important;
+        background: #ffffff !important;
+    }
+
+    .main-header .main-nav .nav-link {
+        width: 100%;
+        justify-content: center;
+        min-height: 46px;
+        font-size: 0.92rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header .logo {
+        font-size: 0.92rem !important;
+        letter-spacing: 0.8px !important;
+    }
+
+    .main-header .account-btn-header span {
+        display: none;
+    }
+
+    .hero-section {
+        padding-top: 110px !important;
+    }
+
+    .hero-title {
+        font-size: 2.25rem !important;
+        line-height: 1.12 !important;
+    }
+
+    .hero-ctas {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-ctas .btn {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr !important;
+        gap: 28px !important;
+        text-align: center;
+    }
+
+    .footer-socials {
+        justify-content: center !important;
+    }
 }

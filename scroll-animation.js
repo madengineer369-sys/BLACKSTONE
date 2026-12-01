@@ -137,11 +137,13 @@
         // Phase 1: Keyframe sample (every 3rd/4th frame across frames, frame2, and frame3)
         // gives full-range visual coverage in seconds.
         // Phase 2: Intermediate frames for full 60fps buttery playback.
+        const isMobile = window.innerWidth <= 768;
         const keyframeIndices = [];
         const remainingIndices = [];
 
-        for (let i = 1; i <= total; i++) {
-            if (i === 1 || i === total || i % 4 === 0) {
+        for (let i = 1; i <= TOTAL_FRAMES; i++) {
+            if (isMobile && i % 2 !== 0 && i !== 1 && i !== TOTAL_FRAMES) continue;
+            if (i === 1 || i === TOTAL_FRAMES || i % 4 === 0) {
                 keyframeIndices.push(i);
             } else {
                 remainingIndices.push(i);
@@ -149,6 +151,7 @@
         }
 
         const loadOrder = [...keyframeIndices, ...remainingIndices];
+        const total = loadOrder.length;
 
         loadOrder.forEach(i => {
             const candidateUrls = getCandidateUrls(i);

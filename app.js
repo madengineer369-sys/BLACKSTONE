@@ -1584,3 +1584,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+
+// Register PWA Service Worker for Android Installability
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+}
