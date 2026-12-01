@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    BLACK LIZARD // SCROLL ANIMATION & INTERACTIVE SHOWCASE STYLES
    Designed for BLACK STONE Luxury Streetwear
    ========================================================================== */
@@ -126,6 +126,8 @@
 
 /* Canvas styling */
 .scroll-canvas {
+    position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
     height: 100%;

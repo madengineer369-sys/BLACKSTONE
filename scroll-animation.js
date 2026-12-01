@@ -131,7 +131,6 @@
     // Preload All 210 Frames across frames, frame2, and frame3
     function preloadFrames() {
         let loaded = 0;
-        const total = TOTAL_FRAMES;
 
         // Two-phase high performance loading for silky smoothness:
         // Phase 1: Keyframe sample (every 3rd/4th frame across frames, frame2, and frame3)
@@ -211,10 +210,10 @@
         }, 300);
     }
 
-    // Resize Canvas with Retina HiDPI
+    // Resize Canvas with Retina HiDPI (capped at 2x for fast Android rendering)
     function resizeCanvas() {
         if (!canvas) return;
-        const dpr = window.devicePixelRatio || 1;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const rect = canvas.getBoundingClientRect();
         const displayWidth = rect.width || window.innerWidth;
         const displayHeight = rect.height || window.innerHeight;
@@ -238,18 +237,20 @@
 
         // Retrieve cached image or fallback to nearest available
         let img = frames[frameIndex];
-        if (!img || !img.complete) {
-            for (let offset = 1; offset < 30; offset++) {
-                if (frames[frameIndex - offset]?.complete) {
-                    img = frames[frameIndex - offset];
+        if (!img || !img.complete || img.naturalWidth === 0) {
+            for (let offset = 1; offset < 45; offset++) {
+                const prev = frames[frameIndex - offset];
+                const next = frames[frameIndex + offset];
+                if (prev && prev.complete && prev.naturalWidth > 0) {
+                    img = prev;
                     break;
-                } else if (frames[frameIndex + offset]?.complete) {
-                    img = frames[frameIndex + offset];
+                } else if (next && next.complete && next.naturalWidth > 0) {
+                    img = next;
                     break;
                 }
             }
         }
-        if (!img || !img.complete) return;
+        if (!img || !img.complete || img.naturalWidth === 0) return;
 
         const cw = canvas.width;
         const ch = canvas.height;
