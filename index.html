@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -333,12 +333,22 @@
             </div>
 
             <div
-                style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 24px; flex-wrap:wrap; gap:12px;">
+                style="display:flex; flex-direction:column; gap:14px; margin-bottom: 24px;">
                 <div class="shop-filters" id="shopFilters">
-                    <button class="filter-btn active" data-filter="all">All Styles</button>
-                    <button class="filter-btn" data-filter="signature">Signature</button>
-                    <button class="filter-btn" data-filter="graphic">Graphic</button>
-                    <button class="filter-btn" data-filter="minimalist">Minimalist</button>
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="tshirt">T-Shirt</button>
+                    <button class="filter-btn" data-filter="lower">Lower</button>
+                    <button class="filter-btn" data-filter="winter">Winter</button>
+                    <button class="filter-btn" data-filter="jeans">Jeans</button>
+                    <button class="filter-btn" data-filter="shirt">Shirt</button>
+                </div>
+                <div class="shop-subfilters" id="tshirtSubFilters" style="display:none; flex-wrap:wrap; gap:10px; align-items:center;">
+                    <span style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:1px;">T-Shirt Styles:</span>
+                    <button class="subfilter-btn active" data-subfilter="all">All T-Shirts</button>
+                    <button class="subfilter-btn" data-subfilter="polo">Polo</button>
+                    <button class="subfilter-btn" data-subfilter="oversize">Oversize</button>
+                    <button class="subfilter-btn" data-subfilter="knit">Knit</button>
+                    <button class="subfilter-btn" data-subfilter="acidwash">Acidwash</button>
                 </div>
             </div>
             <div class="products-grid" id="productsGrid"></div>

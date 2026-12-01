@@ -262,8 +262,9 @@ migrateLegacyPricesToINR();
 const BASE_BLACKSTONE_PRODUCTS = [
     {
         id: 'bs-tee-lizard',
-        name: 'Black Lizard Crimson Edition 280GSM Tee',
-        category: 'signature',
+        name: 'Black Lizard Orange Edition 280GSM Oversize Tee',
+        category: 'tshirt',
+        subCategory: 'oversize',
         price: 5510,
         originalPrice: 7125,
         badge: 'Flagship 3D Drop',
@@ -280,8 +281,9 @@ const BASE_BLACKSTONE_PRODUCTS = [
     },
     {
         id: 'bs-tee-01',
-        name: 'Signature Crimson Crest Heavy Tee',
-        category: 'signature',
+        name: 'Signature Orange Crest Heavy Tee',
+        category: 'tshirt',
+        subCategory: 'oversize',
         price: 4655,
         originalPrice: 6175,
         badge: 'Core Drop',
@@ -421,6 +423,135 @@ const BASE_BLACKSTONE_PRODUCTS = [
         description: 'Subtle tone-on-tone grid print across the torso inspired by brutalist architecture. Modern relaxed streetwear silhouette with drop tail hem.',
         colors: ['black', 'grey'],
         sizes: ['S', 'M', 'L', 'XL']
+    },
+    {
+        id: 'bs-tshirt-polo',
+        name: 'Black Stone Pique Knit Polo Tee',
+        category: 'tshirt',
+        subCategory: 'polo',
+        price: 2499,
+        originalPrice: 3299,
+        badge: 'Polo Drop',
+        rating: 4.9,
+        reviews: 64,
+        gsm: '260 GSM',
+        quality: '260 GSM Breathable Pique Cotton',
+        fabric: '100% Combed Pique Cotton',
+        hasSizeChart: true,
+        image: 'assets/sig_tee.png',
+        description: 'Structured collar polo T-shirt in crisp heavyweight pique cotton with signature Black Stone chest detail.',
+        colors: ['white', 'orange'],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL']
+    },
+    {
+        id: 'bs-tshirt-knit',
+        name: 'Artisan Waffle Knit Textured Tee',
+        category: 'tshirt',
+        subCategory: 'knit',
+        price: 2799,
+        originalPrice: 3599,
+        badge: 'Knit Series',
+        rating: 4.8,
+        reviews: 52,
+        gsm: '280 GSM',
+        quality: '280 GSM Textured Waffle Knit',
+        fabric: '100% Combed Cotton Knit',
+        hasSizeChart: true,
+        image: 'assets/tee_obsidian.png',
+        description: 'Luxury textured knit T-shirt offering architectural drape and breathable all-season comfort.',
+        colors: ['white', 'orange'],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL']
+    },
+    {
+        id: 'bs-tshirt-acidwash',
+        name: 'Vintage Mineral Acidwash Oversize Tee',
+        category: 'tshirt',
+        subCategory: 'acidwash',
+        price: 2399,
+        originalPrice: 3199,
+        badge: 'Acidwash',
+        rating: 4.9,
+        reviews: 88,
+        gsm: '270 GSM',
+        quality: '270 GSM Enzyme Acidwash Cotton',
+        fabric: '100% Heavyweight Enzyme-Washed Cotton',
+        hasSizeChart: true,
+        image: 'assets/footer-model-2.jpg',
+        description: 'Distinctive mineral acidwash finish with dropped shoulders and encrypted mystery code tag.',
+        colors: ['orange', 'white'],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL']
+    },
+    {
+        id: 'bs-lower-01',
+        name: 'Black Stone Heavyweight Cargo Lower',
+        category: 'lower',
+        price: 2999,
+        originalPrice: 3899,
+        badge: 'Utility Lower',
+        rating: 4.9,
+        reviews: 73,
+        gsm: '320 GSM',
+        quality: '320 GSM French Terry & Twill',
+        fabric: '100% Heavyweight Cotton Fleece',
+        hasSizeChart: true,
+        image: 'assets/footer-model-2.jpg',
+        description: 'Relaxed streetwear lower with articulated knee paneling, deep cargo pockets, and embroidered crest.',
+        colors: ['white', 'orange'],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL']
+    },
+    {
+        id: 'bs-winter-01',
+        name: 'Obsidian Crest 420GSM Winter Hoodie',
+        category: 'winter',
+        price: 4499,
+        originalPrice: 5799,
+        badge: 'Winter Drop',
+        rating: 5.0,
+        reviews: 115,
+        gsm: '420 GSM',
+        quality: '420 GSM Brushed Heavy Fleece',
+        fabric: '100% Combed Winter Fleece',
+        hasSizeChart: true,
+        image: 'assets/footer-model-1.jpg',
+        description: 'Ultra-dense winter hoodie with double-lined hood, ribbed cuffs, and hidden Mystery Box code.',
+        colors: ['white', 'orange'],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL']
+    },
+    {
+        id: 'bs-jeans-01',
+        name: 'Raw Selvedge Baggy Street Jeans',
+        category: 'jeans',
+        price: 3699,
+        originalPrice: 4699,
+        badge: 'Denim Drop',
+        rating: 4.8,
+        reviews: 59,
+        gsm: '14 OZ',
+        quality: '14 OZ Heavyweight Denim',
+        fabric: '100% Rigid Cotton Denim',
+        hasSizeChart: true,
+        image: 'assets/footer-model-3.jpg',
+        description: 'Wide-leg baggy streetwear denim with contrast orange bar-tack stitching and custom metal hardware.',
+        colors: ['white', 'orange'],
+        sizes: ['28', '30', '32', '34', '36']
+    },
+    {
+        id: 'bs-shirt-01',
+        name: 'Boxy Cuban Collar Overshirt',
+        category: 'shirt',
+        price: 3199,
+        originalPrice: 4199,
+        badge: 'Tailored Shirt',
+        rating: 4.9,
+        reviews: 47,
+        gsm: '250 GSM',
+        quality: '250 GSM Structured Cotton Twill',
+        fabric: '100% Combed Twill Cotton',
+        hasSizeChart: true,
+        image: 'assets/sig_tee.jpg',
+        description: 'Crisp boxy-fit streetwear shirt with concealed placket and signature orange embroidery.',
+        colors: ['white', 'orange'],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL']
     }
 ];
 
@@ -972,13 +1103,33 @@ function closeSizeChartModal() {
 // ==========================================
 // 9. Products Grid Rendering & Filter
 // ==========================================
-function renderProducts(filter = 'all') {
+function renderProducts(filter = 'all', subFilter = 'all') {
     const grid = document.getElementById('productsGrid');
     if (!grid) return;
 
-    const filtered = filter === 'all'
-        ? BLACKSTONE_PRODUCTS
-        : BLACKSTONE_PRODUCTS.filter(p => p.category.toLowerCase() === filter.toLowerCase());
+    const normalizedFilter = filter.toLowerCase();
+    const normalizedSub = subFilter.toLowerCase();
+
+    const filtered = BLACKSTONE_PRODUCTS.filter(p => {
+        const cat = (p.category || '').toLowerCase();
+        const sub = (p.subCategory || '').toLowerCase();
+
+        if (normalizedFilter === 'all') return true;
+        if (normalizedFilter === 'tshirt') {
+            const isTshirt = cat === 'tshirt' || cat === 'signature' || cat === 'graphic' || cat === 'minimalist';
+            if (!isTshirt) return false;
+            return normalizedSub === 'all' || sub === normalizedSub;
+        }
+        return cat === normalizedFilter;
+    });
+
+    if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; border: 1px dashed rgba(255,90,0,0.35); border-radius: 16px;">
+            <h3 style="margin-bottom: 8px;">New Drop Coming Soon</h3>
+            <p>Stay tuned for our upcoming pieces in this category.</p>
+        </div>`;
+        return;
+    }
 
     grid.innerHTML = filtered.map(p => `
         <div class="product-card" data-id="${p.id}" data-category="${p.category}">
@@ -1011,18 +1162,47 @@ function renderProducts(filter = 'all') {
 
 function setupShopFilters() {
     const filterContainer = document.getElementById('shopFilters');
+    const subFilterContainer = document.getElementById('tshirtSubFilters');
     if (!filterContainer) return;
+
+    let activeCategory = 'all';
+    let activeSubCategory = 'all';
 
     const buttons = filterContainer.querySelectorAll('.filter-btn');
     buttons.forEach(btn => {
         btn.addEventListener('click', () => {
             buttons.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            const category = btn.getAttribute('data-filter') || 'all';
-            renderProducts(category);
+            activeCategory = btn.getAttribute('data-filter') || 'all';
+            activeSubCategory = 'all';
+
+            if (subFilterContainer) {
+                if (activeCategory === 'tshirt') {
+                    subFilterContainer.style.display = 'flex';
+                    const subBtns = subFilterContainer.querySelectorAll('.subfilter-btn');
+                    subBtns.forEach((sb, i) => sb.classList.toggle('active', i === 0));
+                } else {
+                    subFilterContainer.style.display = 'none';
+                }
+            }
+
+            renderProducts(activeCategory, activeSubCategory);
             bsAudio.playClick();
         });
     });
+
+    if (subFilterContainer) {
+        const subButtons = subFilterContainer.querySelectorAll('.subfilter-btn');
+        subButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                subButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeSubCategory = btn.getAttribute('data-subfilter') || 'all';
+                renderProducts('tshirt', activeSubCategory);
+                bsAudio.playClick();
+            });
+        });
+    }
 }
 
 function scrollToSection(sectionId) {

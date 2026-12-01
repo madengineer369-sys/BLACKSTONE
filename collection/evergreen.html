@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff5a00">
+    <link rel="manifest" href="../manifest.json">
+    <title>Evergreen Collection — Black Stone</title>
+    <meta name="description" content="Black Stone Evergreen Collection — Timeless minimalist and core heavyweight essentials available year-round.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body data-collection-filter="minimalist">
+    <header class="main-header">
+        <div class="header-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-gem"></i></span>
+                <span class="logo-text">BLACK <span class="gold-text">STONE</span></span>
+            </a>
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="index.html" class="nav-link">Collection</a></li>
+                    <li><a href="summer.html" class="nav-link">Summer</a></li>
+                    <li><a href="winter.html" class="nav-link">Winter</a></li>
+                    <li><a href="evergreen.html" class="nav-link active">Evergreen</a></li>
+                    <li><a href="../mystery-box.html" class="nav-link">Mystery Box</a></li>
+                    <li><a href="../about.html" class="nav-link">About</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="account-btn-header" id="accountActionBtn" onclick="window.location.href='../auth.html'">
+                    <i class="fa-solid fa-user"></i> <span id="accountActionText">Login</span>
+                </button>
+                <div class="cart-trigger" id="cartTrigger" onclick="toggleCart(true)">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-overlay" onclick="toggleCart(false)"></div>
+        <div class="cart-drawer-content">
+            <div class="cart-drawer-header">
+                <h3>Shopping Bag (<span id="cartDrawerCount">0</span>)</h3>
+                <button class="close-btn" onclick="toggleCart(false)"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="cart-drawer-items" id="cartItemsList"></div>
+            <div class="cart-drawer-footer" id="cartFooter" style="display: none;">
+                <div class="cart-total-row"><span>Subtotal</span><span class="cart-total-price" id="cartTotalVal">₹0</span></div>
+                <button class="btn btn-gold w-100" id="checkoutBtn" onclick="checkoutCart()">Secure Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="productModal">
+        <div class="modal-content product-modal-content">
+            <button class="close-btn modal-close" onclick="closeProductModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="product-modal-grid" id="productModalGrid"></div>
+        </div>
+    </div>
+
+    <section class="page-hero-section" style="padding: 150px 0 40px;">
+        <div class="container text-center">
+            <span class="section-tag"><i class="fa-solid fa-leaf"></i> Know Your Need — Evergreen Core</span>
+            <h1 class="hero-title" style="font-size: 3rem; margin-bottom: 14px;">EVERGREEN COLLECTION</h1>
+            <p class="hero-subtitle" style="max-width: 680px; margin: 0 auto 24px;">
+                Minimalist year-round essentials with 260GSM combed cotton structure and hidden reward codes.
+            </p>
+        </div>
+    </section>
+
+    <section id="shop" class="shop-section" style="padding-top: 20px;">
+        <div class="container">
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-gem"></i></span>
+                    <span class="logo-text">BLACK <span class="gold-text">STONE</span></span>
+                </a>
+                <p class="footer-about-text"><strong>Know Your Need</strong> — Premium heavyweight streetwear with hidden codes, limited drops, and Mystery Box rewards.</p>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/blackstone2k26?dmpr=MTh5OWppcThoNW05Yw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram @blackstone2k26"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://youtube.com/@blackkstonefashion?si=yePHMYCn4QUxltOV" target="_blank" rel="noopener noreferrer" aria-label="YouTube @blackkstonefashion"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="index.html">All Collections</a></li>
+                    <li><a href="summer.html">Summer Collection</a></li>
+                    <li><a href="winter.html">Winter Collection</a></li>
+                    <li><a href="evergreen.html">Evergreen Core</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="../mystery-box.html">Mystery Box</a></li>
+                    <li><a href="../about.html">Brand Story</a></li>
+                    <li><a href="../app.html">Download App</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="../contact.html">Contact Care</a></li>
+                    <li><a href="../contact.html#faqs">FAQs</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom text-center"><p>&copy; 2026 Black Stone Inc. All Rights Reserved.</p></div>
+    </footer>
+
+    <script src="../app.js"></script>
+    <script src="collection.js"></script>
+</body>
+</html>

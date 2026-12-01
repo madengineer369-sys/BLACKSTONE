@@ -6216,3 +6216,41 @@ a.btn,
         justify-content: center !important;
     }
 }
+
+
+/* Collection Subfilter Pills (Polo, Oversize, Knit, Acidwash) */
+.shop-subfilters {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 90, 0, 0.22);
+    background: #ffffff;
+}
+
+.subfilter-btn {
+    padding: 7px 16px;
+    border-radius: 9999px;
+    border: 1.5px solid #ff5a00;
+    background: #ffffff;
+    color: #ff5a00;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    touch-action: manipulation;
+}
+
+.subfilter-btn.active {
+    background: linear-gradient(135deg, #ff5a00 0%, #ea580c 100%);
+    color: #ffffff;
+    border-color: #ff5a00;
+}
+
+.subfilter-btn:hover,
+.subfilter-btn:active {
+    background: linear-gradient(135deg, #8b0000 0%, #b30000 100%);
+    color: #ffffff;
+    border-color: #8b0000;
+    transform: translateY(-1px);
+}
