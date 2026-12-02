@@ -1,20 +1,20 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    BLACK STONE — VIP MEMBER & USER PORTAL STYLES (user.css)
-   Aesthetic: Obsidian Void (#ffffff), Crimson Neon (#ff5a00), Imperial Gold (#ff5a00)
+   Aesthetic: Obsidian Void (#ffffff), Crimson Neon (#76C1A9), Imperial Gold (#76C1A9)
    ========================================================================== */
 
 :root {
     --user-bg: #ffffff;
     --user-bg-elevated: #ffffff;
     --user-card: #ffffff;
-    --user-card-border: rgba(255, 90, 0, 0.25);
-    --user-card-hover: rgba(139, 0, 0, 0.45);
-    --user-red: #ff5a00;
-    --user-red-glow: rgba(139, 0, 0, 0.4);
-    --user-gold: #ff5a00;
-    --user-gold-glow: rgba(139, 0, 0, 0.35);
-    --user-text: #ff5a00;
-    --user-muted: #d94e00;
+    --user-card-border: rgba(118, 193, 169, 0.25);
+    --user-card-hover: rgba(255, 90, 0, 0.45);
+    --user-red: #76C1A9;
+    --user-red-glow: rgba(255, 90, 0, 0.4);
+    --user-gold: #76C1A9;
+    --user-gold-glow: rgba(255, 90, 0, 0.35);
+    --user-text: #76C1A9;
+    --user-muted: #2A4B25;
     --user-radius-lg: 20px;
     --user-radius-md: 14px;
     --user-radius-sm: 8px;
@@ -31,9 +31,9 @@ body.user-portal-body {
     padding: 0;
     min-height: 100vh;
     background-image: 
-        radial-gradient(ellipse at 15% 10%, rgba(255, 90, 0, 0.12) 0%, transparent 50%),
-        radial-gradient(ellipse at 85% 20%, rgba(255, 90, 0, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(255, 90, 0, 0.06) 0%, transparent 60%);
+        radial-gradient(ellipse at 15% 10%, rgba(118, 193, 169, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 20%, rgba(118, 193, 169, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(118, 193, 169, 0.06) 0%, transparent 60%);
     background-attachment: fixed;
     overflow-x: hidden;
 }
@@ -69,7 +69,7 @@ body.user-portal-body {
     right: 0;
     width: 280px;
     height: 100%;
-    background: radial-gradient(circle at 100% 50%, rgba(255, 90, 0, 0.15) 0%, transparent 70%);
+    background: radial-gradient(circle at 100% 50%, rgba(118, 193, 169, 0.15) 0%, transparent 70%);
     pointer-events: none;
 }
 
@@ -83,7 +83,7 @@ body.user-portal-body {
     width: 74px;
     height: 74px;
     border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255, 90, 0, 0.25), rgba(255, 90, 0, 0.2));
+    background: linear-gradient(135deg, rgba(118, 193, 169, 0.25), rgba(118, 193, 169, 0.2));
     border: 2px solid var(--user-red);
     display: flex;
     align-items: center;
@@ -113,7 +113,7 @@ body.user-portal-body {
     font-weight: 700;
     padding: 4px 12px;
     border-radius: 20px;
-    background: rgba(255, 90, 0, 0.15);
+    background: rgba(118, 193, 169, 0.15);
     border: 1px solid var(--user-red);
     color: var(--user-red);
     display: inline-flex;
@@ -122,7 +122,7 @@ body.user-portal-body {
 }
 
 .vip-badge-pill.gold {
-    background: rgba(255, 90, 0, 0.15);
+    background: rgba(118, 193, 169, 0.15);
     border-color: var(--user-gold);
     color: var(--user-gold);
 }
@@ -172,7 +172,7 @@ body.user-portal-body {
 .user-stat-card:hover {
     transform: translateY(-3px);
     border-color: var(--user-red);
-    box-shadow: 0 10px 25px rgba(255, 90, 0, 0.15);
+    box-shadow: 0 10px 25px rgba(118, 193, 169, 0.15);
 }
 
 .user-stat-icon {
@@ -187,8 +187,8 @@ body.user-portal-body {
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.user-stat-icon.red { color: var(--user-red); border-color: rgba(255, 90, 0, 0.3); background: rgba(255, 90, 0, 0.1); }
-.user-stat-icon.gold { color: var(--user-gold); border-color: rgba(255, 90, 0, 0.3); background: rgba(255, 90, 0, 0.1); }
+.user-stat-icon.red { color: var(--user-red); border-color: rgba(118, 193, 169, 0.3); background: rgba(118, 193, 169, 0.1); }
+.user-stat-icon.gold { color: var(--user-gold); border-color: rgba(118, 193, 169, 0.3); background: rgba(118, 193, 169, 0.1); }
 .user-stat-icon.purple { color: #a855f7; border-color: rgba(168, 85, 247, 0.3); background: rgba(168, 85, 247, 0.1); }
 .user-stat-icon.cyan { color: #06b6d4; border-color: rgba(6, 182, 212, 0.3); background: rgba(6, 182, 212, 0.1); }
 
@@ -245,7 +245,7 @@ body.user-portal-body {
 .user-tab-btn.active {
     color: #fff;
     border-bottom: 2px solid var(--user-red);
-    background: rgba(255, 90, 0, 0.08);
+    background: rgba(118, 193, 169, 0.08);
 }
 
 .user-tab-btn .tab-badge {
@@ -311,7 +311,7 @@ body.user-portal-body {
 }
 
 .garment-code-card:hover {
-    border-color: rgba(255, 90, 0, 0.5);
+    border-color: rgba(118, 193, 169, 0.5);
     transform: translateY(-2px);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
@@ -339,7 +339,7 @@ body.user-portal-body {
 /* 6-Digit Code Highlight Box */
 .otp-display-box {
     background: rgba(0, 0, 0, 0.5);
-    border: 1.5px dashed rgba(255, 90, 0, 0.4);
+    border: 1.5px dashed rgba(118, 193, 169, 0.4);
     border-radius: 12px;
     padding: 16px 20px;
     display: flex;
@@ -458,7 +458,7 @@ body.user-portal-body {
 
 .status-chip.delivered { background: rgba(74, 222, 128, 0.12); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.3); }
 .status-chip.shipped { background: rgba(6, 182, 212, 0.12); color: #06b6d4; border: 1px solid rgba(6, 182, 212, 0.3); }
-.status-chip.processing { background: rgba(255, 90, 0, 0.12); color: var(--user-gold); border: 1px solid rgba(255, 90, 0, 0.3); }
+.status-chip.processing { background: rgba(118, 193, 169, 0.12); color: var(--user-gold); border: 1px solid rgba(118, 193, 169, 0.3); }
 
 /* Holographic VIP Identity Card */
 .id-card-wrapper {
@@ -478,7 +478,7 @@ body.user-portal-body {
     box-sizing: border-box;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 25px 50px -12px rgba(255, 255, 255, 0.92), 0 0 30px rgba(255, 90, 0, 0.2);
+    box-shadow: 0 25px 50px -12px rgba(255, 255, 255, 0.92), 0 0 30px rgba(118, 193, 169, 0.2);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -487,13 +487,13 @@ body.user-portal-body {
 
 .vip-id-card-3d:hover {
     transform: translateY(-6px) rotateX(4deg) rotateY(-2deg);
-    box-shadow: 0 30px 60px -10px rgba(255, 255, 255, 0.96), 0 0 40px rgba(255, 90, 0, 0.35);
+    box-shadow: 0 30px 60px -10px rgba(255, 255, 255, 0.96), 0 0 40px rgba(118, 193, 169, 0.35);
 }
 
 .id-card-shimmer {
     position: absolute;
     inset: 0;
-    background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 90, 0, 0.15) 50%, rgba(255, 90, 0, 0.12) 55%, transparent 60%);
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.08) 45%, rgba(118, 193, 169, 0.15) 50%, rgba(118, 193, 169, 0.12) 55%, transparent 60%);
     pointer-events: none;
 }
 
@@ -609,7 +609,7 @@ body.user-portal-body {
 
 .form-input-custom:focus {
     border-color: var(--user-red);
-    box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.15);
+    box-shadow: 0 0 0 3px rgba(118, 193, 169, 0.15);
 }
 
 /* Responsive Breakpoints */
@@ -622,6 +622,11 @@ body.user-portal-body {
     .otp-number { font-size: 1.4rem; letter-spacing: 4px; }
     .user-orders-table-card { overflow-x: auto; }
 }
+
+
+
+
+
 
 
 

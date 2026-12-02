@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ff5a00">
+    <meta name="theme-color" content="#76C1A9">
     <link rel="manifest" href="manifest.json">
     <title>Contact Concierge & FAQs — Black Stone</title>
     <meta name="description" content="Get in touch with Black Stone concierge, track orders, verify label codes, and view FAQs.">
@@ -46,7 +46,7 @@
         }
         .form-control-custom:focus {
             border-color: var(--color-gold);
-            box-shadow: 0 0 15px rgba(255, 90, 0, 0.2);
+            box-shadow: 0 0 15px rgba(118, 193, 169, 0.2);
             background: #ffffff;
         }
         .faq-item {
@@ -58,7 +58,7 @@
             transition: var(--transition-smooth);
         }
         .faq-item:hover {
-            border-color: rgba(255, 90, 0, 0.45);
+            border-color: rgba(118, 193, 169, 0.45);
         }
         .faq-question {
             padding: 20px 24px;
@@ -213,7 +213,7 @@
                         </h3>
                         <div style="display: flex; flex-direction: column; gap: 14px;">
                             <div style="display: flex; align-items: center; gap: 14px;">
-                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 90, 0, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
+                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(118, 193, 169, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
                                     <i class="fa-solid fa-phone"></i>
                                 </div>
                                 <div>
@@ -222,7 +222,7 @@
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 14px;">
-                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 90, 0, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
+                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(118, 193, 169, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
                                     <i class="fa-solid fa-envelope"></i>
                                 </div>
                                 <div>
@@ -231,7 +231,7 @@
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 14px;">
-                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 90, 0, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-red);">
+                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(118, 193, 169, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-red);">
                                     <i class="fa-brands fa-instagram"></i>
                                 </div>
                                 <div>
@@ -240,7 +240,7 @@
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 14px;">
-                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 90, 0, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-red);">
+                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(118, 193, 169, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-red);">
                                     <i class="fa-brands fa-youtube"></i>
                                 </div>
                                 <div>
@@ -249,7 +249,7 @@
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 14px;">
-                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 90, 0, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
+                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(118, 193, 169, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
                                     <i class="fa-solid fa-location-dot"></i>
                                 </div>
                                 <div>
@@ -259,7 +259,7 @@
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 14px;">
-                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 90, 0, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
+                                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(118, 193, 169, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
                                     <i class="fa-solid fa-file-invoice"></i>
                                 </div>
                                 <div>
@@ -397,8 +397,8 @@
             const name = document.getElementById('contactName').value;
             alertBox.style.display = 'block';
             alertBox.className = 'auth-message show success';
-            alertBox.style.color = '#ff5a00';
-            alertBox.style.borderColor = 'rgba(255, 90, 0, 0.4)';
+            alertBox.style.color = '#76C1A9';
+            alertBox.style.borderColor = 'rgba(118, 193, 169, 0.4)';
             alertBox.innerHTML = `<strong>Inquiry Received!</strong> Thank you ${name}. Your ticket has been assigned to a VIP concierge specialist. Response dispatching shortly.`;
             document.getElementById('contactForm').reset();
             if (window.bsAudio) bsAudio.playSuccess();
@@ -425,6 +425,10 @@
     </script>
 </body>
 </html>
+
+
+
+
 
 
 

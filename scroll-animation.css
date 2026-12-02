@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    BLACK LIZARD // SCROLL ANIMATION & INTERACTIVE SHOWCASE STYLES
    Designed for BLACK STONE Luxury Streetwear
    ========================================================================== */
@@ -39,18 +39,18 @@
     font-weight: 700;
     letter-spacing: 3px;
     margin-bottom: 24px;
-    color: #ff5a00;
+    color: #76C1A9;
 }
 
 .anim-preloader-logo i {
-    color: var(--color-red, #ff5a00);
-    filter: drop-shadow(0 0 12px rgba(255, 90, 0, 0.8));
+    color: var(--color-red, #76C1A9);
+    filter: drop-shadow(0 0 12px rgba(118, 193, 169, 0.8));
     animation: pulseGem 2s infinite ease-in-out;
 }
 
 @keyframes pulseGem {
-    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255, 90, 0, 0.7)); }
-    50% { transform: scale(1.15); filter: drop-shadow(0 0 22px rgba(255, 90, 0, 1)); }
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(118, 193, 169, 0.7)); }
+    50% { transform: scale(1.15); filter: drop-shadow(0 0 22px rgba(118, 193, 169, 1)); }
 }
 
 .anim-preloader-bar-wrap {
@@ -66,8 +66,8 @@
 .anim-preloader-bar {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #c2410c, #ff5a00, #ff9248);
-    box-shadow: 0 0 16px rgba(255, 90, 0, 0.9);
+    background: linear-gradient(90deg, #023e8a, #76C1A9, #5da890);
+    box-shadow: 0 0 16px rgba(118, 193, 169, 0.9);
     transition: width 0.15s ease-out;
     border-radius: 999px;
 }
@@ -76,20 +76,20 @@
     display: flex;
     justify-content: space-between;
     font-size: 0.8rem;
-    color: #d94e00;
+    color: #2A4B25;
     font-family: var(--font-heading, 'Space Grotesk', monospace);
     letter-spacing: 1px;
 }
 
 .anim-preloader-percent {
-    color: var(--color-red, #ff5a00);
+    color: var(--color-red, #76C1A9);
     font-weight: 700;
 }
 
 .anim-preloader-tip {
     margin-top: 18px;
     font-size: 0.78rem;
-    color: #d94e00;
+    color: #2A4B25;
     letter-spacing: 0.5px;
 }
 
@@ -151,7 +151,7 @@
     transform: translate(-50%, -50%);
     width: 70vw;
     height: 70vh;
-    background: radial-gradient(circle, rgba(255, 90, 0, 0.08) 0%, transparent 65%);
+    background: radial-gradient(circle, rgba(118, 193, 169, 0.08) 0%, transparent 65%);
     pointer-events: none;
     z-index: 1;
     filter: blur(60px);
@@ -176,7 +176,7 @@
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
-    box-shadow: 0 25px 50px rgba(255, 255, 255, 0.92), 0 0 30px rgba(255, 90, 0, 0.15);
+    box-shadow: 0 25px 50px rgba(255, 255, 255, 0.92), 0 0 30px rgba(118, 193, 169, 0.15);
     opacity: 0;
     transform: translateY(30px) scale(0.96);
     transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -192,27 +192,27 @@
 .story-card-act1 {
     top: 18%;
     left: 8%;
-    border-left: 3px solid var(--color-red, #ff5a00);
+    border-left: 3px solid var(--color-red, #76C1A9);
 }
 
 .story-card-act2 {
     top: 25%;
     right: 8%;
-    border-right: 3px solid var(--color-red, #ff5a00);
+    border-right: 3px solid var(--color-red, #76C1A9);
 }
 
 .story-card-act3 {
     bottom: 22%;
     left: 8%;
-    border-left: 3px solid var(--color-red, #ff5a00);
+    border-left: 3px solid var(--color-red, #76C1A9);
 }
 
 .story-card-act4 {
     top: 50%;
     right: 8%;
     transform: translateY(-50%) translateY(30px) scale(0.96);
-    border: 1px solid rgba(255, 90, 0, 0.4);
-    box-shadow: 0 30px 60px rgba(255, 255, 255, 0.96), 0 0 40px rgba(255, 90, 0, 0.25);
+    border: 1px solid rgba(118, 193, 169, 0.4);
+    box-shadow: 0 30px 60px rgba(255, 255, 255, 0.96), 0 0 40px rgba(118, 193, 169, 0.25);
     max-width: 460px;
 }
 
@@ -228,11 +228,11 @@
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--color-red, #ff5a00);
-    background: rgba(255, 90, 0, 0.12);
+    color: var(--color-red, #76C1A9);
+    background: rgba(118, 193, 169, 0.12);
     padding: 4px 12px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 90, 0, 0.25);
+    border: 1px solid rgba(118, 193, 169, 0.25);
     margin-bottom: 12px;
 }
 
@@ -244,14 +244,14 @@
     font-family: var(--font-heading, 'Space Grotesk', sans-serif);
     font-size: 1.65rem;
     font-weight: 700;
-    color: #ff5a00;
+    color: #76C1A9;
     line-height: 1.25;
     margin-bottom: 10px;
 }
 
 .story-desc {
     font-size: 0.92rem;
-    color: #ea580c;
+    color: #2A4B25;
     line-height: 1.55;
     margin-bottom: 16px;
 }
@@ -268,7 +268,7 @@
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 6px;
-    color: #ff5a00;
+    color: #76C1A9;
 }
 
 /* Quick Buy Card in Act 4 */
@@ -289,12 +289,12 @@
     font-family: var(--font-heading, 'Space Grotesk', sans-serif);
     font-size: 1.8rem;
     font-weight: 700;
-    color: #ff5a00;
+    color: #76C1A9;
 }
 
 .story-orig-price {
     font-size: 1.1rem;
-    color: #d94e00;
+    color: #2A4B25;
     text-decoration: line-through;
 }
 
@@ -319,7 +319,7 @@
     padding: 7px 0;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #ff5a00;
+    color: #76C1A9;
     font-family: var(--font-heading, 'Space Grotesk', sans-serif);
     font-size: 0.85rem;
     font-weight: 600;
@@ -329,20 +329,20 @@
 }
 
 .size-pill-btn:hover {
-    border-color: var(--color-red, #ff5a00);
-    background: rgba(255, 90, 0, 0.15);
+    border-color: var(--color-red, #76C1A9);
+    background: rgba(118, 193, 169, 0.15);
 }
 
 .size-pill-btn.active {
-    background: var(--color-red, #ff5a00);
-    border-color: var(--color-red, #ff5a00);
-    box-shadow: 0 0 15px rgba(255, 90, 0, 0.6);
+    background: var(--color-red, #76C1A9);
+    border-color: var(--color-red, #76C1A9);
+    box-shadow: 0 0 15px rgba(118, 193, 169, 0.6);
 }
 
 .story-buy-btn {
     width: 100%;
     padding: 13px;
-    background: linear-gradient(135deg, #ff5a00, #b8001f);
+    background: linear-gradient(135deg, #76C1A9, #b8001f);
     color: #ffffff;
     border: none;
     border-radius: 8px;
@@ -355,14 +355,14 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    box-shadow: 0 8px 24px rgba(255, 90, 0, 0.45);
+    box-shadow: 0 8px 24px rgba(118, 193, 169, 0.45);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .story-buy-btn:hover {
-    background: linear-gradient(135deg, #ff6b1a, #d60026);
+    background: linear-gradient(135deg, #5da890, #d60026);
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(255, 90, 0, 0.65);
+    box-shadow: 0 12px 30px rgba(118, 193, 169, 0.65);
 }
 
 /* ==========================================================================
@@ -392,7 +392,7 @@
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 999px;
-    color: #ff5a00;
+    color: #76C1A9;
     font-family: var(--font-heading, 'Space Grotesk', sans-serif);
     font-size: 0.85rem;
     letter-spacing: 1.5px;
@@ -402,9 +402,9 @@
 .scroll-brand-badge .live-dot {
     width: 8px;
     height: 8px;
-    background: var(--color-red, #ff5a00);
+    background: var(--color-red, #76C1A9);
     border-radius: 50%;
-    box-shadow: 0 0 10px var(--color-red, #ff5a00);
+    box-shadow: 0 0 10px var(--color-red, #76C1A9);
     animation: blinkDot 1.5s infinite;
 }
 
@@ -419,7 +419,7 @@
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 2px;
-    color: #ff5a00;
+    color: #76C1A9;
     background: rgba(12, 12, 16, 0.75);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -432,7 +432,7 @@
 }
 
 .scroll-frame-counter span.highlight {
-    color: var(--color-red, #ff5a00);
+    color: var(--color-red, #76C1A9);
 }
 
 /* Bottom Floating Control Bar (Glassmorphic) */
@@ -449,7 +449,7 @@
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 18px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75), 0 0 25px rgba(255, 90, 0, 0.12);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75), 0 0 25px rgba(118, 193, 169, 0.12);
     z-index: 10;
     display: flex;
     flex-direction: column;
@@ -474,7 +474,7 @@
 .hud-btn {
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #ff5a00;
+    color: #76C1A9;
     width: 38px;
     height: 38px;
     border-radius: 10px;
@@ -487,17 +487,17 @@
 }
 
 .hud-btn:hover {
-    background: rgba(255, 90, 0, 0.2);
-    border-color: var(--color-red, #ff5a00);
-    color: var(--color-red, #ff5a00);
+    background: rgba(118, 193, 169, 0.2);
+    border-color: var(--color-red, #76C1A9);
+    color: var(--color-red, #76C1A9);
     transform: translateY(-1px);
 }
 
 .hud-btn.active {
-    background: var(--color-red, #ff5a00);
-    border-color: var(--color-red, #ff5a00);
-    color: #ff5a00;
-    box-shadow: 0 0 14px rgba(255, 90, 0, 0.7);
+    background: var(--color-red, #76C1A9);
+    border-color: var(--color-red, #76C1A9);
+    color: #76C1A9;
+    box-shadow: 0 0 14px rgba(118, 193, 169, 0.7);
 }
 
 /* Chapter Jump Pills */
@@ -518,7 +518,7 @@
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 999px;
-    color: #ea580c;
+    color: #2A4B25;
     font-family: var(--font-heading, 'Space Grotesk', sans-serif);
     font-size: 0.75rem;
     font-weight: 500;
@@ -529,13 +529,13 @@
 
 .chapter-pill:hover {
     background: rgba(255, 255, 255, 0.1);
-    color: #ff5a00;
+    color: #76C1A9;
 }
 
 .chapter-pill.active {
-    background: rgba(255, 90, 0, 0.2);
-    border-color: var(--color-red, #ff5a00);
-    color: #ff5a00;
+    background: rgba(118, 193, 169, 0.2);
+    border-color: var(--color-red, #76C1A9);
+    color: #76C1A9;
     font-weight: 700;
 }
 
@@ -570,9 +570,9 @@
     left: 0;
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #ff5a00, #ff7a29);
+    background: linear-gradient(90deg, #76C1A9, #76C1A9);
     border-radius: 999px;
-    box-shadow: 0 0 10px rgba(255, 90, 0, 0.8);
+    box-shadow: 0 0 10px rgba(118, 193, 169, 0.8);
     transition: width 0.05s linear;
 }
 
@@ -594,7 +594,7 @@
 .scrubber-time {
     font-family: var(--font-heading, 'Space Grotesk', monospace);
     font-size: 0.75rem;
-    color: #d94e00;
+    color: #2A4B25;
     white-space: nowrap;
 }
 
@@ -628,7 +628,7 @@
 .scroll-wheel {
     width: 3px;
     height: 7px;
-    background: var(--color-red, #ff5a00);
+    background: var(--color-red, #76C1A9);
     border-radius: 2px;
     position: absolute;
     top: 6px;
@@ -648,7 +648,7 @@
     font-size: 0.72rem;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #d94e00;
+    color: #2A4B25;
 }
 
 /* ==========================================================================
@@ -658,7 +658,7 @@
     padding: 100px 0;
     background: linear-gradient(180deg, #ffffff 0%, #0c0c10 50%, #ffffff 100%);
     position: relative;
-    border-top: 1px solid rgba(255, 90, 0, 0.2);
+    border-top: 1px solid rgba(118, 193, 169, 0.2);
 }
 
 .lizard-grid {
@@ -673,7 +673,7 @@
     border-radius: 20px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 30px 60px rgba(255, 255, 255, 0.92), 0 0 40px rgba(255, 90, 0, 0.2);
+    box-shadow: 0 30px 60px rgba(255, 255, 255, 0.92), 0 0 40px rgba(118, 193, 169, 0.2);
     background: #0d0d12;
 }
 
@@ -700,14 +700,14 @@
     font-family: var(--font-heading, 'Space Grotesk', sans-serif);
     font-size: 0.8rem;
     letter-spacing: 1px;
-    color: #ff5a00;
+    color: #76C1A9;
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
 .frame-badge-floating i {
-    color: var(--color-red, #ff5a00);
+    color: var(--color-red, #76C1A9);
 }
 
 .specs-grid-3col {
@@ -729,14 +729,14 @@
     font-family: var(--font-heading, 'Space Grotesk', sans-serif);
     font-size: 1.4rem;
     font-weight: 700;
-    color: #ff5a00;
+    color: #76C1A9;
     display: block;
     margin-bottom: 4px;
 }
 
 .spec-tile .spec-lbl {
     font-size: 0.75rem;
-    color: #d94e00;
+    color: #2A4B25;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -761,14 +761,14 @@
 .turntable-header h4 {
     font-family: var(--font-heading, 'Space Grotesk', sans-serif);
     font-size: 1rem;
-    color: #ff5a00;
+    color: #76C1A9;
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
 .turntable-header h4 i {
-    color: var(--color-red, #ff5a00);
+    color: var(--color-red, #76C1A9);
 }
 
 .turntable-slider {
@@ -788,8 +788,8 @@
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: var(--color-red, #ff5a00);
-    box-shadow: 0 0 15px rgba(255, 90, 0, 0.9);
+    background: var(--color-red, #76C1A9);
+    box-shadow: 0 0 15px rgba(118, 193, 169, 0.9);
     cursor: ew-resize;
     border: 2px solid #ffffff;
 }
@@ -798,7 +798,7 @@
     display: flex;
     justify-content: space-between;
     font-size: 0.75rem;
-    color: #d94e00;
+    color: #2A4B25;
     font-family: var(--font-heading, 'Space Grotesk', monospace);
     margin-top: 8px;
 }
@@ -816,8 +816,8 @@
     left: 0;
     width: 100%;
     height: 2px;
-    background: var(--color-red, #ff5a00);
-    box-shadow: 0 0 8px var(--color-red, #ff5a00);
+    background: var(--color-red, #76C1A9);
+    box-shadow: 0 0 8px var(--color-red, #76C1A9);
 }
 
 .nav-badge-drop {
@@ -825,12 +825,12 @@
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.5px;
-    background: var(--color-red, #ff5a00);
-    color: #ff5a00;
+    background: var(--color-red, #76C1A9);
+    color: #76C1A9;
     padding: 2px 6px;
     border-radius: 4px;
     margin-left: 6px;
-    box-shadow: 0 0 10px rgba(255, 90, 0, 0.7);
+    box-shadow: 0 0 10px rgba(118, 193, 169, 0.7);
     animation: pulseBadge 2s infinite;
 }
 
@@ -899,6 +899,10 @@
         font-size: 0.85rem;
     }
 }
+
+
+
+
 
 
 

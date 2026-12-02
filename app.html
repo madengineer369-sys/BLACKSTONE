@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ff5a00">
+    <meta name="theme-color" content="#76C1A9">
     <link rel="manifest" href="manifest.json">
     <title>Black Stone Mobile App — Scan, Shop & Unlock</title>
     <meta name="description" content="Experience the Black Stone iOS & Android companion app. Instant collar label scanning, early drop access, and Mystery Box rewards.">
@@ -25,7 +25,7 @@
             background: #000;
             border: 10px solid #282832;
             border-radius: 46px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(255, 90, 0, 0.2);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(118, 193, 169, 0.2);
             overflow: hidden;
             position: relative;
             display: flex;
@@ -63,7 +63,7 @@
             align-items: center;
             justify-content: center;
             position: relative;
-            background: rgba(255, 90, 0, 0.04);
+            background: rgba(118, 193, 169, 0.04);
             overflow: hidden;
         }
         .scanner-beam {
@@ -96,7 +96,7 @@
         }
         .app-store-badge:hover {
             border-color: var(--color-gold);
-            background: rgba(255, 90, 0, 0.1);
+            background: rgba(118, 193, 169, 0.1);
             transform: translateY(-2px);
         }
     </style>
@@ -215,7 +215,7 @@
                         <div class="phone-screen">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; margin-bottom: 16px;">
                                 <span style="font-family: var(--font-heading); font-weight: 700; font-size: 0.95rem;">BLACK <span class="gold-text">STONE</span></span>
-                                <span style="font-size: 0.75rem; background: rgba(255, 90, 0,0.2); color: var(--color-gold); padding: 2px 8px; border-radius: 10px;">APP V2.4</span>
+                                <span style="font-size: 0.75rem; background: rgba(118, 193, 169,0.2); color: var(--color-gold); padding: 2px 8px; border-radius: 10px;">APP V2.4</span>
                             </div>
 
                             <div style="text-align: center; margin-top: 8px;">
@@ -236,7 +236,7 @@
                                 <i class="fa-solid fa-barcode me-1"></i> Simulate Collar Scan
                             </button>
 
-                            <div id="scanResultCard" style="display: none; margin-top: 12px; background: rgba(255, 90, 0,0.1); border: 1px solid var(--color-gold); border-radius: 8px; padding: 10px; text-align: center;">
+                            <div id="scanResultCard" style="display: none; margin-top: 12px; background: rgba(118, 193, 169,0.1); border: 1px solid var(--color-gold); border-radius: 8px; padding: 10px; text-align: center;">
                                 <div style="font-size: 0.72rem; color: #4ade80; font-weight: 700;">AUTHENTIC CODE RECOGNIZED</div>
                                 <div id="scannedCodeVal" style="font-family: monospace; font-size: 0.95rem; font-weight: 700; color: #fff; margin: 2px 0;">BLACKSTONE-DEMO1</div>
                                 <button class="btn btn-gold btn-sm w-100 mt-2" onclick="openScannedCodeInZone()" style="padding: 4px 8px; font-size: 0.75rem;">
@@ -375,6 +375,10 @@
     </script>
 </body>
 </html>
+
+
+
+
 
 
 

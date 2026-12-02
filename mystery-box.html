@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ff5a00">
+    <meta name="theme-color" content="#76C1A9">
     <link rel="manifest" href="manifest.json">
     <title>Black Stone - Mystery Box</title>
     <meta name="description" content="Enter your 6-digit Black Stone code and unlock your Mystery Box reward.">
@@ -41,7 +41,7 @@
             transform: translateX(-50%);
             width: 360px;
             height: 160px;
-            background: radial-gradient(ellipse, rgba(255, 90, 0,0.18) 0%, transparent 70%);
+            background: radial-gradient(ellipse, rgba(118, 193, 169,0.18) 0%, transparent 70%);
             pointer-events: none;
         }
 
@@ -49,8 +49,8 @@
             width: 80px;
             height: 80px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 90, 0,0.2), rgba(255, 90, 0,0.05));
-            border: 1.5px solid rgba(255, 90, 0,0.35);
+            background: radial-gradient(circle, rgba(118, 193, 169,0.2), rgba(118, 193, 169,0.05));
+            border: 1.5px solid rgba(118, 193, 169,0.35);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -74,40 +74,60 @@
             line-height: 1.65;
         }
 
-        /* Six digit boxes */
+        /* Eight digit boxes — Sage & Forest Background */
         .otp-input-group {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             justify-content: center;
+            flex-wrap: wrap;
             margin-bottom: 32px;
         }
 
         .otp-digit {
-            width: 62px;
-            height: 72px;
+            width: 56px;
+            height: 68px;
             border-radius: 12px;
-            border: 2px solid rgba(255,255,255,0.1);
-            background: rgba(255,255,255,0.04);
-            color: #fff;
+            border: 2px solid #5da890;
+            background: linear-gradient(135deg, #76C1A9 0%, #2A4B25 100%);
+            color: #ffffff;
             font-family: var(--font-heading);
-            font-size: 1.8rem;
+            font-size: 1.65rem;
             font-weight: 700;
             text-align: center;
-            caret-color: var(--color-red);
+            caret-color: #ffffff;
             outline: none;
-            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, transform 0.2s;
             letter-spacing: 0;
+            box-shadow: 0 6px 16px rgba(118, 193, 169, 0.28);
+        }
+
+        .otp-digit::placeholder {
+            color: rgba(255, 255, 255, 0.65);
         }
 
         .otp-digit:focus {
-            border-color: var(--color-red);
-            background: rgba(255, 90, 0,0.08);
-            box-shadow: 0 0 0 3px rgba(255, 90, 0,0.18);
+            border-color: #ff5a00;
+            background: linear-gradient(135deg, #5da890 0%, #76C1A9 100%);
+            box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.25);
+            transform: translateY(-2px);
         }
 
         .otp-digit.filled {
-            border-color: rgba(255, 90, 0,0.6);
-            color: var(--color-gold, #ff5a00);
+            border-color: #2A4B25;
+            color: #ffffff;
+            background: linear-gradient(135deg, #5da890 0%, #2A4B25 100%);
+        }
+
+        @media (max-width: 560px) {
+            .otp-input-group {
+                gap: 6px;
+            }
+            .otp-digit {
+                width: 36px;
+                height: 48px;
+                font-size: 1.2rem;
+                border-radius: 8px;
+            }
         }
 
         .otp-digit.shake {
@@ -204,15 +224,15 @@
 
         .checkpoint-node.done .checkpoint-bubble {
             border-color: var(--color-red);
-            background: rgba(255, 90, 0,0.15);
+            background: rgba(118, 193, 169,0.15);
             color: var(--color-red);
         }
 
         .checkpoint-node.active .checkpoint-bubble {
-            border-color: var(--color-gold, #ff5a00);
-            background: rgba(255, 90, 0,0.12);
-            color: var(--color-gold, #ff5a00);
-            box-shadow: 0 0 10px rgba(255, 90, 0,0.3);
+            border-color: var(--color-gold, #76C1A9);
+            background: rgba(118, 193, 169,0.12);
+            color: var(--color-gold, #76C1A9);
+            box-shadow: 0 0 10px rgba(118, 193, 169,0.3);
         }
 
         .checkpoint-label {
@@ -265,12 +285,12 @@
         }
 
         .milestone-slot.unlocked {
-            border-color: var(--color-gold, #ff5a00);
-            background: rgba(255, 90, 0,0.07);
+            border-color: var(--color-gold, #76C1A9);
+            background: rgba(118, 193, 169,0.07);
         }
 
         .slot-icon { font-size: 1.3rem; margin-bottom: 6px; color: var(--color-muted); }
-        .milestone-slot.unlocked .slot-icon { color: var(--color-gold, #ff5a00); }
+        .milestone-slot.unlocked .slot-icon { color: var(--color-gold, #76C1A9); }
         .slot-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-muted); }
 
         /* Chest grid */
@@ -290,7 +310,7 @@
         }
 
         .chest-card:hover { transform: translateY(-4px); }
-        .chest-card.legendary { border-color: rgba(255, 90, 0,0.4); }
+        .chest-card.legendary { border-color: rgba(118, 193, 169,0.4); }
         .chest-card.epic      { border-color: rgba(168,85,247,0.4); }
         .chest-card.rare      { border-color: rgba(6,182,212,0.4); }
 
@@ -298,8 +318,8 @@
             width: 64px;
             height: 64px;
             border-radius: 50%;
-            background: rgba(255, 90, 0,0.1);
-            border: 1px solid rgba(255, 90, 0,0.2);
+            background: rgba(118, 193, 169,0.1);
+            border: 1px solid rgba(118, 193, 169,0.2);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -308,7 +328,7 @@
             margin: 0 auto 16px;
         }
 
-        .chest-card.legendary .chest-icon-wrapper { background: rgba(255, 90, 0,0.1); border-color: rgba(255, 90, 0,0.3); color: var(--color-gold, #ff5a00); }
+        .chest-card.legendary .chest-icon-wrapper { background: rgba(118, 193, 169,0.1); border-color: rgba(118, 193, 169,0.3); color: var(--color-gold, #76C1A9); }
         .chest-card.epic      .chest-icon-wrapper { background: rgba(168,85,247,0.1); border-color: rgba(168,85,247,0.3); color: #a855f7; }
         .chest-card.rare      .chest-icon-wrapper { background: rgba(6,182,212,0.1);  border-color: rgba(6,182,212,0.3);  color: #06b6d4; }
 
@@ -472,16 +492,16 @@
                 <div class="otp-icon-ring">
                     <i class="fa-solid fa-lock-open"></i>
                 </div>
-                <h2 class="otp-title">Enter Your 6-Digit Code</h2>
+                <h2 class="otp-title">Enter Your 8-Digit Code</h2>
                 <p class="otp-subtitle">
-                    Your unique code was sent to your registered mobile number when your order was confirmed.
-                    Type each digit into the boxes below.
+                    Bought offline? Enter your 8-digit garment code in the Sage & Forest boxes below to clear your current level.
+                    Online website purchases automatically clear your level at checkout!
                 </p>
 
                 <!-- Alert message -->
                 <div class="otp-alert" id="otpAlertMsg"></div>
 
-                <!-- OTP boxes -->
+                <!-- 8-digit OTP boxes -->
                 <div class="otp-input-group" id="otpInputGroup">
                     <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" data-index="0" autocomplete="off">
                     <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" data-index="1" autocomplete="off">
@@ -489,6 +509,8 @@
                     <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" data-index="3" autocomplete="off">
                     <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" data-index="4" autocomplete="off">
                     <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" data-index="5" autocomplete="off">
+                    <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" data-index="6" autocomplete="off">
+                    <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" data-index="7" autocomplete="off">
                 </div>
 
                 <button class="btn btn-gold btn-lg otp-submit-btn" id="otpSubmitBtn" onclick="submitOtpCode()">
@@ -510,16 +532,16 @@
     <section style="padding: 20px 0 80px;">
         <div class="container">
 
-            <!-- Milestone progress -->
+            <!-- Milestone progress (25 Levels) -->
             <div class="milestone-tracker">
                 <div class="milestone-header">
-                    <h3><i class="fa-solid fa-gem gold-text"></i> Grand Vault Milestone Progress</h3>
-                    <div class="milestone-badge" id="milestoneCount">0 / 5 CODES</div>
+                    <h3><i class="fa-solid fa-gem gold-text"></i> 25-Level Vault Progression</h3>
+                    <div class="milestone-badge" id="milestoneCount">0 / 25 LEVELS</div>
                 </div>
-                <p style="color: var(--color-muted); font-size: 0.95rem; margin-bottom: 4px;">
-                    Redeem 5 garment codes to automatically trigger the <strong>Legendary Grand Vault Master Chest</strong>.
+                <p style="color: var(--color-muted); font-size: 0.95rem; margin-bottom: 12px;">
+                    Every website purchase automatically clears a level and advances you to the next. Offline buyers can enter their <strong>8-digit code</strong> above to clear a level. Reach <strong>Level 25</strong> to unlock the <strong>Legendary Grand Vault Master Chest</strong>.
                 </p>
-                <div class="milestone-slots" id="milestoneSlots">
+                <div class="milestone-slots" id="milestoneSlots" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 10px;">
                     <!-- Injected via JS -->
                 </div>
             </div>
@@ -558,7 +580,7 @@
             </div>
 
             <div class="rewards-carousel">
-                <div class="reward-item-card" style="border-color: rgba(255, 90, 0,0.4);">
+                <div class="reward-item-card" style="border-color: rgba(118, 193, 169,0.4);">
                     <div class="reward-badge" style="background: var(--color-gold); color: #000;">Legendary</div>
                     <div class="reward-icon" style="color: var(--color-gold);"><i class="fa-solid fa-crown"></i></div>
                     <h3>Heavyweight Hoodies &amp; ₹2,000</h3>
@@ -580,7 +602,7 @@
 
             <!-- Test unbox -->
             <div class="glass-panel" style="padding: 40px 32px; text-align: center; max-width: 680px; margin: 60px auto 0;">
-                <img src="assets/mystery_box.png" alt="Black Stone 3D Mystery Chest" style="width: 160px; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 0 22px rgba(255, 90, 0,0.4)); animation: float 3.5s ease-in-out infinite; margin-bottom: 20px;">
+                <img src="assets/mystery_box.png" alt="Black Stone 3D Mystery Chest" style="width: 160px; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 0 22px rgba(118, 193, 169,0.4)); animation: float 3.5s ease-in-out infinite; margin-bottom: 20px;">
                 <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 8px;">Try the Vault Demo</h3>
                 <p style="color: var(--color-muted); font-size: 0.95rem; margin-bottom: 24px;">
                     No code yet? Test the live unboxing experience with a demo chest right now.
@@ -662,20 +684,20 @@
             });
         });
 
-        // Paste support: distribute across boxes
+        // Paste support: distribute across 8 boxes
         OTP_DIGITS[0].addEventListener('paste', (e) => {
             e.preventDefault();
             const pasted = (e.clipboardData || window.clipboardData)
                 .getData('text')
                 .replace(/\D/g, '')
-                .substring(0, 6);
+                .substring(0, 8);
             pasted.split('').forEach((char, i) => {
                 if (OTP_DIGITS[i]) {
                     OTP_DIGITS[i].value = char;
                     OTP_DIGITS[i].classList.add('filled');
                 }
             });
-            if (pasted.length === 6) submitOtpCode();
+            if (pasted.length === 8) submitOtpCode();
             else if (OTP_DIGITS[pasted.length]) OTP_DIGITS[pasted.length].focus();
         });
 
@@ -715,11 +737,11 @@
             }, 600);
         }
 
-        /* ---------- Submit Logic ---------- */
+        /* ---------- Submit Logic (8-Digit Offline Code -> Clear Level up to 25) ---------- */
         function submitOtpCode() {
             const code = getOtpValue();
-            if (code.length < 6) {
-                showOtpAlert('Please fill all 6 digits before unlocking.', 'error');
+            if (code.length < 8) {
+                showOtpAlert('Please fill all 8 digits before unlocking.', 'error');
                 return;
             }
 
@@ -727,7 +749,7 @@
 
             // Check already used
             if (state.redeemedCodes && state.redeemedCodes.includes(code)) {
-                showOtpAlert('This code has already been redeemed!', 'error');
+                showOtpAlert('This 8-digit code has already been redeemed!', 'error');
                 shakeOtpBoxes();
                 if (typeof bsAudio !== 'undefined') bsAudio.playError();
                 return;
@@ -743,7 +765,6 @@
             let prizeData = null;
 
             if (matchedStored) {
-                // Real code from checkout
                 matchedStored.used = true;
                 localStorage.setItem('blackstone_mystery_codes', JSON.stringify(storedCodes));
                 const rarities = ['rare', 'epic', 'legendary'];
@@ -754,31 +775,32 @@
                     prize: r === 'legendary' ? '₹2,000 Voucher + Signature Hoodie' : (r === 'epic' ? '40% OFF + Silver Ring' : '25% OFF Next Drop'),
                     desc: 'Verified Black Stone purchase reward.'
                 };
-            } else if (/^\d{6}$/.test(code)) {
-                // Valid 6-digit numeric format — treat as demo/test
+            } else if (/^\d{8}$/.test(code)) {
+                // Valid 8-digit offline purchase code
                 const rarities = ['rare', 'epic', 'legendary'];
                 const r = rarities[Math.floor(Math.random() * rarities.length)];
                 prizeData = {
                     rarity: r,
-                    title: r.toUpperCase() + ' Mystery Reward Chest',
+                    title: r.toUpperCase() + ' Offline Purchase Chest',
                     prize: r === 'legendary' ? '₹2,000 Voucher + Hoodie' : (r === 'epic' ? '40% OFF Coupon' : '25% OFF Code'),
-                    desc: 'Authentic garment tag reward.'
+                    desc: 'Verified 8-digit offline garment tag reward.'
                 };
             } else {
-                showOtpAlert('Invalid code. Please enter the 6-digit numeric code from your order.', 'error');
+                showOtpAlert('Invalid code. Please enter your 8-digit numeric code.', 'error');
                 shakeOtpBoxes();
                 if (typeof bsAudio !== 'undefined') bsAudio.playError();
                 return;
             }
 
-            // Success — save to mystery state
+            // Success — advance level (1..25) & save mystery state
             if (!state.redeemedCodes) state.redeemedCodes = [];
             state.redeemedCodes.push(code);
-            state.collectedTags = (state.collectedTags || 0) + 1;
+            state.collectedTags = Math.min(25, (state.collectedTags || 0) + 1);
+            const clearedLevel = state.collectedTags;
 
             const newBox = {
                 id: 'box-' + Date.now(),
-                title: prizeData.title,
+                title: `Level ${clearedLevel}: ${prizeData.title}`,
                 rarity: prizeData.rarity,
                 prize: prizeData.prize,
                 desc: prizeData.desc,
@@ -789,13 +811,13 @@
             state.unopenedBoxes.unshift(newBox);
 
             let milestoneAwarded = false;
-            if (state.collectedTags % 5 === 0) {
+            if (clearedLevel >= 25) {
                 state.unopenedBoxes.unshift({
                     id: 'grand-' + Date.now(),
-                    title: 'GRAND VAULT MASTER CHEST',
+                    title: 'LEVEL 25 GRAND VAULT MASTER CHEST',
                     rarity: 'legendary',
                     prize: 'Heavyweight Signature Hoodie + ₹2,000 Voucher',
-                    desc: 'Unlocked by redeeming 5 Black Stone garment codes!'
+                    desc: 'Unlocked by clearing all 25 Black Stone levels!'
                 });
                 milestoneAwarded = true;
             }
@@ -807,9 +829,9 @@
             clearOtpBoxes();
 
             if (milestoneAwarded) {
-                showOtpAlert('🎉 Code accepted! You hit 5 codes and unlocked the GRAND VAULT MASTER CHEST!', 'success');
+                showOtpAlert('🎉 Level 25 Cleared! You unlocked the GRAND VAULT MASTER CHEST!', 'success');
             } else {
-                showOtpAlert('✅ Code verified! ' + prizeData.rarity.toUpperCase() + ' Chest added to your vault below.', 'success');
+                showOtpAlert(`✅ Level ${clearedLevel} cleared! Advanced to Level ${Math.min(25, clearedLevel + 1)} of 25.`, 'success');
             }
 
             if (typeof bsAudio !== 'undefined') bsAudio.playUnboxFanfare();
@@ -845,7 +867,7 @@
         /* ---------- Pre-fill from checkout redirect ---------- */
         window.addEventListener('load', () => {
             const prefill = sessionStorage.getItem('blackstone_prefill_mystery_code');
-            if (prefill && /^\d{6}$/.test(prefill)) {
+            if (prefill && /^\d{8}$/.test(prefill)) {
                 prefill.split('').forEach((char, i) => {
                     if (OTP_DIGITS[i]) {
                         OTP_DIGITS[i].value = char;
@@ -864,6 +886,11 @@
     </script>
 </body>
 </html>
+
+
+
+
+
 
 
 

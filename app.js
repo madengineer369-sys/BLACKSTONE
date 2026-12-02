@@ -1,4 +1,4 @@
-/**
+﻿/**
  * BLACK STONE LUXURY E-COMMERCE & MYSTERY BOX ENGINE (app.js)
  * Black & Crimson Red Streetwear Edition + Owner Product Portal + Interactive Size Chart
  */
@@ -157,7 +157,7 @@ class ConfettiEngine {
 
     burst(count = 80) {
         // Vibrant Black & Red Theme Colors (Crimson, Ruby, White, Blood Red)
-        const colors = ['#ff5a00', '#ff7a29', '#ffffff', '#ea580c', '#ff9248', '#ffd4b8'];
+        const colors = ['#76C1A9', '#76C1A9', '#ffffff', '#2A4B25', '#5da890', '#e6f5f0'];
         const centerX = window.innerWidth / 2;
         const centerY = window.innerHeight / 2;
 
@@ -784,29 +784,59 @@ function checkoutCart() {
         storedMysteryCodes = [];
     }
 
+    const mysteryState = getMysteryState();
+    if (!mysteryState.redeemedCodes) mysteryState.redeemedCodes = [];
+    if (!mysteryState.unopenedBoxes) mysteryState.unopenedBoxes = [];
+    const prevLevel = mysteryState.collectedTags || 0;
+
     for (let i = 0; i < totalItems; i++) {
-        // Generate a unique 6-digit numeric code
-        const code = Math.floor(100000 + Math.random() * 900000).toString();
+        // Generate a unique 8-digit numeric code
+        const code = Math.floor(10000000 + Math.random() * 90000000).toString();
         currentGeneratedCodes.push(code);
 
         const rarities = ['epic', 'legendary', 'rare'];
         const rarity = rarities[Math.floor(Math.random() * rarities.length)];
-        DEFAULT_DEMO_CODES[code] = {
-            code: code,
-            rarity: rarity,
-            title: `${rarity.toUpperCase()} VIP Mystery Garment Reward`,
-            prize: rarity === 'legendary' ? 'â‚¹2,000 Voucher + Custom Leather Tag' : (rarity === 'epic' ? '35% OFF + Sterling Silver Ring' : '25% OFF Next Drop Code'),
-            desc: `Generated from order ${randomOrderId}. Verified authentic garment tag.`
-        };
+        const prize = rarity === 'legendary' ? '₹2,000 Voucher + Custom Leather Tag' : (rarity === 'epic' ? '35% OFF + Sterling Silver Ring' : '25% OFF Next Drop Code');
+        const title = `${rarity.toUpperCase()} VIP Mystery Garment Reward`;
+        const desc = `Auto-unlocked from website order ${randomOrderId}.`;
+
+        DEFAULT_DEMO_CODES[code] = { code, rarity, title, prize, desc };
 
         storedMysteryCodes.push({
             code: code,
             orderId: randomOrderId,
             rarity: rarity,
-            used: false,
+            used: true,
             timestamp: Date.now()
         });
+
+        // Website purchase algorithm: automatically clear current level and advance to next (up to 25)
+        mysteryState.collectedTags = Math.min(25, (mysteryState.collectedTags || 0) + 1);
+        const clearedLevel = mysteryState.collectedTags;
+        mysteryState.redeemedCodes.push(code);
+        mysteryState.unopenedBoxes.unshift({
+            id: `box-${Date.now()}-${i}`,
+            title: `Level ${clearedLevel}: ${title}`,
+            rarity: rarity,
+            prize: prize,
+            desc: desc,
+            unlockedVia: code
+        });
+
+        if (clearedLevel === 25) {
+            mysteryState.unopenedBoxes.unshift({
+                id: `grand-${Date.now()}-${i}`,
+                title: 'LEVEL 25 GRAND VAULT MASTER CHEST',
+                rarity: 'legendary',
+                prize: 'Heavyweight Signature Hoodie + ₹2,000 Voucher',
+                desc: 'Unlocked by clearing all 25 Black Stone levels!'
+            });
+        }
     }
+
+    saveMysteryState(mysteryState);
+    if (typeof renderMilestoneTracker === 'function') renderMilestoneTracker();
+    if (typeof renderInventoryLists === 'function') renderInventoryLists();
 
     try {
         localStorage.setItem('blackstone_mystery_codes', JSON.stringify(storedMysteryCodes));
@@ -817,7 +847,7 @@ function checkoutCart() {
     const codesListEl = document.getElementById('generatedCodesList');
     if (codesListEl) {
         codesListEl.innerHTML = currentGeneratedCodes.map(c => `
-            <span class="generated-code-ticket" onclick="copySingleCode('${c}', this)" title="Click to copy 6-digit code">
+            <span class="generated-code-ticket" onclick="copySingleCode('${c}', this)" title="Click to copy 8-digit code">
                 <i class="fa-solid fa-mobile-screen-button me-1"></i> ${c}
             </span>
         `).join('');
@@ -825,7 +855,9 @@ function checkoutCart() {
 
     const codeBoxDesc = document.querySelector('#checkoutModal .code-reveal-box p');
     if (codeBoxDesc) {
-        codeBoxDesc.innerHTML = `A unique <strong>6-digit code</strong> has been produced and sent via SMS to your mobile number. Enter it in the <strong>Mystery Box</strong> page to unlock your reward chest!`;
+        const newLevel = mysteryState.collectedTags || 0;
+        const nextLevel = Math.min(25, newLevel + 1);
+        codeBoxDesc.innerHTML = `<strong>Level ${Math.max(1, prevLevel + 1)}–${newLevel} Automatically Cleared!</strong> Your website purchase unlocked your Mystery Box chest(s) and advanced you to <strong>Level ${newLevel >= 25 ? '25 (MAX)' : nextLevel} / 25</strong>.`;
     }
 
     saveCart([]);
@@ -870,9 +902,6 @@ function closeCheckoutModalAndGoToMystery() {
     if (modal) {
         modal.classList.remove('active');
         document.body.style.overflow = '';
-    }
-    if (currentGeneratedCodes.length > 0) {
-        sessionStorage.setItem('blackstone_prefill_mystery_code', currentGeneratedCodes[0]);
     }
     window.location.href = 'mystery-box.html';
 }
@@ -1124,7 +1153,7 @@ function renderProducts(filter = 'all', subFilter = 'all') {
     });
 
     if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; border: 1px dashed rgba(255,90,0,0.35); border-radius: 16px;">
+        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; border: 1px dashed rgba(118, 193, 169,0.35); border-radius: 16px;">
             <h3 style="margin-bottom: 8px;">New Drop Coming Soon</h3>
             <p>Stay tuned for our upcoming pieces in this category.</p>
         </div>`;
@@ -1390,7 +1419,7 @@ function showCodeAlert(msg, type) {
     alertBox.className = `auth-message show ${type === 'success' ? 'success' : 'error'}`;
     if (type === 'success') {
         alertBox.style.color = 'var(--color-red)';
-        alertBox.style.borderColor = 'rgba(255, 90, 0, 0.4)';
+        alertBox.style.borderColor = 'rgba(118, 193, 169, 0.4)';
     } else {
         alertBox.style.color = '#f87171';
         alertBox.style.borderColor = 'rgba(248, 113, 113, 0.4)';
@@ -1403,17 +1432,19 @@ function renderMilestoneTracker() {
     const slotsEl = document.getElementById('milestoneSlots');
     if (!countEl || !slotsEl) return;
 
-    const currentInCycle = (state.collectedTags % 5 === 0 && state.collectedTags > 0) ? 5 : (state.collectedTags % 5);
-    countEl.textContent = `${currentInCycle} / 5 TAGS`;
+    const totalLevels = 25;
+    const clearedLevels = Math.min(totalLevels, state.collectedTags || 0);
+    countEl.textContent = `${clearedLevels} / ${totalLevels} LEVELS`;
 
     slotsEl.innerHTML = '';
-    for (let i = 1; i <= 5; i++) {
-        const isUnlocked = i <= currentInCycle;
+    for (let i = 1; i <= totalLevels; i++) {
+        const isUnlocked = i <= clearedLevels;
+        const isCurrent = i === clearedLevels + 1 && clearedLevels < totalLevels;
         const slot = document.createElement('div');
-        slot.className = `milestone-slot ${isUnlocked ? 'unlocked' : ''}`;
+        slot.className = `milestone-slot ${isUnlocked ? 'unlocked' : (isCurrent ? 'current' : '')}`;
         slot.innerHTML = `
-            <div class="slot-icon"><i class="fa-solid ${isUnlocked ? 'fa-shirt' : 'fa-lock'}"></i></div>
-            <div class="slot-label">Tag #${i}</div>
+            <div class="slot-icon"><i class="fa-solid ${isUnlocked ? 'fa-circle-check' : (isCurrent ? 'fa-unlock' : 'fa-lock')}"></i></div>
+            <div class="slot-label">Level ${i}</div>
         `;
         slotsEl.appendChild(slot);
     }
@@ -1772,3 +1803,7 @@ if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
 }
+
+
+
+
