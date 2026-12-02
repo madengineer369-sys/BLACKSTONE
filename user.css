@@ -552,7 +552,7 @@ body.user-portal-body {
 
 .id-qr-box i {
     font-size: 3rem;
-    color: #000;
+    color: #ff5a00;
 }
 
 /* Address & Settings Grid */
@@ -622,6 +622,7 @@ body.user-portal-body {
     .otp-number { font-size: 1.4rem; letter-spacing: 4px; }
     .user-orders-table-card { overflow-x: auto; }
 }
+
 
 
 

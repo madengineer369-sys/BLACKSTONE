@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    BLACK STONE BRAND DESIGN SYSTEM & CORE STYLES
    ========================================================================== */
 
@@ -24,8 +24,8 @@
     --color-gold-glow: #ff5a00;
     --color-gold-light: rgba(118, 193, 169, 0.08);
     
-    --color-white: #76C1A9;
-    --color-muted: #2A4B25;
+    --color-white: #ff5a00;
+    --color-muted: #ea580c;
     --color-dark: #ffffff;
     
     --color-danger: #ff5a00;
@@ -4223,7 +4223,7 @@ body.light-monochrome-theme {
 .add-cart-btn-icon:hover {
     background: #000000;
     color: #ffffff;
-    border-color: #000000;
+    border-color: #ff5a00;
     box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
 }
 
@@ -5814,7 +5814,7 @@ section,
 .user-code-card {
     background-color: #ffffff !important;
     background-image: none !important;
-    color: #2A4B25 !important;
+    color: #ff5a00 !important;
 }
 
 .section-tag,
@@ -5833,7 +5833,7 @@ p, span, label, li, td, th, div {
 .faq-answer,
 .section-header p,
 .step-card p {
-    color: #2A4B25 !important;
+    color: #ea580c !important;
 }
 
 .btn-gold,
@@ -6260,6 +6260,7 @@ a.btn,
     border-color: #ff5a00;
     transform: translateY(-1px);
 }
+
 
 
 
