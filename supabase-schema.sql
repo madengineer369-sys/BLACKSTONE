@@ -81,3 +81,21 @@ create policy "Allow all on users" on public.users for all using (true) with che
 create policy "Allow all on orders" on public.orders for all using (true) with check (true);
 create policy "Allow all on mystery_codes" on public.mystery_codes for all using (true) with check (true);
 create policy "Allow all on mystery_progress" on public.mystery_progress for all using (true) with check (true);
+
+-- Performance Indexes
+create index if not exists idx_products_category on public.products (category);
+create index if not exists idx_users_phone on public.users (phone);
+create index if not exists idx_orders_payment on public.orders (payment_status, delivery_status);
+
+-- Initial ₹599 Catalog Seed (Safe to re-run)
+insert into public.products (id, name, category, sub_category, price, original_price, badge, gsm, fabric, image, description, sizes, colors)
+values
+('bs-tee-lizard', 'Black Lizard Aqua Edition 280GSM Oversize Tee', 'tshirt', 'oversize', 599, 999, 'Flagship 3D Drop', '280 GSM', '100% Combed Japanese Organic Ring-Spun Cotton', 'frames/ezgif-frame-210.jpg', 'The iconic Black Lizard flagship drop with Mystery Box activation.', '["S","M","L","XL","XXL"]', '["white","sage"]'),
+('bs-tshirt-polo', 'Black Stone Pique Knit Polo Tee', 'tshirt', 'polo', 599, 999, 'Polo Drop', '260 GSM', '100% Combed Pique Cotton', 'assets/sig_tee.png', 'Structured collar polo T-shirt in crisp heavyweight pique cotton.', '["S","M","L","XL","XXL"]', '["white","sage"]'),
+('bs-tshirt-knit', 'Artisan Waffle Knit Textured Tee', 'tshirt', 'knit', 599, 999, 'Knit Series', '280 GSM', '100% Combed Cotton Knit', 'assets/tee_obsidian.png', 'Luxury textured knit T-shirt offering architectural drape.', '["S","M","L","XL","XXL"]', '["white","sage"]'),
+('bs-tshirt-acidwash', 'Vintage Mineral Acidwash Oversize Tee', 'tshirt', 'acidwash', 599, 999, 'Acidwash', '270 GSM', '100% Heavyweight Enzyme-Washed Cotton', 'assets/footer-model-2.jpg', 'Distinctive mineral acidwash finish with dropped shoulders.', '["S","M","L","XL","XXL"]', '["white","sage"]'),
+('bs-lower-01', 'Black Stone Heavyweight Cargo Lower', 'lower', '', 599, 999, 'Utility Lower', '320 GSM', '100% Heavyweight Cotton Fleece', 'assets/footer-model-2.jpg', 'Relaxed streetwear lower with articulated knee paneling.', '["S","M","L","XL","XXL"]', '["white","sage"]'),
+('bs-winter-01', 'Obsidian Crest 420GSM Winter Hoodie', 'winter', '', 599, 999, 'Winter Drop', '420 GSM', '100% Combed Winter Fleece', 'assets/footer-model-1.jpg', 'Ultra-dense winter hoodie with double-lined hood.', '["S","M","L","XL","XXL"]', '["white","sage"]'),
+('bs-jeans-01', 'Raw Selvedge Baggy Street Jeans', 'jeans', '', 599, 999, 'Denim Drop', '14 OZ', '100% Rigid Cotton Denim', 'assets/footer-model-3.jpg', 'Wide-leg baggy streetwear denim with contrast stitching.', '["28","30","32","34","36"]', '["white","sage"]'),
+('bs-shirt-01', 'Boxy Cuban Collar Overshirt', 'shirt', '', 599, 999, 'Tailored Shirt', '250 GSM', '100% Combed Twill Cotton', 'assets/sig_tee.jpg', 'Crisp boxy-fit streetwear shirt with concealed placket.', '["S","M","L","XL","XXL"]', '["white","sage"]')
+on conflict (id) do nothing;

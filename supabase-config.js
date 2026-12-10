@@ -247,5 +247,27 @@ window.BlackStoneDB = {
         const { error } = await client.from('mystery_codes').update({ used: true }).eq('code', code);
         if (error) console.warn('Supabase markMysteryCodeUsed:', error.message);
         return !error;
+    },
+
+    // ---- ADMIN AUTH ----
+    async getSession() {
+        const client = this.getClient();
+        if (!client) return null;
+        const { data } = await client.auth.getSession();
+        return data?.session || null;
+    },
+
+    async signIn(email, password) {
+        const client = this.getClient();
+        if (!client) return { ok: false, message: 'Supabase client not initialized.' };
+        const { data, error } = await client.auth.signInWithPassword({ email, password });
+        if (error) return { ok: false, message: error.message };
+        return { ok: true, session: data.session };
+    },
+
+    async signOut() {
+        const client = this.getClient();
+        if (!client) return;
+        await client.auth.signOut();
     }
 };

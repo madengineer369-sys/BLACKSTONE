@@ -433,7 +433,54 @@ async function syncAllFromSupabase() {
     loadAdminOrders();
 }
 
+async function checkAdminAuthGate() {
+    const gate = document.getElementById('adminAuthGate');
+    const logoutBtn = document.getElementById('adminLogoutBtn');
+    const emailLabel = document.getElementById('adminUserEmailLabel');
+    if (!gate || !window.BlackStoneDB) return;
+
+    const session = await window.BlackStoneDB.getSession();
+    if (session && session.user) {
+        gate.style.display = 'none';
+        if (logoutBtn) logoutBtn.style.display = 'inline-flex';
+        if (emailLabel) emailLabel.textContent = session.user.email || 'Rudra Tattva Admin';
+    } else {
+        gate.style.display = 'flex';
+        if (logoutBtn) logoutBtn.style.display = 'none';
+    }
+}
+
+async function handleAdminLogin(e) {
+    e.preventDefault();
+    const errBox = document.getElementById('adminAuthError');
+    const btn = document.getElementById('adminLoginSubmitBtn');
+    const email = document.getElementById('adminLoginEmail').value.trim();
+    const password = document.getElementById('adminLoginPassword').value;
+
+    errBox.style.display = 'none';
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> Signing in...';
+
+    const res = await window.BlackStoneDB.signIn(email, password);
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-lock-open me-2"></i> Unlock Admin Dashboard';
+
+    if (!res.ok) {
+        errBox.textContent = res.message || 'Invalid admin credentials.';
+        errBox.style.display = 'block';
+        return;
+    }
+    await checkAdminAuthGate();
+    await syncAllFromSupabase();
+}
+
+async function handleAdminLogout() {
+    if (window.BlackStoneDB) await window.BlackStoneDB.signOut();
+    await checkAdminAuthGate();
+}
+
 window.addEventListener('DOMContentLoaded', async () => {
+    await checkAdminAuthGate();
     updateLivePreview();
     loadAdminInventory();
     renderAdminUsers();

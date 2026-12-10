@@ -43,10 +43,41 @@
             </a>
             <div class="admin-profile-pill">
                 <i class="fa-solid fa-shield-halved"></i>
-                <span>Rudra Tattva Admin</span>
+                <span id="adminUserEmailLabel">Rudra Tattva Admin</span>
             </div>
+            <button class="btn-admin-action" id="adminLogoutBtn" onclick="handleAdminLogout()" style="display:none; cursor:pointer;">
+                <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+            </button>
         </div>
     </header>
+
+    <!-- Admin Supabase Auth Lock Screen -->
+    <div id="adminAuthGate" style="position:fixed; inset:0; z-index:9999; background:rgba(255,255,255,0.97); display:flex; align-items:center; justify-content:center; padding:24px;">
+        <div class="admin-panel-card" style="max-width:440px; width:100%; padding:34px; box-shadow:0 20px 50px rgba(118,193,169,0.22);">
+            <div style="text-align:center; margin-bottom:20px;">
+                <div class="admin-logo-icon" style="margin:0 auto 12px; width:48px; height:48px; display:flex; align-items:center; justify-content:center;"><i class="fa-solid fa-shield-halved"></i></div>
+                <h2 style="font-family:var(--font-heading); margin:0 0 6px;">Admin Login</h2>
+                <p style="font-size:0.88rem; margin:0;">Sign in with your Supabase Auth Admin email &amp; password.</p>
+            </div>
+            <div id="adminAuthError" style="display:none; padding:10px 12px; border-radius:8px; background:rgba(220,38,38,0.1); color:#b91c1c; font-size:0.84rem; margin-bottom:14px;"></div>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="admin-form-group">
+                    <label>Admin Email *</label>
+                    <input type="email" id="adminLoginEmail" class="admin-input" placeholder="admin@blackstonefashions.com" required>
+                </div>
+                <div class="admin-form-group">
+                    <label>Password *</label>
+                    <input type="password" id="adminLoginPassword" class="admin-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-gold w-100 py-3" id="adminLoginSubmitBtn">
+                    <i class="fa-solid fa-lock-open me-2"></i> Unlock Admin Dashboard
+                </button>
+            </form>
+            <p style="font-size:0.78rem; margin:16px 0 0; text-align:center;">
+                Create your admin user once in <strong>Supabase → Authentication → Users → Add user</strong>.
+            </p>
+        </div>
+    </div>
 
     <main class="admin-main-wrap">
 
