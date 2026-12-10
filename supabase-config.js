@@ -10,8 +10,8 @@
 const BS_SUPABASE_CFG_KEY = 'blackstone_supabase_cfg_v1';
 
 // Default configuration — replace with your own Supabase Project URL & Anon Key
-const DEFAULT_SUPABASE_URL = '';
-const DEFAULT_SUPABASE_ANON_KEY = '';
+const DEFAULT_SUPABASE_URL = 'https://atrhhylahhdcagkyldat.supabase.co';
+const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_tUsU4P3ZkL4QkeaIhDrFxw_ixQt8cNs';
 
 function getSupabaseCredentials() {
     let saved = {};
