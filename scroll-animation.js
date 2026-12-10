@@ -463,7 +463,7 @@
                         cart.push({
                             id: 'bs-tee-lizard',
                             name: 'Black Lizard Crimson Edition 280GSM Tee',
-                            price: 5510,
+                            price: 599,
                             size: state.selectedSize,
                             image: 'frames/ezgif-frame-210.jpg',
                             qty: 1

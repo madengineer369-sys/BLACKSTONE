@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -631,6 +631,8 @@
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
     <script src="app.js"></script>
     <script>
         /* ================================================
@@ -767,6 +769,9 @@
             if (matchedStored) {
                 matchedStored.used = true;
                 localStorage.setItem('blackstone_mystery_codes', JSON.stringify(storedCodes));
+                if (window.BlackStoneDB && window.BlackStoneDB.isConnected()) {
+                    window.BlackStoneDB.markMysteryCodeUsed(code);
+                }
                 const rarities = ['rare', 'epic', 'legendary'];
                 const r = rarities[Math.floor(Math.random() * rarities.length)];
                 prizeData = {
@@ -886,6 +891,7 @@
     </script>
 </body>
 </html>
+
 
 
 

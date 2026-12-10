@@ -1,4 +1,4 @@
-﻿/**
+/**
  * BLACK STONE LUXURY E-COMMERCE & MYSTERY BOX ENGINE (app.js)
  * Black & Crimson Red Streetwear Edition + Owner Product Portal + Interactive Size Chart
  */
@@ -265,8 +265,8 @@ const BASE_BLACKSTONE_PRODUCTS = [
         name: 'Black Lizard Orange Edition 280GSM Oversize Tee',
         category: 'tshirt',
         subCategory: 'oversize',
-        price: 5510,
-        originalPrice: 7125,
+        price: 599,
+        originalPrice: 999,
         badge: 'Flagship 3D Drop',
         rating: 5.0,
         reviews: 210,
@@ -284,8 +284,8 @@ const BASE_BLACKSTONE_PRODUCTS = [
         name: 'Signature Orange Crest Heavy Tee',
         category: 'tshirt',
         subCategory: 'oversize',
-        price: 4655,
-        originalPrice: 6175,
+        price: 599,
+        originalPrice: 999,
         badge: 'Core Drop',
         rating: 4.9,
         reviews: 142,
@@ -302,8 +302,8 @@ const BASE_BLACKSTONE_PRODUCTS = [
         id: 'bs-tee-02',
         name: 'Obsidian Monolith Boxy Tee',
         category: 'minimalist',
-        price: 4275,
-        originalPrice: 5510,
+        price: 599,
+        originalprice: 599,
         badge: 'Raw Cut',
         rating: 4.8,
         reviews: 98,
@@ -338,8 +338,8 @@ const BASE_BLACKSTONE_PRODUCTS = [
         id: 'bs-tee-04',
         name: 'Vintage Acid Wash Heavy Tee',
         category: 'signature',
-        price: 4940,
-        originalPrice: 6460,
+        price: 599,
+        originalPrice: 999,
         badge: 'Bestseller',
         rating: 4.9,
         reviews: 114,
@@ -356,8 +356,8 @@ const BASE_BLACKSTONE_PRODUCTS = [
         id: 'bs-tee-05',
         name: 'Zenith Minimalist Collar Tee',
         category: 'minimalist',
-        price: 3990,
-        originalPrice: 5225,
+        price: 599,
+        originalPrice: 999,
         badge: 'Essential',
         rating: 4.7,
         reviews: 64,
@@ -392,8 +392,8 @@ const BASE_BLACKSTONE_PRODUCTS = [
         id: 'bs-tee-07',
         name: 'Royal Bloodline Heritage Crest Tee',
         category: 'signature',
-        price: 5510,
-        originalPrice: 7125,
+        price: 599,
+        originalPrice: 999,
         badge: 'Heritage',
         rating: 4.9,
         reviews: 79,
@@ -429,8 +429,8 @@ const BASE_BLACKSTONE_PRODUCTS = [
         name: 'Black Stone Pique Knit Polo Tee',
         category: 'tshirt',
         subCategory: 'polo',
-        price: 2499,
-        originalPrice: 3299,
+        price: 599,
+        originalPrice: 999,
         badge: 'Polo Drop',
         rating: 4.9,
         reviews: 64,
@@ -448,8 +448,8 @@ const BASE_BLACKSTONE_PRODUCTS = [
         name: 'Artisan Waffle Knit Textured Tee',
         category: 'tshirt',
         subCategory: 'knit',
-        price: 2799,
-        originalPrice: 3599,
+        price: 599,
+        originalPrice: 999,
         badge: 'Knit Series',
         rating: 4.8,
         reviews: 52,
@@ -467,8 +467,8 @@ const BASE_BLACKSTONE_PRODUCTS = [
         name: 'Vintage Mineral Acidwash Oversize Tee',
         category: 'tshirt',
         subCategory: 'acidwash',
-        price: 2399,
-        originalPrice: 3199,
+        price: 599,
+        originalprice: 599,
         badge: 'Acidwash',
         rating: 4.9,
         reviews: 88,
@@ -485,8 +485,8 @@ const BASE_BLACKSTONE_PRODUCTS = [
         id: 'bs-lower-01',
         name: 'Black Stone Heavyweight Cargo Lower',
         category: 'lower',
-        price: 2999,
-        originalPrice: 3899,
+        price: 599,
+        originalPrice: 999,
         badge: 'Utility Lower',
         rating: 4.9,
         reviews: 73,
@@ -503,8 +503,8 @@ const BASE_BLACKSTONE_PRODUCTS = [
         id: 'bs-winter-01',
         name: 'Obsidian Crest 420GSM Winter Hoodie',
         category: 'winter',
-        price: 4499,
-        originalPrice: 5799,
+        price: 599,
+        originalPrice: 999,
         badge: 'Winter Drop',
         rating: 5.0,
         reviews: 115,
@@ -521,8 +521,8 @@ const BASE_BLACKSTONE_PRODUCTS = [
         id: 'bs-jeans-01',
         name: 'Raw Selvedge Baggy Street Jeans',
         category: 'jeans',
-        price: 3699,
-        originalPrice: 4699,
+        price: 599,
+        originalPrice: 999,
         badge: 'Denim Drop',
         rating: 4.8,
         reviews: 59,
@@ -539,8 +539,8 @@ const BASE_BLACKSTONE_PRODUCTS = [
         id: 'bs-shirt-01',
         name: 'Boxy Cuban Collar Overshirt',
         category: 'shirt',
-        price: 3199,
-        originalPrice: 4199,
+        price: 599,
+        originalPrice: 999,
         badge: 'Tailored Shirt',
         rating: 4.9,
         reviews: 47,
@@ -588,9 +588,24 @@ function saveCustomProduct(product) {
     } catch (e) {
         console.warn('Error saving custom product', e);
     }
+    if (window.BlackStoneDB && window.BlackStoneDB.isConnected()) {
+        window.BlackStoneDB.upsertProduct(product);
+    }
     loadCustomProducts();
     renderProducts();
 }
+
+// Sync remote Supabase products into storefront on load
+document.addEventListener('DOMContentLoaded', async () => {
+    if (window.BlackStoneDB && window.BlackStoneDB.isConnected()) {
+        const remoteProducts = await window.BlackStoneDB.fetchProducts();
+        if (Array.isArray(remoteProducts) && remoteProducts.length > 0) {
+            localStorage.setItem(BS_CUSTOM_PRODUCTS_KEY, JSON.stringify(remoteProducts));
+            loadCustomProducts();
+            if (document.getElementById('productsGrid')) renderProducts('all');
+        }
+    }
+});
 
 // Initial load
 loadCustomProducts();
@@ -842,6 +857,37 @@ function checkoutCart() {
         localStorage.setItem('blackstone_mystery_codes', JSON.stringify(storedMysteryCodes));
     } catch (e) {
         console.warn('Could not persist mystery codes', e);
+    }
+
+    // Record order for Admin Dashboard (Orders, Payment & Delivery tracking)
+    try {
+        const orders = JSON.parse(localStorage.getItem('blackstone_orders_v1') || '[]');
+        const profile = typeof getUserProfile === 'function' ? getUserProfile() : null;
+        const orderTotal = cart.reduce((sum, item) => sum + ((Number(item.price) || 0) * (item.quantity || 1)), 0);
+        const newOrder = {
+            orderId: randomOrderId,
+            customerName: profile?.name || 'Website Customer',
+            phone: profile?.phone || '+91 99398 36046',
+            itemsSummary: cart.map(item => `${item.name} (${item.size || 'L'} × ${item.quantity || 1})`).join(', '),
+            total: orderTotal,
+            paymentMethod: 'Online / UPI',
+            paymentStatus: 'Paid',
+            deliveryStatus: 'Processing',
+            codes: [...currentGeneratedCodes],
+            source: 'Website',
+            timestamp: Date.now()
+        };
+        orders.unshift(newOrder);
+        localStorage.setItem('blackstone_orders_v1', JSON.stringify(orders));
+
+        if (window.BlackStoneDB && window.BlackStoneDB.isConnected()) {
+            window.BlackStoneDB.upsertOrder(newOrder);
+            currentGeneratedCodes.forEach(c => {
+                window.BlackStoneDB.upsertMysteryCode({ code: c, orderId: randomOrderId, rarity: 'epic', used: true });
+            });
+        }
+    } catch (e) {
+        console.warn('Could not persist order record', e);
     }
 
     const codesListEl = document.getElementById('generatedCodesList');
@@ -1803,6 +1849,7 @@ if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
 }
+
 
 
 
