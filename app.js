@@ -4,6 +4,30 @@
  */
 
 // ==========================================
+// 0. Security Helpers (XSS & Safe URL Sanitization)
+// ==========================================
+window.escapeHTML = function (str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+};
+
+window.sanitizeImageUrl = function (url) {
+    const val = String(url ?? '').trim();
+    if (!val) return 'assets/sig_tee.png';
+    if (val.startsWith('data:image/png;base64,') || val.startsWith('data:image/jpeg;base64,') || val.startsWith('data:image/webp;base64,')) {
+        return val;
+    }
+    if (/^(https?:\/\/|\/|\.\.?\/|[a-zA-Z0-9_-]+\/)/.test(val) && !/javascript:/i.test(val)) {
+        return val.replace(/"/g, '%22');
+    }
+    return 'assets/sig_tee.png';
+};
+
+// ==========================================
 // 1. Audio System (Web Audio API Synthesizer)
 // ==========================================
 class BlackStoneAudio {
@@ -1206,33 +1230,42 @@ function renderProducts(filter = 'all', subFilter = 'all') {
         return;
     }
 
-    grid.innerHTML = filtered.map(p => `
-        <div class="product-card" data-id="${p.id}" data-category="${p.category}">
-            <div class="product-img-box" onclick="openProductModal('${p.id}')">
-                <img src="${p.image}" alt="${p.name}" loading="lazy">
-                <span class="product-badge-overlay">${p.badge}</span>
+    grid.innerHTML = filtered.map(p => {
+        const safeId = escapeHTML(p.id);
+        const safeName = escapeHTML(p.name);
+        const safeCat = escapeHTML((p.category || '').toUpperCase());
+        const safeGsm = escapeHTML(p.gsm || '');
+        const safeBadge = escapeHTML(p.badge || '');
+        const safeImg = sanitizeImageUrl(p.image);
+        const safeSizes = (p.sizes || []).map(s => escapeHTML(s)).join(' &middot; ');
+        return `
+        <div class="product-card" data-id="${safeId}" data-category="${escapeHTML(p.category)}">
+            <div class="product-img-box" onclick="openProductModal('${safeId}')">
+                <img src="${safeImg}" alt="${safeName}" loading="lazy">
+                <span class="product-badge-overlay">${safeBadge}</span>
                 <div class="product-quick-view">Quick View</div>
             </div>
             <div class="product-card-body">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="product-tag">${p.category.toUpperCase()} &bull; ${p.gsm}</span>
+                    <span class="product-tag">${safeCat} &bull; ${safeGsm}</span>
                     ${p.hasSizeChart ? `
-                        <span onclick="openSizeChartModal('${p.id}'); event.stopPropagation();" title="View Size Chart" style="font-size:0.75rem; color:var(--color-red); cursor:pointer;">
+                        <span onclick="openSizeChartModal('${safeId}'); event.stopPropagation();" title="View Size Chart" style="font-size:0.75rem; color:var(--color-red); cursor:pointer;">
                             <i class="fa-solid fa-ruler-combined"></i>
                         </span>
                     ` : ''}
                 </div>
-                <h3 class="product-title" onclick="openProductModal('${p.id}')" style="cursor:pointer;">${p.name}</h3>
-                <div style="font-size:0.75rem; color:var(--color-muted); margin-bottom: 6px;">Sizes: ${(p.sizes || []).join(' Â· ')}</div>
+                <h3 class="product-title" onclick="openProductModal('${safeId}')" style="cursor:pointer;">${safeName}</h3>
+                <div style="font-size:0.75rem; color:var(--color-muted); margin-bottom: 6px;">Sizes: ${safeSizes}</div>
                 <div class="product-bottom-row">
                     <div class="product-price">${formatINR(p.price)}</div>
-                    <button class="add-cart-btn-icon" title="Add to Bag" onclick="quickAddToCart('${p.id}', event)">
+                    <button class="add-cart-btn-icon" title="Add to Bag" onclick="quickAddToCart('${safeId}', event)">
                         <i class="fa-solid fa-plus"></i>
                     </button>
                 </div>
             </div>
         </div>
-    `).join('');
+    `;
+    }).join('');
 }
 
 function setupShopFilters() {

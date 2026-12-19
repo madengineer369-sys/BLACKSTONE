@@ -16,15 +16,45 @@ function toggleSubCategoryField() {
     document.getElementById('dropSubCategoryWrap').style.display = cat === 'tshirt' ? 'block' : 'none';
 }
 
+const esc = (v) => (window.escapeHTML ? window.escapeHTML(v) : String(v ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])));
+const safeImg = (u) => (window.sanitizeImageUrl ? window.sanitizeImageUrl(u) : 'assets/sig_tee.png');
+
 function handleDropImageUpload(input) {
     const file = input.files && input.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-        uploadedDropImageData = e.target.result;
-        document.getElementById('previewImg').src = uploadedDropImageData;
+
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+        alert('Only JPG, PNG, or WEBP images are permitted.');
+        input.value = '';
+        return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+        alert('Image size must be 2 MB or less.');
+        input.value = '';
+        return;
+    }
+
+    // Verify magic bytes before reading as DataURL
+    const headerReader = new FileReader();
+    headerReader.onload = (hdrEvt) => {
+        const bytes = new Uint8Array(hdrEvt.target.result);
+        const isJpg = bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF;
+        const isPng = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47;
+        const isWebp = bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46;
+        if (!isJpg && !isPng && !isWebp) {
+            alert('Invalid image file signature detected. Upload blocked for security.');
+            input.value = '';
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            uploadedDropImageData = e.target.result;
+            document.getElementById('previewImg').src = uploadedDropImageData;
+        };
+        reader.readAsDataURL(file);
     };
-    reader.readAsDataURL(file);
+    headerReader.readAsArrayBuffer(file.slice(0, 4));
 }
 
 function updateLivePreview() {
@@ -175,11 +205,11 @@ function renderAdminUsers() {
 
     document.getElementById('usersTableBody').innerHTML = users.map(u => `
         <tr>
-            <td><strong>${u.name}</strong></td>
-            <td>${u.phone}<br><small>${u.email}</small></td>
-            <td>${u.address}</td>
-            <td><span class="status-chip paid">Level ${u.level} / 25</span></td>
-            <td><button class="btn-table-action danger" onclick="deleteAdminUser('${u.id}')"><i class="fa-solid fa-trash"></i></button></td>
+            <td><strong>${esc(u.name)}</strong></td>
+            <td>${esc(u.phone)}<br><small>${esc(u.email)}</small></td>
+            <td>${esc(u.address)}</td>
+            <td><span class="status-chip paid">Level ${Number(u.level) || 0} / 25</span></td>
+            <td><button class="btn-table-action danger" onclick="deleteAdminUser('${esc(u.id)}')"><i class="fa-solid fa-trash"></i></button></td>
         </tr>
     `).join('');
 }
@@ -433,20 +463,52 @@ async function syncAllFromSupabase() {
     loadAdminOrders();
 }
 
+const ADMIN_LOGIN_ATTEMPTS_KEY = 'blackstone_admin_login_attempts_v1';
+const ADMIN_IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+let adminIdleTimer = null;
+
+function resetAdminIdleTimer() {
+    if (adminIdleTimer) clearTimeout(adminIdleTimer);
+    adminIdleTimer = setTimeout(async () => {
+        if (window.BlackStoneDB && await window.BlackStoneDB.getSession()) {
+            await handleAdminLogout();
+            alert('Session expired after 30 minutes of inactivity. Please sign in again.');
+        }
+    }, ADMIN_IDLE_TIMEOUT_MS);
+}
+
+['click', 'keydown', 'mousemove', 'scroll'].forEach(evt => {
+    window.addEventListener(evt, resetAdminIdleTimer, { passive: true });
+});
+
+function getLoginAttemptState() {
+    try {
+        return JSON.parse(localStorage.getItem(ADMIN_LOGIN_ATTEMPTS_KEY) || '{"count":0,"lockedUntil":0}');
+    } catch (e) {
+        return { count: 0, lockedUntil: 0 };
+    }
+}
+
 async function checkAdminAuthGate() {
     const gate = document.getElementById('adminAuthGate');
+    const mainWrap = document.getElementById('adminMainWrap');
     const logoutBtn = document.getElementById('adminLogoutBtn');
     const emailLabel = document.getElementById('adminUserEmailLabel');
-    if (!gate || !window.BlackStoneDB) return;
+    if (!gate || !window.BlackStoneDB) return false;
 
     const session = await window.BlackStoneDB.getSession();
     if (session && session.user) {
         gate.style.display = 'none';
+        if (mainWrap) mainWrap.style.display = 'block';
         if (logoutBtn) logoutBtn.style.display = 'inline-flex';
         if (emailLabel) emailLabel.textContent = session.user.email || 'Rudra Tattva Admin';
+        resetAdminIdleTimer();
+        return true;
     } else {
         gate.style.display = 'flex';
+        if (mainWrap) mainWrap.style.display = 'none';
         if (logoutBtn) logoutBtn.style.display = 'none';
+        return false;
     }
 }
 
@@ -457,6 +519,15 @@ async function handleAdminLogin(e) {
     const email = document.getElementById('adminLoginEmail').value.trim();
     const password = document.getElementById('adminLoginPassword').value;
 
+    const attemptState = getLoginAttemptState();
+    const now = Date.now();
+    if (attemptState.lockedUntil && now < attemptState.lockedUntil) {
+        const minsLeft = Math.ceil((attemptState.lockedUntil - now) / 60000);
+        errBox.textContent = `Too many failed attempts. Try again in ${minsLeft} minute(s).`;
+        errBox.style.display = 'block';
+        return;
+    }
+
     errBox.style.display = 'none';
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> Signing in...';
@@ -466,21 +537,30 @@ async function handleAdminLogin(e) {
     btn.innerHTML = '<i class="fa-solid fa-lock-open me-2"></i> Unlock Admin Dashboard';
 
     if (!res.ok) {
-        errBox.textContent = res.message || 'Invalid admin credentials.';
+        const nextCount = (attemptState.count || 0) + 1;
+        const lockedUntil = nextCount >= 5 ? Date.now() + 5 * 60 * 1000 : 0;
+        localStorage.setItem(ADMIN_LOGIN_ATTEMPTS_KEY, JSON.stringify({ count: nextCount, lockedUntil }));
+        errBox.textContent = lockedUntil
+            ? '5 failed login attempts. Admin login locked for 5 minutes.'
+            : (res.message || 'Invalid admin credentials.');
         errBox.style.display = 'block';
         return;
     }
+
+    localStorage.removeItem(ADMIN_LOGIN_ATTEMPTS_KEY);
     await checkAdminAuthGate();
     await syncAllFromSupabase();
 }
 
 async function handleAdminLogout() {
+    if (adminIdleTimer) clearTimeout(adminIdleTimer);
     if (window.BlackStoneDB) await window.BlackStoneDB.signOut();
     await checkAdminAuthGate();
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
-    await checkAdminAuthGate();
+    const authed = await checkAdminAuthGate();
+    if (!authed) return;
     updateLivePreview();
     loadAdminInventory();
     renderAdminUsers();

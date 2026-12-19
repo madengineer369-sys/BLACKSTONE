@@ -15,10 +15,10 @@ if (!defined('ECOMMERCE_APP')) {
 // ================================================================
 // ENVIRONMENT
 // ================================================================
-define('APP_ENV',      'development');           // 'development' | 'production'
+define('APP_ENV',      getenv('APP_ENV') ?: 'production');
 define('APP_DEBUG',    APP_ENV === 'development');
-define('APP_NAME',     'SecureShop');
-define('APP_TAGLINE',  'Secure E-Commerce Platform');
+define('APP_NAME',     'Rudra Tattva Clothing');
+define('APP_TAGLINE',  'Know Your Need — Luxury Streetwear');
 define('APP_VERSION',  '1.0.0');
 
 // IMPORTANT: Update to your actual base URL (no trailing slash)
@@ -43,11 +43,11 @@ date_default_timezone_set(APP_TIMEZONE);
 // ================================================================
 // DATABASE
 // ================================================================
-define('DB_HOST',    '127.0.0.1');
-define('DB_PORT',    3306);
-define('DB_NAME',    'ecommerce_db');
-define('DB_USER',    'root');
-define('DB_PASS',    '');
+define('DB_HOST',    getenv('DB_HOST') ?: '127.0.0.1');
+define('DB_PORT',    (int)(getenv('DB_PORT') ?: 3306));
+define('DB_NAME',    getenv('DB_NAME') ?: 'ecommerce_db');
+define('DB_USER',    getenv('DB_USER') ?: 'ecommerce_app_user');
+define('DB_PASS',    getenv('DB_PASS') ?: '');
 define('DB_CHARSET', 'utf8mb4');
 
 // ================================================================
@@ -56,7 +56,7 @@ define('DB_CHARSET', 'utf8mb4');
 define('SESSION_NAME',            'SECURESHOP_SID');
 define('SESSION_LIFETIME',        1800);    // 30 min idle timeout (seconds)
 define('SESSION_WARNING_TIME',    300);     // Warn 5 min before expiry
-define('SESSION_COOKIE_SECURE',   false);   // Set TRUE in production (HTTPS)
+define('SESSION_COOKIE_SECURE',   (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'));
 define('SESSION_COOKIE_HTTPONLY', true);
 define('SESSION_COOKIE_SAMESITE', 'Strict');
 define('SESSION_REGENERATE_EVERY', 300);   // Regenerate session ID every 5 min

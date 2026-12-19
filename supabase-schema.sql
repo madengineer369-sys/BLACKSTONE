@@ -74,13 +74,43 @@ alter table public.orders enable row level security;
 alter table public.mystery_codes enable row level security;
 alter table public.mystery_progress enable row level security;
 
--- Public starter policies for static storefront + admin dashboard
--- (Tighten admin write policies with Supabase Auth before high-scale production)
-create policy "Allow all on products" on public.products for all using (true) with check (true);
-create policy "Allow all on users" on public.users for all using (true) with check (true);
-create policy "Allow all on orders" on public.orders for all using (true) with check (true);
-create policy "Allow all on mystery_codes" on public.mystery_codes for all using (true) with check (true);
-create policy "Allow all on mystery_progress" on public.mystery_progress for all using (true) with check (true);
+-- Least-privilege RLS Policies
+-- Products: anyone can view storefront catalog; only authenticated admin can modify
+drop policy if exists "Allow all on products" on public.products;
+create policy "Public read products" on public.products for select using (true);
+create policy "Admin write products" on public.products for insert to authenticated with check (true);
+create policy "Admin update products" on public.products for update to authenticated using (true) with check (true);
+create policy "Admin delete products" on public.products for delete to authenticated using (true);
+
+-- Users: protect customer PII (phones, emails, addresses) from anonymous scraping
+drop policy if exists "Allow all on users" on public.users;
+create policy "Authenticated manage users" on public.users for all to authenticated using (true) with check (true);
+
+-- Orders: allow checkout insert; restrict reading/updating orders to authenticated admin/owner
+drop policy if exists "Allow all on orders" on public.orders;
+create policy "Public create order" on public.orders for insert with check (true);
+create policy "Authenticated read orders" on public.orders for select to authenticated using (true);
+create policy "Authenticated update orders" on public.orders for update to authenticated using (true) with check (true);
+
+-- Mystery Codes & Progress
+drop policy if exists "Allow all on mystery_codes" on public.mystery_codes;
+create policy "Public read mystery_codes" on public.mystery_codes for select using (true);
+create policy "Authenticated manage mystery_codes" on public.mystery_codes for all to authenticated using (true) with check (true);
+
+drop policy if exists "Allow all on mystery_progress" on public.mystery_progress;
+create policy "Authenticated manage mystery_progress" on public.mystery_progress for all to authenticated using (true) with check (true);
+
+-- 6. Security Audit Logs (Admin actions, auth failures, payment events)
+create table if not exists public.security_audit_logs (
+    id bigserial primary key,
+    event_type text not null,
+    actor text default 'system',
+    details jsonb default '{}'::jsonb,
+    created_at timestamptz default now()
+);
+alter table public.security_audit_logs enable row level security;
+create policy "Authenticated read audit logs" on public.security_audit_logs for select to authenticated using (true);
+create policy "Insert audit logs" on public.security_audit_logs for insert with check (true);
 
 -- Performance Indexes
 create index if not exists idx_products_category on public.products (category);
