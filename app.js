@@ -1,5 +1,5 @@
 /**
- * BLACK STONE LUXURY E-COMMERCE & MYSTERY BOX ENGINE (app.js)
+ * RUDRA TATTVA LUXURY E-COMMERCE & MYSTERY BOX ENGINE (app.js)
  * Black & Crimson Red Streetwear Edition + Owner Product Portal + Interactive Size Chart
  */
 
@@ -318,7 +318,7 @@ const BASE_BLACKSTONE_PRODUCTS = [
         fabric: '100% Combed Japanese Organic Cotton, Pre-shrunk',
         hasSizeChart: true,
         image: 'assets/sig_tee.png',
-        description: 'Our iconic flagship piece featuring metallic crimson embroidered Black Stone crest on a heavyweight 260GSM pre-shrunk cotton blank. Cut with a modern dropped shoulder and tailored ribbed collar.',
+        description: 'Our iconic flagship piece featuring metallic crimson embroidered Rudra Tattva crest on a heavyweight 260GSM pre-shrunk cotton blank. Cut with a modern dropped shoulder and tailored ribbed collar.',
         colors: ['black', 'red', 'grey'],
         sizes: ['S', 'M', 'L', 'XL', 'XXL']
     },
@@ -390,7 +390,7 @@ const BASE_BLACKSTONE_PRODUCTS = [
         fabric: '250GSM Combed Compact Ringspun Cotton',
         hasSizeChart: true,
         image: 'assets/tee_obsidian.png',
-        description: 'Precision cut mock-neck collar with subtle tone-on-tone silicone Black Stone logo badge at the nape. The ultimate luxury layering essential.',
+        description: 'Precision cut mock-neck collar with subtle tone-on-tone silicone Rudra Tattva logo badge at the nape. The ultimate luxury layering essential.',
         colors: ['black', 'grey', 'white'],
         sizes: ['S', 'M', 'L', 'XL', 'XXL']
     },
@@ -408,7 +408,7 @@ const BASE_BLACKSTONE_PRODUCTS = [
         fabric: '290GSM Ultra-Heavyweight French Terry Cotton',
         hasSizeChart: true,
         image: 'assets/sig_tee.png',
-        description: 'Metallic ruby hot-stamped back piece depicting the sacred Black Stone geometry. Limited to only 150 individually numbered pieces worldwide.',
+        description: 'Metallic ruby hot-stamped back piece depicting the sacred Rudra Tattva geometry. Limited to only 150 individually numbered pieces worldwide.',
         colors: ['black', 'red'],
         sizes: ['M', 'L', 'XL']
     },
@@ -426,7 +426,7 @@ const BASE_BLACKSTONE_PRODUCTS = [
         fabric: '260GSM Dense Weave Organic Cotton',
         hasSizeChart: true,
         image: 'assets/sig_tee.png',
-        description: 'Featuring the full Black Stone heritage crest with heraldic lion and laurel wreath in precision crimson embroidery. Finished with custom copper rivet on collar label.',
+        description: 'Featuring the full Rudra Tattva heritage crest with heraldic lion and laurel wreath in precision crimson embroidery. Finished with custom copper rivet on collar label.',
         colors: ['black', 'white'],
         sizes: ['S', 'M', 'L', 'XL', 'XXL']
     },
@@ -450,7 +450,7 @@ const BASE_BLACKSTONE_PRODUCTS = [
     },
     {
         id: 'bs-tshirt-polo',
-        name: 'Black Stone Pique Knit Polo Tee',
+        name: 'Rudra Tattva Pique Knit Polo Tee',
         category: 'tshirt',
         subCategory: 'polo',
         price: 599,
@@ -463,7 +463,7 @@ const BASE_BLACKSTONE_PRODUCTS = [
         fabric: '100% Combed Pique Cotton',
         hasSizeChart: true,
         image: 'assets/sig_tee.png',
-        description: 'Structured collar polo T-shirt in crisp heavyweight pique cotton with signature Black Stone chest detail.',
+        description: 'Structured collar polo T-shirt in crisp heavyweight pique cotton with signature Rudra Tattva chest detail.',
         colors: ['white', 'orange'],
         sizes: ['S', 'M', 'L', 'XL', 'XXL']
     },
@@ -507,7 +507,7 @@ const BASE_BLACKSTONE_PRODUCTS = [
     },
     {
         id: 'bs-lower-01',
-        name: 'Black Stone Heavyweight Cargo Lower',
+        name: 'Rudra Tattva Heavyweight Cargo Lower',
         category: 'lower',
         price: 599,
         originalPrice: 999,
@@ -868,7 +868,7 @@ function checkoutCart() {
                 title: 'LEVEL 25 GRAND VAULT MASTER CHEST',
                 rarity: 'legendary',
                 prize: 'Heavyweight Signature Hoodie + ₹2,000 Voucher',
-                desc: 'Unlocked by clearing all 25 Black Stone levels!'
+                desc: 'Unlocked by clearing all 25 Rudra Tattva levels!'
             });
         }
     }
@@ -1155,7 +1155,7 @@ function openSizeChartModal(productId = null) {
 
                 <div class="size-chart-hint">
                     <strong><i class="fa-solid fa-circle-info me-1"></i> Cut & Drape Note:</strong>
-                    All Black Stone T-shirts feature our signature <em>Heavyweight Dropped Shoulder Fit</em> with a relaxed chest and structured collar. Order your standard size for an effortless modern drape, or size down if you prefer a slim silhouette.
+                    All Rudra Tattva T-shirts feature our signature <em>Heavyweight Dropped Shoulder Fit</em> with a relaxed chest and structured collar. Order your standard size for an effortless modern drape, or size down if you prefer a slim silhouette.
                 </div>
             </div>
         `;
@@ -1351,7 +1351,7 @@ const DEFAULT_DEMO_CODES = {
     'BLACKSTONE-DEMO1': {
         code: 'BLACKSTONE-DEMO1',
         rarity: 'legendary',
-        title: 'Legendary Black Stone Chest',
+        title: 'Legendary Rudra Tattva Chest',
         prize: 'â‚¹1,000 Voucher + Signature Hoodie',
         desc: 'Valid on next luxury drop. Unlocked via VIP label verification.'
     },
@@ -1388,7 +1388,7 @@ function getMysteryState() {
                 title: 'Welcome Mystery Chest',
                 rarity: 'epic',
                 prize: '30% OFF Exclusive Drop',
-                desc: 'Special reward for joining Black Stone community.'
+                desc: 'Special reward for joining Rudra Tattva community.'
             }
         ],
         openedRewards: []
@@ -1478,7 +1478,7 @@ function initCodeZonePage() {
                 title: 'GRAND VAULT MASTER CHEST',
                 rarity: 'legendary',
                 prize: 'Heavyweight Signature Hoodie + â‚¹2,000 Voucher',
-                desc: 'Unlocked by collecting 5 verified Black Stone T-Shirts!'
+                desc: 'Unlocked by collecting 5 verified Rudra Tattva T-Shirts!'
             };
             state.unopenedBoxes.unshift(grandChest);
             milestoneAwarded = true;
@@ -1631,7 +1631,7 @@ function triggerUnboxAnimation(boxId) {
                         <i class="fa-solid fa-gift"></i>
                     </div>
                     <h2 style="font-family: var(--font-heading); margin-bottom: 10px;" id="modalTitle">Unlocking Mystery Chest...</h2>
-                    <p style="color: var(--color-muted);" id="modalSubtitle">Summoning your exclusive Black Stone reward...</p>
+                    <p style="color: var(--color-muted);" id="modalSubtitle">Summoning your exclusive Rudra Tattva reward...</p>
                 </div>
                 <div id="rewardStage" style="display: none;"></div>
             </div>

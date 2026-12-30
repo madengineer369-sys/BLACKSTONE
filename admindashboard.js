@@ -726,7 +726,7 @@ function updateLivePreview() {
                         const name = prompt('Customer Name:', 'Walk-in Buyer');
                         if (!name) return;
                         const phone = prompt('Customer Mobile:', '9876543210') || '—';
-                        const item = prompt('Garment Title:', 'Black Stone Oversize Tee') || 'Garment';
+                        const item = prompt('Garment Title:', 'Rudra Tattva Oversize Tee') || 'Garment';
                         const total = Number(prompt('Order Amount (₹):', '599')) || 599;
                         const code = Math.floor(10000000 + Math.random() * 90000000).toString();
 
