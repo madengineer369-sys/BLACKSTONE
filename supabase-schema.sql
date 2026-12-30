@@ -15,6 +15,7 @@ create table if not exists public.products (
     gsm text default '280 GSM',
     fabric text default '',
     image text default 'assets/sig_tee.png',
+    images jsonb not null default '[]'::jsonb,
     description text default '',
     sizes jsonb default '["S","M","L","XL"]'::jsonb,
     colors jsonb default '["white","sage"]'::jsonb,
@@ -74,9 +75,13 @@ alter table public.orders enable row level security;
 alter table public.mystery_codes enable row level security;
 alter table public.mystery_progress enable row level security;
 
--- Least-privilege RLS Policies
+-- Least-privilege RLS Policies (safe to re-run)
 -- Products: anyone can view storefront catalog; only authenticated admin can modify
 drop policy if exists "Allow all on products" on public.products;
+drop policy if exists "Public read products" on public.products;
+drop policy if exists "Admin write products" on public.products;
+drop policy if exists "Admin update products" on public.products;
+drop policy if exists "Admin delete products" on public.products;
 create policy "Public read products" on public.products for select using (true);
 create policy "Admin write products" on public.products for insert to authenticated with check (true);
 create policy "Admin update products" on public.products for update to authenticated using (true) with check (true);
@@ -84,21 +89,70 @@ create policy "Admin delete products" on public.products for delete to authentic
 
 -- Users: protect customer PII (phones, emails, addresses) from anonymous scraping
 drop policy if exists "Allow all on users" on public.users;
+drop policy if exists "Authenticated manage users" on public.users;
 create policy "Authenticated manage users" on public.users for all to authenticated using (true) with check (true);
 
 -- Orders: allow checkout insert; restrict reading/updating orders to authenticated admin/owner
 drop policy if exists "Allow all on orders" on public.orders;
+drop policy if exists "Public create order" on public.orders;
+drop policy if exists "Authenticated read orders" on public.orders;
+drop policy if exists "Authenticated update orders" on public.orders;
 create policy "Public create order" on public.orders for insert with check (true);
 create policy "Authenticated read orders" on public.orders for select to authenticated using (true);
 create policy "Authenticated update orders" on public.orders for update to authenticated using (true) with check (true);
 
 -- Mystery Codes & Progress
 drop policy if exists "Allow all on mystery_codes" on public.mystery_codes;
+drop policy if exists "Public read mystery_codes" on public.mystery_codes;
+drop policy if exists "Authenticated manage mystery_codes" on public.mystery_codes;
+drop policy if exists "Authenticated insert mystery_codes" on public.mystery_codes;
+drop policy if exists "Authenticated update mystery_codes" on public.mystery_codes;
+drop policy if exists "Authenticated delete mystery_codes" on public.mystery_codes;
 create policy "Public read mystery_codes" on public.mystery_codes for select using (true);
-create policy "Authenticated manage mystery_codes" on public.mystery_codes for all to authenticated using (true) with check (true);
+create policy "Authenticated insert mystery_codes" on public.mystery_codes for insert to authenticated with check (true);
+create policy "Authenticated update mystery_codes" on public.mystery_codes for update to authenticated using (true) with check (true);
+create policy "Authenticated delete mystery_codes" on public.mystery_codes for delete to authenticated using (true);
 
 drop policy if exists "Allow all on mystery_progress" on public.mystery_progress;
+drop policy if exists "Authenticated manage mystery_progress" on public.mystery_progress;
 create policy "Authenticated manage mystery_progress" on public.mystery_progress for all to authenticated using (true) with check (true);
+
+-- Safe RPC for anonymous/customer Mystery Box code redemption (avoids broad public UPDATE policy)
+create or replace function public.redeem_mystery_code(p_code text)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+    v_updated integer;
+begin
+    if p_code is null or p_code !~ '^\d{8}$' then
+        return false;
+    end if;
+    update public.mystery_codes
+    set used = true
+    where code = p_code and used = false;
+    get diagnostics v_updated = row_count;
+    return v_updated > 0;
+end;
+$$;
+revoke execute on function public.redeem_mystery_code(text) from public;
+grant execute on function public.redeem_mystery_code(text) to anon, authenticated;
+
+-- Explicit least-privilege Data API grants (needed when auto-expose is disabled)
+grant usage on schema public to anon, authenticated;
+grant select on table public.products to anon, authenticated;
+grant insert, update, delete on table public.products to authenticated;
+grant select, insert, update, delete on table public.users to authenticated;
+grant insert on table public.orders to anon;
+grant select, insert, update, delete on table public.orders to authenticated;
+grant select on table public.mystery_codes to anon, authenticated;
+grant insert, update, delete on table public.mystery_codes to authenticated;
+grant select, insert, update, delete on table public.mystery_progress to authenticated;
+grant insert on table public.security_audit_logs to anon;
+grant select, insert on table public.security_audit_logs to authenticated;
+grant usage, select on sequence public.security_audit_logs_id_seq to anon, authenticated;
 
 -- 6. Security Audit Logs (Admin actions, auth failures, payment events)
 create table if not exists public.security_audit_logs (
@@ -109,6 +163,8 @@ create table if not exists public.security_audit_logs (
     created_at timestamptz default now()
 );
 alter table public.security_audit_logs enable row level security;
+drop policy if exists "Authenticated read audit logs" on public.security_audit_logs;
+drop policy if exists "Insert audit logs" on public.security_audit_logs;
 create policy "Authenticated read audit logs" on public.security_audit_logs for select to authenticated using (true);
 create policy "Insert audit logs" on public.security_audit_logs for insert with check (true);
 
@@ -129,3 +185,46 @@ values
 ('bs-jeans-01', 'Raw Selvedge Baggy Street Jeans', 'jeans', '', 599, 999, 'Denim Drop', '14 OZ', '100% Rigid Cotton Denim', 'assets/footer-model-3.jpg', 'Wide-leg baggy streetwear denim with contrast stitching.', '["28","30","32","34","36"]', '["white","sage"]'),
 ('bs-shirt-01', 'Boxy Cuban Collar Overshirt', 'shirt', '', 599, 999, 'Tailored Shirt', '250 GSM', '100% Combed Twill Cotton', 'assets/sig_tee.jpg', 'Crisp boxy-fit streetwear shirt with concealed placket.', '["S","M","L","XL","XXL"]', '["white","sage"]')
 on conflict (id) do nothing;
+
+-- Reload PostgREST schema cache immediately
+notify pgrst, 'reload schema';
+
+-- 7. Supabase Storage Bucket for Product Images (5 MB limit, image MIME types only)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+    'product-images',
+    'product-images',
+    true,
+    5242880,
+    array['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+)
+on conflict (id) do update set
+    public = excluded.public,
+    file_size_limit = excluded.file_size_limit,
+    allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "Public read product images" on storage.objects;
+drop policy if exists "Authenticated upload product images" on storage.objects;
+drop policy if exists "Authenticated update product images" on storage.objects;
+drop policy if exists "Authenticated delete product images" on storage.objects;
+
+create policy "Public read product images"
+on storage.objects for select
+to anon, authenticated
+using (bucket_id = 'product-images');
+
+create policy "Authenticated upload product images"
+on storage.objects for insert
+to authenticated
+with check (bucket_id = 'product-images');
+
+create policy "Authenticated update product images"
+on storage.objects for update
+to authenticated
+using (bucket_id = 'product-images')
+with check (bucket_id = 'product-images');
+
+create policy "Authenticated delete product images"
+on storage.objects for delete
+to authenticated
+using (bucket_id = 'product-images');

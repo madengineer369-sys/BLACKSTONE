@@ -905,7 +905,7 @@ function checkoutCart() {
         localStorage.setItem('blackstone_orders_v1', JSON.stringify(orders));
 
         if (window.BlackStoneDB && window.BlackStoneDB.isConnected()) {
-            window.BlackStoneDB.upsertOrder(newOrder);
+            window.BlackStoneDB.createOrder(newOrder);
             currentGeneratedCodes.forEach(c => {
                 window.BlackStoneDB.upsertMysteryCode({ code: c, orderId: randomOrderId, rarity: 'epic', used: true });
             });
@@ -998,17 +998,36 @@ function openProductModal(productId) {
     const modalGrid = document.getElementById('productModalGrid');
     if (!modalGrid) return;
 
+    const modalImages = (Array.isArray(product.images) && product.images.length
+        ? product.images.filter(Boolean).slice(0, 5)
+        : [product.image || 'assets/sig_tee.png']).map(u => sanitizeImageUrl(u));
+    const safeTitle = escapeHTML(product.name);
+    const safeBadge = escapeHTML(product.badge || '');
+    const safeCat = escapeHTML(product.category || '');
+    const safeGsm = escapeHTML(product.gsm || '');
+    const safeDesc = escapeHTML(product.description || '');
+    const safeQuality = escapeHTML(product.quality || product.fabric || '260 GSM Premium Combed Cotton');
+
     modalGrid.innerHTML = `
         <div class="product-modal-gallery">
-            <img src="${product.image}" alt="${product.name}" id="modalProductImg">
+            <img src="${modalImages[0]}" alt="${safeTitle}" id="modalProductImg">
+            ${modalImages.length > 1 ? `
+                <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; justify-content:center;">
+                    ${modalImages.map((imgUrl, idx) => `
+                        <img src="${imgUrl}" alt="${safeTitle} view ${idx + 1}" class="modal-thumb-img"
+                            onclick="document.getElementById('modalProductImg').src='${imgUrl}'; this.parentElement.querySelectorAll('.modal-thumb-img').forEach(el=>el.style.borderColor='rgba(118,193,169,0.25)'); this.style.borderColor='#76C1A9';"
+                            style="width:56px; height:56px; object-fit:cover; border-radius:8px; cursor:pointer; border:2px solid ${idx === 0 ? '#76C1A9' : 'rgba(118,193,169,0.25)'}; transition:border-color 0.2s;">
+                    `).join('')}
+                </div>
+            ` : ''}
         </div>
         <div class="product-modal-info">
-            <div class="modal-product-tag">${product.badge} &bull; ${product.category} &bull; ${product.gsm}</div>
-            <h2 class="modal-product-title">${product.name}</h2>
+            <div class="modal-product-tag">${safeBadge} &bull; ${safeCat} &bull; ${safeGsm}</div>
+            <h2 class="modal-product-title">${safeTitle}</h2>
             <div class="modal-product-price">${formatINR(product.price)} <span style="font-size:0.9rem; color:var(--color-muted); text-decoration:line-through; margin-left:8px;">${formatINR(product.originalPrice || product.price * 1.3)}</span></div>
-            <p class="modal-product-desc">${product.description}</p>
+            <p class="modal-product-desc">${safeDesc}</p>
             <div style="font-size:0.85rem; color:var(--color-red); margin-bottom: 16px;">
-                <i class="fa-solid fa-certificate me-1"></i> Quality: <strong>${product.quality || product.fabric || '260 GSM Premium Combed Cotton'}</strong>
+                <i class="fa-solid fa-certificate me-1"></i> Quality: <strong>${safeQuality}</strong>
             </div>
 
             <!-- Size Selector + Size Chart Action -->

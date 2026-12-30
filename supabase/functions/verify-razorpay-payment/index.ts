@@ -16,8 +16,19 @@ function constantTimeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
+const ALLOWED_ORIGINS = (Deno.env.get('ALLOWED_ORIGINS') || '*').split(',');
+
 Deno.serve(async (req) => {
-  if (req.method !== 'POST') return new Response(JSON.stringify({ error: 'Method not allowed' }), { status: 405 });
+  const origin = req.headers.get('origin') || '*';
+  const corsHeaders = {
+    'Access-Control-Allow-Origin': ALLOWED_ORIGINS.includes('*') || ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Content-Type': 'application/json',
+  };
+
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  if (req.method !== 'POST') return new Response(JSON.stringify({ error: 'Method not allowed' }), { status: 405, headers: corsHeaders });
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -25,12 +36,12 @@ Deno.serve(async (req) => {
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = await req.json();
 
     if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
-      return new Response(JSON.stringify({ error: 'Missing payment verification fields' }), { status: 400 });
+      return new Response(JSON.stringify({ error: 'Missing payment verification fields' }), { status: 400, headers: corsHeaders });
     }
 
     const expected = await hmacSha256Hex(rzpSecret, `${razorpay_order_id}|${razorpay_payment_id}`);
     if (!constantTimeEqual(expected, String(razorpay_signature))) {
-      return new Response(JSON.stringify({ error: 'Invalid payment signature' }), { status: 403 });
+      return new Response(JSON.stringify({ error: 'Invalid payment signature' }), { status: 403, headers: corsHeaders });
     }
 
     const supabase = createClient(supabaseUrl, serviceRoleKey);
@@ -41,7 +52,7 @@ Deno.serve(async (req) => {
       .single();
 
     if (existing?.payment_status === 'Paid') {
-      return new Response(JSON.stringify({ ok: true, duplicate: true }), { status: 200 });
+      return new Response(JSON.stringify({ ok: true, duplicate: true }), { status: 200, headers: corsHeaders });
     }
 
     await supabase
@@ -55,8 +66,8 @@ Deno.serve(async (req) => {
       details: { order_id: razorpay_order_id, payment_id: razorpay_payment_id },
     });
 
-    return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: corsHeaders });
   } catch {
-    return new Response(JSON.stringify({ error: 'Verification failed' }), { status: 500 });
+    return new Response(JSON.stringify({ error: 'Verification failed' }), { status: 500, headers: corsHeaders });
   }
 });
