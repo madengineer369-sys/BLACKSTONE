@@ -1,0 +1,21 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Logs & Backups
+filephp/logs/*.log
+logs/*.log
+*.log
+*.bak
+*.tmp
+*.sql.bak
+
+# IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Dependencies & Build
+node_modules/
+cloth-scan-python/.venv/

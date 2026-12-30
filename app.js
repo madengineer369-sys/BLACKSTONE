@@ -1,7 +1,31 @@
 /**
- * BLACK STONE LUXURY E-COMMERCE & MYSTERY BOX ENGINE (app.js)
+ * RUDRA TATTVA LUXURY E-COMMERCE & MYSTERY BOX ENGINE (app.js)
  * Black & Crimson Red Streetwear Edition + Owner Product Portal + Interactive Size Chart
  */
+
+// ==========================================
+// 0. Security Helpers (XSS & Safe URL Sanitization)
+// ==========================================
+window.escapeHTML = function (str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+};
+
+window.sanitizeImageUrl = function (url) {
+    const val = String(url ?? '').trim();
+    if (!val) return 'assets/sig_tee.png';
+    if (val.startsWith('data:image/png;base64,') || val.startsWith('data:image/jpeg;base64,') || val.startsWith('data:image/webp;base64,')) {
+        return val;
+    }
+    if (/^(https?:\/\/|\/|\.\.?\/|[a-zA-Z0-9_-]+\/)/.test(val) && !/javascript:/i.test(val)) {
+        return val.replace(/"/g, '%22');
+    }
+    return 'assets/sig_tee.png';
+};
 
 // ==========================================
 // 1. Audio System (Web Audio API Synthesizer)
@@ -294,7 +318,7 @@ const BASE_BLACKSTONE_PRODUCTS = [
         fabric: '100% Combed Japanese Organic Cotton, Pre-shrunk',
         hasSizeChart: true,
         image: 'assets/sig_tee.png',
-        description: 'Our iconic flagship piece featuring metallic crimson embroidered Black Stone crest on a heavyweight 260GSM pre-shrunk cotton blank. Cut with a modern dropped shoulder and tailored ribbed collar.',
+        description: 'Our iconic flagship piece featuring metallic crimson embroidered Rudra Tattva crest on a heavyweight 260GSM pre-shrunk cotton blank. Cut with a modern dropped shoulder and tailored ribbed collar.',
         colors: ['black', 'red', 'grey'],
         sizes: ['S', 'M', 'L', 'XL', 'XXL']
     },
@@ -366,7 +390,7 @@ const BASE_BLACKSTONE_PRODUCTS = [
         fabric: '250GSM Combed Compact Ringspun Cotton',
         hasSizeChart: true,
         image: 'assets/tee_obsidian.png',
-        description: 'Precision cut mock-neck collar with subtle tone-on-tone silicone Black Stone logo badge at the nape. The ultimate luxury layering essential.',
+        description: 'Precision cut mock-neck collar with subtle tone-on-tone silicone Rudra Tattva logo badge at the nape. The ultimate luxury layering essential.',
         colors: ['black', 'grey', 'white'],
         sizes: ['S', 'M', 'L', 'XL', 'XXL']
     },
@@ -384,7 +408,7 @@ const BASE_BLACKSTONE_PRODUCTS = [
         fabric: '290GSM Ultra-Heavyweight French Terry Cotton',
         hasSizeChart: true,
         image: 'assets/sig_tee.png',
-        description: 'Metallic ruby hot-stamped back piece depicting the sacred Black Stone geometry. Limited to only 150 individually numbered pieces worldwide.',
+        description: 'Metallic ruby hot-stamped back piece depicting the sacred Rudra Tattva geometry. Limited to only 150 individually numbered pieces worldwide.',
         colors: ['black', 'red'],
         sizes: ['M', 'L', 'XL']
     },
@@ -402,7 +426,7 @@ const BASE_BLACKSTONE_PRODUCTS = [
         fabric: '260GSM Dense Weave Organic Cotton',
         hasSizeChart: true,
         image: 'assets/sig_tee.png',
-        description: 'Featuring the full Black Stone heritage crest with heraldic lion and laurel wreath in precision crimson embroidery. Finished with custom copper rivet on collar label.',
+        description: 'Featuring the full Rudra Tattva heritage crest with heraldic lion and laurel wreath in precision crimson embroidery. Finished with custom copper rivet on collar label.',
         colors: ['black', 'white'],
         sizes: ['S', 'M', 'L', 'XL', 'XXL']
     },
@@ -426,7 +450,7 @@ const BASE_BLACKSTONE_PRODUCTS = [
     },
     {
         id: 'bs-tshirt-polo',
-        name: 'Black Stone Pique Knit Polo Tee',
+        name: 'Rudra Tattva Pique Knit Polo Tee',
         category: 'tshirt',
         subCategory: 'polo',
         price: 599,
@@ -439,7 +463,7 @@ const BASE_BLACKSTONE_PRODUCTS = [
         fabric: '100% Combed Pique Cotton',
         hasSizeChart: true,
         image: 'assets/sig_tee.png',
-        description: 'Structured collar polo T-shirt in crisp heavyweight pique cotton with signature Black Stone chest detail.',
+        description: 'Structured collar polo T-shirt in crisp heavyweight pique cotton with signature Rudra Tattva chest detail.',
         colors: ['white', 'orange'],
         sizes: ['S', 'M', 'L', 'XL', 'XXL']
     },
@@ -483,7 +507,7 @@ const BASE_BLACKSTONE_PRODUCTS = [
     },
     {
         id: 'bs-lower-01',
-        name: 'Black Stone Heavyweight Cargo Lower',
+        name: 'Rudra Tattva Heavyweight Cargo Lower',
         category: 'lower',
         price: 599,
         originalPrice: 999,
@@ -844,7 +868,7 @@ function checkoutCart() {
                 title: 'LEVEL 25 GRAND VAULT MASTER CHEST',
                 rarity: 'legendary',
                 prize: 'Heavyweight Signature Hoodie + ₹2,000 Voucher',
-                desc: 'Unlocked by clearing all 25 Black Stone levels!'
+                desc: 'Unlocked by clearing all 25 Rudra Tattva levels!'
             });
         }
     }
@@ -881,7 +905,7 @@ function checkoutCart() {
         localStorage.setItem('blackstone_orders_v1', JSON.stringify(orders));
 
         if (window.BlackStoneDB && window.BlackStoneDB.isConnected()) {
-            window.BlackStoneDB.upsertOrder(newOrder);
+            window.BlackStoneDB.createOrder(newOrder);
             currentGeneratedCodes.forEach(c => {
                 window.BlackStoneDB.upsertMysteryCode({ code: c, orderId: randomOrderId, rarity: 'epic', used: true });
             });
@@ -974,17 +998,36 @@ function openProductModal(productId) {
     const modalGrid = document.getElementById('productModalGrid');
     if (!modalGrid) return;
 
+    const modalImages = (Array.isArray(product.images) && product.images.length
+        ? product.images.filter(Boolean).slice(0, 5)
+        : [product.image || 'assets/sig_tee.png']).map(u => sanitizeImageUrl(u));
+    const safeTitle = escapeHTML(product.name);
+    const safeBadge = escapeHTML(product.badge || '');
+    const safeCat = escapeHTML(product.category || '');
+    const safeGsm = escapeHTML(product.gsm || '');
+    const safeDesc = escapeHTML(product.description || '');
+    const safeQuality = escapeHTML(product.quality || product.fabric || '260 GSM Premium Combed Cotton');
+
     modalGrid.innerHTML = `
         <div class="product-modal-gallery">
-            <img src="${product.image}" alt="${product.name}" id="modalProductImg">
+            <img src="${modalImages[0]}" alt="${safeTitle}" id="modalProductImg">
+            ${modalImages.length > 1 ? `
+                <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; justify-content:center;">
+                    ${modalImages.map((imgUrl, idx) => `
+                        <img src="${imgUrl}" alt="${safeTitle} view ${idx + 1}" class="modal-thumb-img"
+                            onclick="document.getElementById('modalProductImg').src='${imgUrl}'; this.parentElement.querySelectorAll('.modal-thumb-img').forEach(el=>el.style.borderColor='rgba(118,193,169,0.25)'); this.style.borderColor='#76C1A9';"
+                            style="width:56px; height:56px; object-fit:cover; border-radius:8px; cursor:pointer; border:2px solid ${idx === 0 ? '#76C1A9' : 'rgba(118,193,169,0.25)'}; transition:border-color 0.2s;">
+                    `).join('')}
+                </div>
+            ` : ''}
         </div>
         <div class="product-modal-info">
-            <div class="modal-product-tag">${product.badge} &bull; ${product.category} &bull; ${product.gsm}</div>
-            <h2 class="modal-product-title">${product.name}</h2>
+            <div class="modal-product-tag">${safeBadge} &bull; ${safeCat} &bull; ${safeGsm}</div>
+            <h2 class="modal-product-title">${safeTitle}</h2>
             <div class="modal-product-price">${formatINR(product.price)} <span style="font-size:0.9rem; color:var(--color-muted); text-decoration:line-through; margin-left:8px;">${formatINR(product.originalPrice || product.price * 1.3)}</span></div>
-            <p class="modal-product-desc">${product.description}</p>
+            <p class="modal-product-desc">${safeDesc}</p>
             <div style="font-size:0.85rem; color:var(--color-red); margin-bottom: 16px;">
-                <i class="fa-solid fa-certificate me-1"></i> Quality: <strong>${product.quality || product.fabric || '260 GSM Premium Combed Cotton'}</strong>
+                <i class="fa-solid fa-certificate me-1"></i> Quality: <strong>${safeQuality}</strong>
             </div>
 
             <!-- Size Selector + Size Chart Action -->
@@ -1112,7 +1155,7 @@ function openSizeChartModal(productId = null) {
 
                 <div class="size-chart-hint">
                     <strong><i class="fa-solid fa-circle-info me-1"></i> Cut & Drape Note:</strong>
-                    All Black Stone T-shirts feature our signature <em>Heavyweight Dropped Shoulder Fit</em> with a relaxed chest and structured collar. Order your standard size for an effortless modern drape, or size down if you prefer a slim silhouette.
+                    All Rudra Tattva T-shirts feature our signature <em>Heavyweight Dropped Shoulder Fit</em> with a relaxed chest and structured collar. Order your standard size for an effortless modern drape, or size down if you prefer a slim silhouette.
                 </div>
             </div>
         `;
@@ -1206,33 +1249,42 @@ function renderProducts(filter = 'all', subFilter = 'all') {
         return;
     }
 
-    grid.innerHTML = filtered.map(p => `
-        <div class="product-card" data-id="${p.id}" data-category="${p.category}">
-            <div class="product-img-box" onclick="openProductModal('${p.id}')">
-                <img src="${p.image}" alt="${p.name}" loading="lazy">
-                <span class="product-badge-overlay">${p.badge}</span>
+    grid.innerHTML = filtered.map(p => {
+        const safeId = escapeHTML(p.id);
+        const safeName = escapeHTML(p.name);
+        const safeCat = escapeHTML((p.category || '').toUpperCase());
+        const safeGsm = escapeHTML(p.gsm || '');
+        const safeBadge = escapeHTML(p.badge || '');
+        const safeImg = sanitizeImageUrl(p.image);
+        const safeSizes = (p.sizes || []).map(s => escapeHTML(s)).join(' &middot; ');
+        return `
+        <div class="product-card" data-id="${safeId}" data-category="${escapeHTML(p.category)}">
+            <div class="product-img-box" onclick="openProductModal('${safeId}')">
+                <img src="${safeImg}" alt="${safeName}" loading="lazy">
+                <span class="product-badge-overlay">${safeBadge}</span>
                 <div class="product-quick-view">Quick View</div>
             </div>
             <div class="product-card-body">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="product-tag">${p.category.toUpperCase()} &bull; ${p.gsm}</span>
+                    <span class="product-tag">${safeCat} &bull; ${safeGsm}</span>
                     ${p.hasSizeChart ? `
-                        <span onclick="openSizeChartModal('${p.id}'); event.stopPropagation();" title="View Size Chart" style="font-size:0.75rem; color:var(--color-red); cursor:pointer;">
+                        <span onclick="openSizeChartModal('${safeId}'); event.stopPropagation();" title="View Size Chart" style="font-size:0.75rem; color:var(--color-red); cursor:pointer;">
                             <i class="fa-solid fa-ruler-combined"></i>
                         </span>
                     ` : ''}
                 </div>
-                <h3 class="product-title" onclick="openProductModal('${p.id}')" style="cursor:pointer;">${p.name}</h3>
-                <div style="font-size:0.75rem; color:var(--color-muted); margin-bottom: 6px;">Sizes: ${(p.sizes || []).join(' Â· ')}</div>
+                <h3 class="product-title" onclick="openProductModal('${safeId}')" style="cursor:pointer;">${safeName}</h3>
+                <div style="font-size:0.75rem; color:var(--color-muted); margin-bottom: 6px;">Sizes: ${safeSizes}</div>
                 <div class="product-bottom-row">
                     <div class="product-price">${formatINR(p.price)}</div>
-                    <button class="add-cart-btn-icon" title="Add to Bag" onclick="quickAddToCart('${p.id}', event)">
+                    <button class="add-cart-btn-icon" title="Add to Bag" onclick="quickAddToCart('${safeId}', event)">
                         <i class="fa-solid fa-plus"></i>
                     </button>
                 </div>
             </div>
         </div>
-    `).join('');
+    `;
+    }).join('');
 }
 
 function setupShopFilters() {
@@ -1299,7 +1351,7 @@ const DEFAULT_DEMO_CODES = {
     'BLACKSTONE-DEMO1': {
         code: 'BLACKSTONE-DEMO1',
         rarity: 'legendary',
-        title: 'Legendary Black Stone Chest',
+        title: 'Legendary Rudra Tattva Chest',
         prize: 'â‚¹1,000 Voucher + Signature Hoodie',
         desc: 'Valid on next luxury drop. Unlocked via VIP label verification.'
     },
@@ -1336,7 +1388,7 @@ function getMysteryState() {
                 title: 'Welcome Mystery Chest',
                 rarity: 'epic',
                 prize: '30% OFF Exclusive Drop',
-                desc: 'Special reward for joining Black Stone community.'
+                desc: 'Special reward for joining Rudra Tattva community.'
             }
         ],
         openedRewards: []
@@ -1426,7 +1478,7 @@ function initCodeZonePage() {
                 title: 'GRAND VAULT MASTER CHEST',
                 rarity: 'legendary',
                 prize: 'Heavyweight Signature Hoodie + â‚¹2,000 Voucher',
-                desc: 'Unlocked by collecting 5 verified Black Stone T-Shirts!'
+                desc: 'Unlocked by collecting 5 verified Rudra Tattva T-Shirts!'
             };
             state.unopenedBoxes.unshift(grandChest);
             milestoneAwarded = true;
@@ -1579,7 +1631,7 @@ function triggerUnboxAnimation(boxId) {
                         <i class="fa-solid fa-gift"></i>
                     </div>
                     <h2 style="font-family: var(--font-heading); margin-bottom: 10px;" id="modalTitle">Unlocking Mystery Chest...</h2>
-                    <p style="color: var(--color-muted);" id="modalSubtitle">Summoning your exclusive Black Stone reward...</p>
+                    <p style="color: var(--color-muted);" id="modalSubtitle">Summoning your exclusive Rudra Tattva reward...</p>
                 </div>
                 <div id="rewardStage" style="display: none;"></div>
             </div>

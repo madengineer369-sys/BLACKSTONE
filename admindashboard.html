@@ -1,26 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#76C1A9">
     <link rel="manifest" href="manifest.json">
-    <title>Admin Command Center — Black Stone</title>
-    <meta name="description" content="Black Stone Admin Dashboard: Drop Items, Store User Data, 25-Level Mystery Box & 8-Digit Codes, Orders, Payment Check, and Delivery Tracking.">
+    <title>Admin Command Center — Rudra Tattva</title>
+    <meta name="description"
+        content="Rudra Tattva Admin Dashboard: Drop Items, Store User Data, 25-Level Mystery Box & 8-Digit Codes, Orders, Payment Check, and Delivery Tracking.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=Courier+Prime:wght@700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="admindashboard.css">
 </head>
+
 <body class="admin-body">
 
     <header class="admin-topbar">
         <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
             <a href="index.html" class="admin-logo-lockup">
                 <div class="admin-logo-icon"><i class="fa-solid fa-gem"></i></div>
-                <div class="admin-logo-text">BLACK <span class="gold-text">STONE</span> <span style="font-size: 0.72rem; letter-spacing: 2px; margin-left: 6px;">// ADMIN</span></div>
+                <div class="admin-logo-text">RUDRA <span class="gold-text">TATTVA</span> <span
+                        style="font-size: 0.72rem; letter-spacing: 2px; margin-left: 6px;">// ADMIN</span></div>
             </a>
             <div class="admin-sys-status">
                 <span class="status-pulsing-dot"></span>
@@ -29,10 +35,12 @@
         </div>
 
         <div class="admin-topbar-actions">
-            <a href="https://www.instagram.com/blackstone2k26?dmpr=MTh5OWppcThoNW05Yw==" target="_blank" rel="noopener noreferrer" class="btn-admin-action">
+            <a href="https://www.instagram.com/blackstone2k26?dmpr=MTh5OWppcThoNW05Yw==" target="_blank"
+                rel="noopener noreferrer" class="btn-admin-action">
                 <i class="fa-brands fa-instagram"></i> <span>@blackstone2k26</span>
             </a>
-            <a href="https://youtube.com/@blackkstonefashion?si=yePHMYCn4QUxltOV" target="_blank" rel="noopener noreferrer" class="btn-admin-action">
+            <a href="https://youtube.com/@blackkstonefashion?si=yePHMYCn4QUxltOV" target="_blank"
+                rel="noopener noreferrer" class="btn-admin-action">
                 <i class="fa-brands fa-youtube"></i> <span>YouTube</span>
             </a>
             <a href="collections.html" class="btn-admin-action" target="_blank">
@@ -45,25 +53,33 @@
                 <i class="fa-solid fa-shield-halved"></i>
                 <span id="adminUserEmailLabel">Rudra Tattva Admin</span>
             </div>
-            <button class="btn-admin-action" id="adminLogoutBtn" onclick="handleAdminLogout()" style="display:none; cursor:pointer;">
+            <button class="btn-admin-action" id="adminLogoutBtn" onclick="handleAdminLogout()"
+                style="display:none; cursor:pointer;">
                 <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
             </button>
         </div>
     </header>
 
     <!-- Admin Supabase Auth Lock Screen -->
-    <div id="adminAuthGate" style="position:fixed; inset:0; z-index:9999; background:rgba(255,255,255,0.97); display:flex; align-items:center; justify-content:center; padding:24px;">
-        <div class="admin-panel-card" style="max-width:440px; width:100%; padding:34px; box-shadow:0 20px 50px rgba(118,193,169,0.22);">
+    <div id="adminAuthGate"
+        style="position:fixed; inset:0; z-index:9999; background:rgba(255,255,255,0.97); display:flex; align-items:center; justify-content:center; padding:24px;">
+        <div class="admin-panel-card"
+            style="max-width:440px; width:100%; padding:34px; box-shadow:0 20px 50px rgba(118,193,169,0.22);">
             <div style="text-align:center; margin-bottom:20px;">
-                <div class="admin-logo-icon" style="margin:0 auto 12px; width:48px; height:48px; display:flex; align-items:center; justify-content:center;"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="admin-logo-icon"
+                    style="margin:0 auto 12px; width:48px; height:48px; display:flex; align-items:center; justify-content:center;">
+                    <i class="fa-solid fa-shield-halved"></i></div>
                 <h2 style="font-family:var(--font-heading); margin:0 0 6px;">Admin Login</h2>
                 <p style="font-size:0.88rem; margin:0;">Sign in with your Supabase Auth Admin email &amp; password.</p>
             </div>
-            <div id="adminAuthError" style="display:none; padding:10px 12px; border-radius:8px; background:rgba(220,38,38,0.1); color:#b91c1c; font-size:0.84rem; margin-bottom:14px;"></div>
+            <div id="adminAuthError"
+                style="display:none; padding:10px 12px; border-radius:8px; background:rgba(220,38,38,0.1); color:#b91c1c; font-size:0.84rem; margin-bottom:14px;">
+            </div>
             <form onsubmit="handleAdminLogin(event)">
                 <div class="admin-form-group">
                     <label>Admin Email *</label>
-                    <input type="email" id="adminLoginEmail" class="admin-input" placeholder="admin@blackstonefashions.com" required>
+                    <input type="email" id="adminLoginEmail" class="admin-input"
+                        placeholder="admin@blackstonefashions.com" required>
                 </div>
                 <div class="admin-form-group">
                     <label>Password *</label>
@@ -79,14 +95,15 @@
         </div>
     </div>
 
-    <main class="admin-main-wrap">
+    <main class="admin-main-wrap" id="adminMainWrap" style="display:none;">
 
         <section class="admin-kpi-grid">
             <div class="admin-kpi-card">
                 <div>
                     <div class="admin-kpi-label">Paid Revenue</div>
                     <div class="admin-kpi-value" id="kpiRevenue">₹0</div>
-                    <div class="admin-kpi-delta" id="kpiPendingCod"><i class="fa-solid fa-wallet"></i> Pending COD: ₹0</div>
+                    <div class="admin-kpi-delta" id="kpiPendingCod"><i class="fa-solid fa-wallet"></i> Pending COD: ₹0
+                    </div>
                 </div>
                 <div class="admin-kpi-icon gold"><i class="fa-solid fa-indian-rupee-sign"></i></div>
             </div>
@@ -95,7 +112,8 @@
                 <div>
                     <div class="admin-kpi-label">Total Orders / Delivery</div>
                     <div class="admin-kpi-value" id="kpiOrders">0</div>
-                    <div class="admin-kpi-delta" id="kpiDelivered"><i class="fa-solid fa-truck-fast"></i> 0 Delivered</div>
+                    <div class="admin-kpi-delta" id="kpiDelivered"><i class="fa-solid fa-truck-fast"></i> 0 Delivered
+                    </div>
                 </div>
                 <div class="admin-kpi-icon red"><i class="fa-solid fa-boxes-stacked"></i></div>
             </div>
@@ -113,7 +131,8 @@
                 <div>
                     <div class="admin-kpi-label">Mystery Box (25 Levels)</div>
                     <div class="admin-kpi-value" id="kpiVault">0 / 25</div>
-                    <div class="admin-kpi-delta" id="kpiCodesCount"><i class="fa-solid fa-key"></i> 0 8-Digit Codes</div>
+                    <div class="admin-kpi-delta" id="kpiCodesCount"><i class="fa-solid fa-key"></i> 0 8-Digit Codes
+                    </div>
                 </div>
                 <div class="admin-kpi-icon purple"><i class="fa-solid fa-box-open"></i></div>
             </div>
@@ -133,7 +152,8 @@
                 <i class="fa-solid fa-box-open"></i> Mystery Box &amp; 8-Digit Codes (<span id="tabCountCodes">0</span>)
             </button>
             <button class="admin-tab-btn" data-tab="orders" onclick="switchAdminTab('orders')">
-                <i class="fa-solid fa-truck-ramp-box"></i> Orders, Payment &amp; Delivery (<span id="tabCountOrders">0</span>)
+                <i class="fa-solid fa-truck-ramp-box"></i> Orders, Payment &amp; Delivery (<span
+                    id="tabCountOrders">0</span>)
             </button>
             <button class="admin-tab-btn" data-tab="supabase" onclick="switchAdminTab('supabase')">
                 <i class="fa-solid fa-database"></i> Supabase DB
@@ -144,19 +164,24 @@
         <div class="admin-tab-panel active" id="admin-studio">
             <div class="drop-studio-grid">
                 <div class="admin-panel-card">
-                    <h2 class="admin-panel-title"><i class="fa-solid fa-plus-circle"></i> Drop New Item to Storefront</h2>
-                    <p class="admin-panel-desc">Items dropped here save directly to your live storefront catalog (`index.html` &amp; `collections.html`).</p>
+                    <h2 class="admin-panel-title" id="dropFormHeading"><i class="fa-solid fa-plus-circle"></i> Drop New
+                        Item to Storefront</h2>
+                    <p class="admin-panel-desc">Items dropped or edited here sync directly to Supabase
+                        <code>public.products</code> and your live storefront catalog.</p>
 
                     <form id="productDropForm" onsubmit="handlePublishProduct(event)">
                         <div class="admin-form-group">
                             <label>Item Title *</label>
-                            <input type="text" id="dropTitle" class="admin-input" placeholder="e.g. Black Stone Pique Polo Tee" value="Black Stone Sage Oversize Tee" required oninput="updateLivePreview()">
+                            <input type="text" id="dropTitle" class="admin-input"
+                                placeholder="e.g. Rudra Tattva Pique Polo Tee" value="Rudra Tattva Sage Oversize Tee"
+                                required oninput="updateLivePreview()">
                         </div>
 
                         <div class="admin-form-row">
                             <div class="admin-form-group">
                                 <label>Collection Category *</label>
-                                <select id="dropCategory" class="admin-input" onchange="toggleSubCategoryField(); updateLivePreview();">
+                                <select id="dropCategory" class="admin-input"
+                                    onchange="toggleSubCategoryField(); updateLivePreview();">
                                     <option value="tshirt">T-Shirt</option>
                                     <option value="lower">Lower</option>
                                     <option value="winter">Winter</option>
@@ -178,62 +203,105 @@
                         <div class="admin-form-row">
                             <div class="admin-form-group">
                                 <label>Drop Price (₹) *</label>
-                                <input type="number" id="dropPrice" class="admin-input" value="2499" required oninput="updateLivePreview()">
+                                <input type="number" id="dropPrice" class="admin-input" value="2499" required
+                                    oninput="updateLivePreview()">
                             </div>
                             <div class="admin-form-group">
                                 <label>Original Price (₹)</label>
-                                <input type="number" id="dropOrigPrice" class="admin-input" value="3299" oninput="updateLivePreview()">
+                                <input type="number" id="dropOrigPrice" class="admin-input" value="3299"
+                                    oninput="updateLivePreview()">
                             </div>
                         </div>
 
                         <div class="admin-form-row">
                             <div class="admin-form-group">
                                 <label>Fabric &amp; GSM</label>
-                                <input type="text" id="dropFabric" class="admin-input" value="280 GSM Combed Cotton" oninput="updateLivePreview()">
+                                <input type="text" id="dropFabric" class="admin-input" value="280 GSM Combed Cotton"
+                                    oninput="updateLivePreview()">
                             </div>
                             <div class="admin-form-group">
                                 <label>Badge Label</label>
-                                <input type="text" id="dropBadge" class="admin-input" value="NEW DROP" oninput="updateLivePreview()">
+                                <input type="text" id="dropBadge" class="admin-input" value="NEW DROP"
+                                    oninput="updateLivePreview()">
                             </div>
                         </div>
 
                         <div class="admin-form-group">
                             <label>Available Sizes</label>
                             <div class="size-checkbox-group">
-                                <label class="size-chip-label selected" onclick="toggleSizeSelect(this)"><input type="checkbox" checked value="S"> S</label>
-                                <label class="size-chip-label selected" onclick="toggleSizeSelect(this)"><input type="checkbox" checked value="M"> M</label>
-                                <label class="size-chip-label selected" onclick="toggleSizeSelect(this)"><input type="checkbox" checked value="L"> L</label>
-                                <label class="size-chip-label selected" onclick="toggleSizeSelect(this)"><input type="checkbox" checked value="XL"> XL</label>
-                                <label class="size-chip-label" onclick="toggleSizeSelect(this)"><input type="checkbox" value="XXL"> XXL</label>
+                                <label class="size-chip-label selected" onclick="toggleSizeSelect(this)"><input
+                                        type="checkbox" checked value="S"> S</label>
+                                <label class="size-chip-label selected" onclick="toggleSizeSelect(this)"><input
+                                        type="checkbox" checked value="M"> M</label>
+                                <label class="size-chip-label selected" onclick="toggleSizeSelect(this)"><input
+                                        type="checkbox" checked value="L"> L</label>
+                                <label class="size-chip-label selected" onclick="toggleSizeSelect(this)"><input
+                                        type="checkbox" checked value="XL"> XL</label>
+                                <label class="size-chip-label" onclick="toggleSizeSelect(this)"><input type="checkbox"
+                                        value="XXL"> XXL</label>
                             </div>
                         </div>
 
                         <div class="admin-form-row">
                             <div class="admin-form-group">
-                                <label>Image Path or URL</label>
-                                <input type="text" id="dropImage" class="admin-input" value="assets/sig_tee.png" oninput="updateLivePreview()">
+                                <label>Add Image Path or URL</label>
+                                <div style="display:flex; gap:8px;">
+                                    <input type="text" id="dropImage" class="admin-input" placeholder="assets/sig_tee.png or https://..." value="assets/sig_tee.png"
+                                        oninput="updateLivePreview()">
+                                    <button type="button" class="btn btn-outline btn-sm" onclick="addDropImageUrl()" style="white-space:nowrap;">
+                                        <i class="fa-solid fa-plus"></i> Add
+                                    </button>
+                                </div>
                             </div>
                             <div class="admin-form-group">
-                                <label>Or Upload Image File</label>
-                                <input type="file" id="dropImageFile" class="admin-input" accept="image/*" onchange="handleDropImageUpload(this)">
+                                <label>Upload Images (up to 5, max 5 MB each)</label>
+                                <input type="file" id="dropImageFile" class="admin-input"
+                                    accept="image/jpeg,image/png,image/webp,image/gif" multiple
+                                    onchange="handleDropImageUpload(this)">
                             </div>
                         </div>
 
                         <div class="admin-form-group">
-                            <label>Description</label>
-                            <textarea id="dropDesc" class="admin-input" rows="3" oninput="updateLivePreview()">Heavyweight luxury streetwear crafted for Know Your Need collection with Mystery Box activation.</textarea>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                <label style="margin:0;">Product Images Gallery</label>
+                                <span id="dropImagesCount" style="font-size:0.78rem; font-weight:700; color:#76C1A9;">0 / 5 images</span>
+                            </div>
+                            <div id="dropImagesPreviewGrid" style="display:flex; flex-wrap:wrap; gap:10px; min-height:76px; padding:10px; border:1.5px dashed rgba(118,193,169,0.5); border-radius:10px; align-items:center;"></div>
+                            <small style="display:block; margin-top:6px; opacity:0.75; font-size:0.75rem;">First image is the Cover photo. Select multiple files at once or keep adding until you reach 5 images.</small>
                         </div>
 
-                        <button type="submit" class="btn btn-gold w-100 py-3" style="font-size: 1.02rem;">
-                            <i class="fa-solid fa-cloud-arrow-up me-2"></i> Drop Item to Live Website
-                        </button>
+                        <div class="admin-form-group" style="display:flex; align-items:center; gap:10px;">
+                            <input type="checkbox" id="dropInStock" checked
+                                style="width:18px; height:18px; accent-color:#76C1A9;">
+                            <label for="dropInStock" style="margin:0; cursor:pointer;">In Stock (visible as available on
+                                storefront)</label>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label>Description</label>
+                            <textarea id="dropDesc" class="admin-input" rows="3"
+                                oninput="updateLivePreview()">Heavyweight luxury streetwear crafted for Know Your Need collection with Mystery Box activation.</textarea>
+                        </div>
+
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button type="submit" id="dropSubmitBtn" class="btn btn-gold py-3"
+                                style="font-size: 1.02rem; flex:1;">
+                                <i class="fa-solid fa-cloud-arrow-up me-2"></i> Drop Item to Live Website
+                            </button>
+                            <button type="button" id="dropCancelEditBtn" class="btn btn-outline py-3"
+                                style="display:none;" onclick="cancelEditProduct()">
+                                <i class="fa-solid fa-xmark me-1"></i> Cancel Edit
+                            </button>
+                        </div>
                     </form>
                 </div>
 
                 <div class="live-preview-sticky">
                     <div class="admin-panel-card" style="padding: 20px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                            <span style="font-size: 0.78rem; text-transform: uppercase; font-family: var(--font-heading); letter-spacing: 1.5px; font-weight: 700;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                            <span
+                                style="font-size: 0.78rem; text-transform: uppercase; font-family: var(--font-heading); letter-spacing: 1.5px; font-weight: 700;">
                                 <i class="fa-solid fa-eye me-1"></i> Live Storefront Preview
                             </span>
                             <span class="status-chip paid" style="font-size: 0.7rem;">READY TO DROP</span>
@@ -241,13 +309,16 @@
                         <div class="preview-card-box">
                             <div class="preview-card-image-wrap">
                                 <span class="preview-badge-live" id="previewBadgeText">NEW DROP</span>
-                                <img src="assets/sig_tee.png" id="previewImg" class="preview-card-img" alt="Preview" onerror="this.src='assets/mystery_box.png'">
+                                <img src="assets/sig_tee.png" id="previewImg" class="preview-card-img" alt="Preview"
+                                    onerror="this.src='assets/mystery_box.png'">
                             </div>
+                            <div id="previewThumbStrip" style="display:none; gap:6px; padding:8px 12px 0 12px; flex-wrap:wrap;"></div>
                             <div class="preview-card-body">
                                 <div class="preview-card-cat" id="previewCategory">T-SHIRT • OVERSIZE</div>
-                                <h3 class="preview-card-title" id="previewTitle">Black Stone Sage Oversize Tee</h3>
+                                <h3 class="preview-card-title" id="previewTitle">Rudra Tattva Sage Oversize Tee</h3>
                                 <div class="preview-card-price" id="previewPrice">₹2,499</div>
-                                <p style="font-size: 0.86rem; margin: 0 0 14px 0; line-height: 1.5;" id="previewDesc"></p>
+                                <p style="font-size: 0.86rem; margin: 0 0 14px 0; line-height: 1.5;" id="previewDesc">
+                                </p>
                                 <button class="btn btn-gold w-100 py-2" type="button" disabled>
                                     <i class="fa-solid fa-bag-shopping me-1"></i> Add to Bag
                                 </button>
@@ -262,12 +333,20 @@
         <div class="admin-tab-panel" id="admin-inventory">
             <div class="panel-section-header">
                 <div>
-                    <h2 class="admin-panel-title"><i class="fa-solid fa-boxes-stacked"></i> Live Storefront Products</h2>
-                    <p class="admin-panel-desc">Shows your custom dropped items and base catalog items currently live on the website.</p>
+                    <h2 class="admin-panel-title"><i class="fa-solid fa-boxes-stacked"></i> Live Storefront Products
+                    </h2>
+                    <p class="admin-panel-desc">Shows your Supabase-synced items and base catalog items. Edit any row or
+                        push all local items to Supabase.</p>
                 </div>
-                <button class="btn btn-gold btn-sm" onclick="switchAdminTab('studio')">
-                    <i class="fa-solid fa-plus-circle me-1"></i> Drop New Item
-                </button>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button class="btn btn-outline btn-sm" id="syncLocalProductsBtn"
+                        onclick="syncLocalProductsToSupabase()">
+                        <i class="fa-solid fa-arrows-rotate me-1"></i> Sync All Local → Supabase
+                    </button>
+                    <button class="btn btn-gold btn-sm" onclick="cancelEditProduct(); switchAdminTab('studio');">
+                        <i class="fa-solid fa-plus-circle me-1"></i> Drop New Item
+                    </button>
+                </div>
             </div>
             <div class="admin-table-container">
                 <table class="admin-data-table">
@@ -277,7 +356,7 @@
                             <th>Item Name</th>
                             <th>Category / Suboption</th>
                             <th>Price</th>
-                            <th>Source</th>
+                            <th>Status / Source</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -291,7 +370,8 @@
             <div class="drop-studio-grid">
                 <div class="admin-panel-card">
                     <h2 class="admin-panel-title"><i class="fa-solid fa-user-plus"></i> Store Customer / User Data</h2>
-                    <p class="admin-panel-desc">Save customer details, phone, email, address, and Mystery Box level (0–25).</p>
+                    <p class="admin-panel-desc">Save customer details, phone, email, address, and Mystery Box level
+                        (0–25).</p>
                     <form id="userAddForm" onsubmit="handleSaveUser(event)">
                         <div class="admin-form-group">
                             <label>Full Name *</label>
@@ -310,7 +390,8 @@
                         <div class="admin-form-row">
                             <div class="admin-form-group">
                                 <label>City / Address</label>
-                                <input type="text" id="usrAddress" class="admin-input" placeholder="Makhdumpur, Jehanabad, Bihar">
+                                <input type="text" id="usrAddress" class="admin-input"
+                                    placeholder="Makhdumpur, Jehanabad, Bihar">
                             </div>
                             <div class="admin-form-group">
                                 <label>Mystery Box Level (0–25)</label>
@@ -324,11 +405,16 @@
                 </div>
 
                 <div class="admin-panel-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
-                        <h2 class="admin-panel-title" style="margin: 0;"><i class="fa-solid fa-database"></i> Stored Users</h2>
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+                        <h2 class="admin-panel-title" style="margin: 0;"><i class="fa-solid fa-database"></i> Stored
+                            Users</h2>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                            <input type="text" id="userSearchInput" class="admin-input" placeholder="Search name/phone..." style="width: 190px; padding: 6px 10px;" oninput="renderAdminUsers()">
-                            <button class="btn btn-outline btn-sm" onclick="exportUsersCsv()"><i class="fa-solid fa-download"></i> Export CSV</button>
+                            <input type="text" id="userSearchInput" class="admin-input"
+                                placeholder="Search name/phone..." style="width: 190px; padding: 6px 10px;"
+                                oninput="renderAdminUsers()">
+                            <button class="btn btn-outline btn-sm" onclick="exportUsersCsv()"><i
+                                    class="fa-solid fa-download"></i> Export CSV</button>
                         </div>
                     </div>
                     <div class="admin-table-container">
@@ -352,10 +438,12 @@
         <!-- TAB 4: MYSTERY BOX (25 LEVELS) & 8-DIGIT CODES -->
         <div class="admin-tab-panel" id="admin-codes">
             <div class="inspector-search-card">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
                     <div>
                         <h2 style="font-family: var(--font-heading); margin: 0 0 4px 0; font-size: 1.4rem;">
-                            <i class="fa-solid fa-magnifying-glass me-2"></i> 8-Digit Mystery Box Code &amp; 25-Level Control
+                            <i class="fa-solid fa-magnifying-glass me-2"></i> 8-Digit Mystery Box Code &amp; 25-Level
+                            Control
                         </h2>
                         <p style="margin: 0; font-size: 0.9rem;">
                             Verify 8-digit offline codes or generate new 8-digit codes for offline garment tags.
@@ -367,7 +455,8 @@
                 </div>
 
                 <div class="inspector-input-row">
-                    <input type="text" id="inspectorCodeInput" class="inspector-input" placeholder="ENTER 8 DIGITS (e.g. 48291034)" maxlength="8" inputmode="numeric">
+                    <input type="text" id="inspectorCodeInput" class="inspector-input"
+                        placeholder="ENTER 8 DIGITS (e.g. 48291034)" maxlength="8" inputmode="numeric">
                     <button class="btn btn-gold px-4" onclick="inspectCodeAction()">
                         <i class="fa-solid fa-fingerprint me-2"></i> Inspect Code
                     </button>
@@ -376,10 +465,13 @@
             </div>
 
             <div class="admin-panel-card" style="margin-bottom: 24px;">
-                <h3 class="admin-panel-title"><i class="fa-solid fa-layer-group"></i> Current Browser Vault Progress (25 Levels)</h3>
-                <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+                <h3 class="admin-panel-title"><i class="fa-solid fa-layer-group"></i> Current Browser Vault Progress (25
+                    Levels)</h3>
+                <div
+                    style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
                     <div id="adminVaultSummary" style="font-weight: 600;">Level 0 / 25 • 0 Unopened Chests</div>
-                    <button class="btn btn-outline btn-sm" onclick="resetVaultDemo()"><i class="fa-solid fa-rotate-left"></i> Reset Local Vault</button>
+                    <button class="btn btn-outline btn-sm" onclick="resetVaultDemo()"><i
+                            class="fa-solid fa-rotate-left"></i> Reset Local Vault</button>
                 </div>
             </div>
 
@@ -402,13 +494,17 @@
 
         <!-- TAB 5: ORDERS, PAYMENT CHECK & DELIVERY -->
         <div class="admin-tab-panel" id="admin-orders">
-            <div class="panel-section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <div class="panel-section-header"
+                style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                 <div>
-                    <h2 class="admin-panel-title"><i class="fa-solid fa-truck-fast"></i> Orders, Payment Verification &amp; Delivery</h2>
-                    <p class="admin-panel-desc">Track website &amp; offline orders, verify payment status (`Paid` / `COD Pending` / `Failed`), and update delivery status.</p>
+                    <h2 class="admin-panel-title"><i class="fa-solid fa-truck-fast"></i> Orders, Payment Verification
+                        &amp; Delivery</h2>
+                    <p class="admin-panel-desc">Track website &amp; offline orders, verify payment status (`Paid` / `COD
+                        Pending` / `Failed`), and update delivery status.</p>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <select id="orderPaymentFilter" class="admin-input" style="width: auto; padding: 7px 12px;" onchange="loadAdminOrders()">
+                    <select id="orderPaymentFilter" class="admin-input" style="width: auto; padding: 7px 12px;"
+                        onchange="loadAdminOrders()">
                         <option value="all">All Payments</option>
                         <option value="Paid">Paid Only</option>
                         <option value="Pending">Pending / COD</option>
@@ -441,26 +537,33 @@
         <!-- TAB 6: SUPABASE DATABASE CONNECTION -->
         <div class="admin-tab-panel" id="admin-supabase">
             <div class="admin-panel-card" style="max-width: 720px; margin: 0 auto;">
-                <h2 class="admin-panel-title"><i class="fa-solid fa-database"></i> Connect Supabase PostgreSQL Database</h2>
+                <h2 class="admin-panel-title"><i class="fa-solid fa-database"></i> Connect Supabase PostgreSQL Database
+                </h2>
                 <p class="admin-panel-desc">
                     1. Run <code>supabase-schema.sql</code> in your Supabase SQL Editor.<br>
-                    2. Paste your Project URL &amp; Anon Public Key below (or in <code>supabase-config.js</code>) to sync Products, Users, Orders, Payment, Delivery, and Mystery Box codes live.
+                    2. Paste your Project URL &amp; Anon Public Key below (or in <code>supabase-config.js</code>) to
+                    sync Products, Users, Orders, Payment, Delivery, and Mystery Box codes live.
                 </p>
-                <div id="supabaseStatusBanner" style="padding: 12px 16px; border-radius: 10px; border: 1.5px solid #76C1A9; margin-bottom: 18px; font-weight: 600;">
+                <div id="supabaseStatusBanner"
+                    style="padding: 12px 16px; border-radius: 10px; border: 1.5px solid #76C1A9; margin-bottom: 18px; font-weight: 600;">
                     Checking Supabase connection...
                 </div>
                 <form onsubmit="handleSaveSupabaseConfig(event)">
                     <div class="admin-form-group">
                         <label>Supabase Project URL *</label>
-                        <input type="url" id="sbUrlInput" class="admin-input" placeholder="https://your-project-id.supabase.co" required>
+                        <input type="url" id="sbUrlInput" class="admin-input"
+                            placeholder="https://your-project-id.supabase.co" required>
                     </div>
                     <div class="admin-form-group">
                         <label>Supabase Anon Public Key *</label>
-                        <input type="text" id="sbKeyInput" class="admin-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." required>
+                        <input type="text" id="sbKeyInput" class="admin-input"
+                            placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." required>
                     </div>
                     <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                        <button type="submit" class="btn btn-gold"><i class="fa-solid fa-plug"></i> Save &amp; Test Connection</button>
-                        <button type="button" class="btn btn-outline" onclick="syncAllFromSupabase()"><i class="fa-solid fa-rotate"></i> Sync Data from Supabase</button>
+                        <button type="submit" class="btn btn-gold"><i class="fa-solid fa-plug"></i> Save &amp; Test
+                            Connection</button>
+                        <button type="button" class="btn btn-outline" onclick="syncAllFromSupabase()"><i
+                                class="fa-solid fa-rotate"></i> Sync Data from Supabase</button>
                     </div>
                 </form>
             </div>
@@ -470,14 +573,18 @@
 
     <footer class="main-footer" style="margin-top: 80px;">
         <div class="container footer-bottom text-center">
-            <p>&copy; 2026 Black Stone • Rudra Tattva Clothing • Know Your Need</p>
+            <p>&copy; 2026 Rudra Tattva Clothing • Know Your Need</p>
         </div>
     </footer>
+
+    <div id="adminToast"
+        style="position:fixed; bottom:24px; right:24px; z-index:99999; display:none; max-width:380px; padding:14px 18px; border-radius:12px; font-weight:600; font-size:0.9rem; box-shadow:0 12px 32px rgba(0,0,0,0.35); color:#fff; border:1.5px solid #76C1A9; background:#14231d;">
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
     <script src="app.js"></script>
     <script src="admindashboard.js"></script>
 </body>
-</html>
 
+</html>
